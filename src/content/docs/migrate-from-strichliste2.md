@@ -30,47 +30,36 @@ back.
 
 ## 2. Point strichliste 3 at your database
 
-On the machine that will run strichliste 3 — a new one is fine, it only
-needs to reach the database — follow
-[Production with Docker](/install/#production-with-docker-recommended)
-including the `COMPOSE_FILE` line, but **don't start it yet**. First set
-your database in `.env`:
+On the machine that will run strichliste 3, create a folder and download
+`docker-compose.yml` as shown in [Install](/install/#install-with-docker-compose),
+but **don't start it yet**. A new machine is fine, it only needs to reach the
+database.
+
+**MySQL, MariaDB or Postgres:** create a file called `.env` in that folder:
 
 ```dotenv
 DATABASE_URL="mysql://strichliste:secret@192.168.1.10:3306/strichliste?serverVersion=10.11.2-MariaDB&charset=utf8mb4"
-COMPOSE_PROFILES=
 ```
 
 * User, password and database name come from the old install's `.env`.
   Replace `10.11.2-MariaDB` with your server's version (`SELECT VERSION();`).
-* Use the database host's LAN IP, not `localhost` — inside the container,
-  localhost is the container. The database must accept connections from
-  that address (MariaDB: `bind-address` and the user's host grant).
-* `COMPOSE_PROFILES=` (empty) switches the bundled Postgres off.
+* Use the database server's LAN IP, not `localhost`: inside the container,
+  localhost is the container. The database must accept connections from other
+  machines (MariaDB: `bind-address` and the user's host grant).
 
-For an SQLite file:
-
-```dotenv
-DATABASE_URL="sqlite:////app/var/data.db"
-COMPOSE_PROFILES=
-```
-
-Only a Postgres dump and no running server? Keep
-`COMPOSE_PROFILES=database` and restore into the bundled Postgres — see
-["Reusing an existing database" in the README](https://github.com/strichliste/strichliste-backend#reusing-an-existing-database).
+**SQLite:** no `.env` needed. You copy the file in the next step.
 
 ## 3. Start it
 
 ```bash
-make prod
+docker compose up -d
 ```
 
-The first boot takes a few minutes — watch the migrations finish with
-`docker compose logs -f app`. If they fail, the app doesn't come up:
-restore your backup and restart strichliste 2.
+Watch the database update finish with `docker compose logs -f app`. If it fails,
+the app doesn't come up: restore your backup and restart strichliste 2.
 
-**SQLite only:** the first start created a fresh database — now replace it
-with your file and restart:
+**SQLite only:** the first start created an empty database. Replace it with your
+file and restart:
 
 ```bash
 docker compose cp ./your-old-data.db app:/app/var/data.db
@@ -78,18 +67,13 @@ docker compose exec -u root app chown www-data /app/var/data.db
 docker compose restart app
 ```
 
-(The `chown` is needed because `docker compose cp` leaves the file
-root-owned and the app runs as `www-data`.)
-
-Open the site — your users and balances are there.
+Open `http://<server-ip>:8080`. Your users and balances are there.
 
 ## 4. Carry over your settings
 
-strichliste 3 keeps the `strichliste.yaml` format. Copy your customized
-values from the old install's `config/strichliste.yaml` into the same file
-in the new checkout, then run `make prod` again — the file is baked into
-the image. [Configuration](/docs/configuration/) documents every key and a
-bind-mount alternative.
+strichliste 3 keeps the `strichliste.yaml` format. Use the file from the old
+install's `config` folder and follow the Docker steps in
+[Configuration](/docs/configuration/).
 
 ## Afterwards
 

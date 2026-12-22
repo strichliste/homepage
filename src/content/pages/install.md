@@ -1,106 +1,78 @@
 ---
 title: Install strichliste
-description: "How to install strichliste 3: with Docker (recommended) or directly on your own server."
+description: "Install strichliste with Docker Compose in a few minutes: download one file, start it, done. Also covers updates, settings, HTTPS and backups."
 ---
 
-Installing **strichliste 3**, short version: use Docker, set two values in
-`.env`, run one command. The
-[README](https://github.com/strichliste/strichliste-backend#readme) is the
-full operations manual (TLS, every setting, backup & restore, upgrades,
-rollback); this page covers the essentials.
+You need [Docker](https://docs.docker.com/engine/install/) with Compose v2.
+Any recent Docker Desktop has it. A Raspberry Pi 4 or 5 with a 64-bit OS works
+too.
 
-> **Security first:** strichliste has no passwords anywhere — by design.
-> Keep it reachable only inside your own network (LAN/VPN), or put a
-> password-protecting proxy (HTTP basic auth) in front.
+## Install with Docker Compose
+
+1. Create a folder and download
+   [`docker-compose.yml`](https://github.com/strichliste/strichliste-backend/releases/latest/download/docker-compose.yml):
+
+   ```bash
+   mkdir strichliste && cd strichliste
+   curl -fLO https://github.com/strichliste/strichliste-backend/releases/latest/download/docker-compose.yml
+   ```
+
+2. Start it:
+
+   ```bash
+   docker compose up -d
+   ```
+
+3. Open **http://localhost:8080**, or `http://<server-ip>:8080` from a tablet
+   or phone in your network.
+
+That's all. The database is created on the first start. New here?
+[Getting started](/docs/getting-started/) shows your first booking.
+
+> **Security first:** strichliste has no passwords, by design. Keep it inside
+> your own network (LAN/VPN), or put a password-protecting proxy in front.
 > **Do not port-forward strichliste to the internet.**
 
-## Try it in five minutes
+## Update
 
-First time? [Getting started](/docs/getting-started/) walks through this and
-your first booking.
-
-You need **git** and a **running Docker** (Engine 25+, Compose v2.30+ — any
-recent Docker Desktop qualifies):
+[Back up](#before-you-rely-on-it-for-real-money) first, then run this in your
+strichliste folder:
 
 ```bash
-git clone https://github.com/strichliste/strichliste-backend.git
-cd strichliste-backend
-make up
+docker compose pull && docker compose up -d
 ```
 
-`make up` is `docker compose up -d --build --wait` with a longer first-boot
-timeout — the initial build downloads all dependencies and can outlast
-Docker's default wait. No `make`? Run it directly:
+You stay on version 3. Database changes are applied on start.
+
+## Change settings
+
+**Port, version, database or reverse proxy:** these go into a file called
+`.env`. Download the example, edit it and start again:
 
 ```bash
-docker compose up -d --build --wait --wait-timeout 300
+curl -fL -o .env https://github.com/strichliste/strichliste-backend/releases/latest/download/example.env
+docker compose up -d
 ```
 
-The first run takes a few minutes; later starts are quick. Then open
-**https://localhost**. The browser shows a one-time certificate warning (in
-Chrome: *Your connection is not private* → **Advanced** → **Proceed to
-localhost**) — that's the self-signed local certificate, expected on
-localhost. To silence it, run `make tls` once to trust the local CA (it asks
-for your password and only affects this machine). The database comes ready:
-add a user, add an article under *Article List*, buy it — that's the whole
-loop.
+**Currency, language, timezone, limits and buttons:** these are in
+`strichliste.yaml`. [Configuration](/docs/configuration/) shows how to change
+them and lists every setting.
 
-If ports 80/443 are already taken, set `HTTP_PORT` / `HTTPS_PORT` /
-`HTTP3_PORT` in `.env` and open the HTTPS port directly (e.g.
-`https://localhost:8443`).
+## HTTPS
 
-To wipe the dev data and start fresh: `docker compose down -v`, then `up`
-again.
+Most installs inside a LAN don't need it. If you want it:
 
-## Production with Docker (recommended)
+* **You have a reverse proxy** (nginx, Traefik, Caddy): point it at port 8080
+  and set `TRUSTED_PROXIES=private_ranges` in `.env`.
+* **You have a public hostname:** set `SERVER_NAME=strichliste.example.com` and
+  `HTTP_PORT=80` in `.env`, and uncomment the `443` line in
+  `docker-compose.yml`. The certificate comes from Let's Encrypt, so the server
+  must be reachable from the internet. Protect it with a password.
 
-The repository ships a ready-to-run production container. It uses FrankenPHP
-(a web server with PHP built in) and keeps the app loaded between requests, so
-it stays fast even on a Raspberry Pi. It runs on arm64 too (Pi 4/5 with a
-64-bit OS).
+## When something breaks
 
-1. Edit `.env`:
-   * set a unique `APP_SECRET` (`openssl rand -hex 32`),
-   * uncomment `COMPOSE_FILE=compose.yaml:compose.prod.yaml`, so a plain
-     `docker compose up` later doesn't start the development version,
-   * optionally set `SERVER_NAME`. Three choices:
-     * `localhost` (the default) — a self-signed certificate; browsers show
-       a one-time warning.
-     * `":80"` — plain HTTP, for when your own proxy handles HTTPS.
-     * a real hostname — automatic Let's Encrypt certificates. Needs the box
-       reachable from the internet, which goes against the LAN-only advice
-       above, so most installs won't want it.
-
-   Two things about `.env`: it is **git-tracked**, so your edits must survive
-   `git pull` (watch for conflicts when upgrading). And a copy is **baked
-   into the image** at build time — so never push a self-built image to a
-   registry while `.env` holds real secrets; for registry deploys pass
-   `APP_SECRET` as a real environment variable instead. No rebuild is needed
-   after edits, though: `APP_SECRET`, `SERVER_NAME`, `DATABASE_URL` and the
-   ports are read from `.env` each time you run the `up` command, so
-   rerunning it applies them. (The app also warns on boot if `APP_SECRET` is
-   still the committed value.)
-2. Start it with the raw command, or `make prod` (better for upgrades: it
-   also re-pulls the base images, so FrankenPHP/PHP and Postgres security
-   patches arrive — a plain `up --build` reuses the cached base layers):
-
-```bash
-docker compose -f compose.yaml -f compose.prod.yaml up -d --build --wait
-# or: make prod
-```
-
-The container waits for the database and applies migrations on every boot —
-first install and upgrade are the same command (`git pull && make prod`).
-Health checks, restart policy and log rotation are preconfigured.
-
-There is **no public prebuilt image** yet — NAS/Portainer users build with
-`docker build --target frankenphp_prod` and push to their own registry (mind
-the baked-`.env` warning above).
-
-When something breaks, check `docker compose logs app` — access log, PHP
-errors and the entrypoint's progress all go to container output. For uptime
-monitoring, probe `GET /api/settings` (cheap, unauthenticated, returns 200 +
-JSON).
+Run `docker compose logs app`. It shows startup progress, requests and errors.
+For uptime monitoring, check `GET /api/settings`: it returns 200 and JSON.
 
 ## Choosing a database
 
@@ -112,18 +84,15 @@ database is a connection-string choice, not a code change:
 * **PostgreSQL / MariaDB** — pick one when several devices write at once, or
   the instance is long-lived and busy.
 
-**With Docker** you choose the database in `.env`. The bundled Postgres is the
-default. For something else, set `DATABASE_URL` to your connection string (an
-SQLite file, or an external MariaDB/MySQL or Postgres) and disable the bundled
-Postgres with an empty `COMPOSE_PROFILES=`. The image carries all three
-drivers and prepares the schema on boot. Single-container SQLite, for example
-(stored in the `app_var` volume — note the **four** slashes for an absolute
-path):
+**With Docker**, SQLite is the default and needs no setup. To use your own
+MySQL/MariaDB or PostgreSQL server, set `DATABASE_URL` in `.env`:
 
 ```dotenv
-DATABASE_URL="sqlite:////app/var/data.db"
-COMPOSE_PROFILES=
+DATABASE_URL="mysql://user:password@192.168.1.10:3306/strichliste?serverVersion=8.0.40&charset=utf8mb4"
 ```
+
+Use the server's LAN IP, not `localhost`: inside the container, `localhost` is
+the container itself.
 
 **On bare metal**, for example with **mysql/mariadb** on the same host:
 
@@ -148,7 +117,7 @@ php bin/console doctrine:migrations:migrate
 
 ## Bare metal (without Docker)
 
-The classic setup still works, modernized:
+The classic setup still works:
 
 1. **Requirements**: PHP ≥ 8.4 with `intl`, `ctype`, `iconv`, `json` and the
    PDO driver for your database (`pdo_sqlite`, `pdo_mysql` or `pdo_pgsql`);
@@ -219,21 +188,26 @@ first: [Coming from strichliste 1](/docs/migrate-from-strichliste2/#coming-from-
 (If your install already serves an `/api`, you are on 2 or newer and need no
 import.)
 
+**Installed from a git checkout?** You can
+[switch to the new setup](https://github.com/strichliste/strichliste-backend#switch-from-a-source-build)
+and keep your data. Only if you use the bundled Postgres, stay on the checkout
+and update with `git pull && make prod`.
+
 ## Before you rely on it for real money
 
-Set up a nightly backup *before* go-live. With the bundled Postgres it is a
-one-liner for cron:
+Set up a nightly backup *before* go-live. This works while strichliste is
+running:
 
 ```bash
-docker compose exec database pg_dump -U strichliste strichliste > strichliste-$(date +%F).sql
-```
-
-For SQLite, snapshot it consistently even while running:
-
-```bash
+docker compose exec app rm -f /app/var/backup.db
 docker compose exec app php bin/console dbal:run-sql "VACUUM INTO '/app/var/backup.db'"
 docker compose cp app:/app/var/backup.db strichliste-$(date +%F).db
 ```
+
+In a cron job, use `docker compose exec -T`. With your own database server, use
+`mysqldump` or `pg_dump` instead.
+
+> `docker compose down` is safe. `docker compose down -v` **deletes all data**.
 
 The README's
 [backup, upgrades & rollback section](https://github.com/strichliste/strichliste-backend#backup-upgrades-rollback)

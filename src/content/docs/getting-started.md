@@ -4,33 +4,29 @@ description: Set up a test instance and make your first booking.
 order: 1
 ---
 
-In about fifteen minutes you'll have strichliste running on your own
-computer and your first drink booked. You need
-[git](https://git-scm.com/downloads) and
-[Docker Desktop](https://www.docker.com/products/docker-desktop/) —
-install both, then start Docker Desktop.
+In about ten minutes you'll have strichliste running on your own computer and
+your first drink booked. You need
+[Docker Desktop](https://www.docker.com/products/docker-desktop/). Install and
+start it.
 
 ## 1. Start strichliste
 
-Open a terminal (Terminal on macOS, PowerShell on Windows) and run:
+1. Create a folder called `strichliste` and save
+   [`docker-compose.yml`](https://github.com/strichliste/strichliste-backend/releases/latest/download/docker-compose.yml)
+   in it.
+2. Open a terminal in that folder (Terminal on macOS, PowerShell on Windows)
+   and run:
 
-```bash
-git clone https://github.com/strichliste/strichliste-backend.git
-cd strichliste-backend
-make up
-```
+   ```bash
+   docker compose up -d
+   ```
 
-The first start builds everything and takes a few minutes. Two common
-errors: `make: command not found` — run
-`docker compose up -d --build --wait --wait-timeout 300` instead;
-"Cannot connect to the Docker daemon" — Docker Desktop isn't running.
-Ports 80/443 already taken? Set `HTTP_PORT`/`HTTPS_PORT` in `.env`
-([Install](/install/) has details).
+3. Open **http://localhost:8080**.
 
-When the command finishes, open **https://localhost**. The browser warns
-about the certificate once — that's the self-signed localhost certificate,
-expected here. In Chrome: *Advanced* → *Proceed to localhost*; other
-browsers word it similarly.
+Two common errors: "Cannot connect to the Docker daemon" means Docker Desktop
+isn't running. "Port is already allocated" means something else uses port 8080:
+create a file called `.env` in the same folder with the line `HTTP_PORT=8090`,
+run the command again and open that port instead.
 
 ## 2. Create a user
 
@@ -63,13 +59,13 @@ final.
 
 ## Where next?
 
-* [Install](/install/) — run it for real: production setup, choosing a
+* [Install](/install/) — run it for real: updates, HTTPS, choosing a
   database, backups.
 * [Configuration](/docs/configuration/) — currency, balance limits,
   one-tap amounts, PayPal top-up.
 * [The screen by the fridge](/docs/screen/) — turn a tablet or Raspberry
   Pi into the kiosk, with a barcode scanner.
 
-Everything runs in the `strichliste-backend` folder: `docker compose down`
-stops it, `make up` brings it back. Done playing?
-`docker compose down -v` removes it with **all data**.
+Run these in your `strichliste` folder: `docker compose down` stops it,
+`docker compose up -d` brings it back. Done playing? `docker compose down -v`
+removes it with **all data**.

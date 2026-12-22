@@ -11,9 +11,12 @@ exposed to API clients via `GET /api/settings`.
 Applying changes:
 
 * **Bare metal**: edit the file, then `php bin/console cache:clear`.
-* **Docker**: bind-mount your copy into the `app` service — the entrypoint
-  recompiles the cache on every boot, so a restart applies it. See the
-  README section *"Settings without rebuilding"* for the exact snippet.
+* **Docker**:
+  1. Download
+     [`strichliste.yaml`](https://github.com/strichliste/strichliste-backend/releases/latest/download/strichliste.yaml)
+     into the folder with your `docker-compose.yml` and edit it.
+  2. Uncomment the `strichliste.yaml` line in `docker-compose.yml`.
+  3. Run `docker compose up -d --force-recreate`. Do this after every change.
 
 Two recurring datatypes:
 
