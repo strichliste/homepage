@@ -82,7 +82,7 @@ patches arrive — a plain <code>up --build</code> reuses the cached base layers
 <p>The container waits for the database and applies migrations on every boot —
 first install and upgrade are the same command (<code>git pull &amp;&amp; make prod</code>).
 Health checks, restart policy and log rotation are preconfigured.</p>
-<p>There is <strong>no prebuilt registry image</strong> — NAS/Portainer users build with
+<p>There is <strong>no public prebuilt image</strong> yet — NAS/Portainer users build with
 <code>docker build --target frankenphp_prod</code> and push to their own registry (mind
 the baked-<code>.env</code> warning above).</p>
 <p>When something breaks, check <code>docker compose logs app</code> — access log, PHP
@@ -122,8 +122,7 @@ path):</p>
 <li><strong>Requirements</strong>: PHP ≥ 8.4 with <code>intl</code>, <code>ctype</code>, <code>iconv</code>, <code>json</code> and the
 PDO driver for your database (<code>pdo_sqlite</code>, <code>pdo_mysql</code> or <code>pdo_pgsql</code>);
 a web server with PHP-FPM.</li>
-<li><strong>Get the code</strong>: build from a git checkout (tagged releases with a
-ready-built package will follow):</li>
+<li><strong>Get the code</strong>: build from a git checkout:</li>
 </ol>
 <pre class="astro-code github-light" style="background-color:#fff;color:#24292e; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#6F42C1">composer</span><span style="color:#032F62"> install</span><span style="color:#005CC5"> --no-dev</span><span style="color:#005CC5"> --optimize-autoloader</span></span>
 <span class="line"><span style="color:#6F42C1">php</span><span style="color:#032F62"> bin/console</span><span style="color:#032F62"> importmap:install</span></span>
@@ -182,13 +181,10 @@ it the request is rejected.</li>
 <p><strong>Already running strichliste 2 or newer?</strong> There is <strong>no import step</strong> —
 strichliste 3 starts on your existing database and upgrades it on first boot.
 Step by step: <a href="/docs/migrate-from-strichliste2/">Migrate from strichliste 2</a>.</p>
-<p>Coming from the much older <strong>strichliste 1</strong> (a different schema)? That needs
-a one-time conversion with the
-<a href="/docs/commands/#import-a-strichliste-1-database"><code>app:import</code> command</a>. It
-<strong>replaces</strong> all current data, so it refuses to run against a non-empty
-database unless you pass <code>--force</code> — only convert into a fresh install.
-(strichliste 1 predates the REST API; if your install already serves an
-<code>/api</code>, you are on 2 or newer and need no import.)</p>
+<p>Coming from the much older <strong>strichliste 1</strong>? Import it with version 1.8.2
+first: <a href="/docs/migrate-from-strichliste2/#coming-from-strichliste-1">Coming from strichliste 1</a>.
+(If your install already serves an <code>/api</code>, you are on 2 or newer and need no
+import.)</p>
 <h2 id="before-you-rely-on-it-for-real-money">Before you rely on it for real money</h2>
 <p>Set up a nightly backup <em>before</em> go-live. With the bundled Postgres it is a
 one-liner for cron:</p>

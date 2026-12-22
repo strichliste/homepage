@@ -25,7 +25,7 @@ clients switch on. Invalid request bodies come back as
 malformed bodies keep their 400/415 status.</li>
 </ul>
 <pre class="astro-code github-light" style="background-color:#fff;color:#24292e; overflow-x: auto;" tabindex="0" data-language="json"><code><span class="line"><span style="color:#24292E">{</span><span style="color:#005CC5">"error"</span><span style="color:#24292E">: {</span><span style="color:#005CC5">"class"</span><span style="color:#24292E">: </span><span style="color:#032F62">"App</span><span style="color:#005CC5">\\</span><span style="color:#032F62">Exception</span><span style="color:#005CC5">\\</span><span style="color:#032F62">TransactionBoundaryException"</span><span style="color:#24292E">,</span></span>
-<span class="line"><span style="color:#005CC5">           "code"</span><span style="color:#24292E">: </span><span style="color:#005CC5">400</span><span style="color:#24292E">, </span><span style="color:#005CC5">"message"</span><span style="color:#24292E">: </span><span style="color:#032F62">"Transaction boundary reached"</span><span style="color:#24292E">}}</span></span></code></pre>
+<span class="line"><span style="color:#005CC5">           "code"</span><span style="color:#24292E">: </span><span style="color:#005CC5">400</span><span style="color:#24292E">, </span><span style="color:#005CC5">"message"</span><span style="color:#24292E">: </span><span style="color:#032F62">"Transaction amount '20000' exceeds upper transaction boundary '15000'"</span><span style="color:#24292E">}}</span></span></code></pre>
 <ul>
 <li><strong>Pagination is uneven (kept for compatibility):</strong> <code>/api/transaction</code>,
 <code>/api/user/{id}/transaction</code> and <code>/api/article</code> accept
@@ -34,6 +34,9 @@ you silently see only 25 rows. <code>GET /api/user</code> ignores both and alway
 returns <strong>every enabled (non-disabled) user</strong> (optionally narrowed by
 <code>?active=true|false</code>, which filters by recent activity, not by pagination).
 The <code>/search</code> endpoints accept <code>limit</code> only.</li>
+<li><strong>Article IDs can change on rename.</strong> Renaming an article that was already
+bought archives it and returns a new article with a new <code>id</code>. Since 3.0.0,
+changing only the price keeps the <code>id</code>.</li>
 <li><strong>No idempotency mechanism</strong>: retrying a timed-out <code>POST …/transaction</code>
 books twice. Reconcile via <code>GET /api/user/{id}/transaction</code> after network
 errors.</li>

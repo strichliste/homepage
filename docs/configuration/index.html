@@ -41,7 +41,7 @@ floating-point money anywhere.</li>
 <td><code>autoOpen</code></td>
 <td>bool</td>
 <td><code>false</code></td>
-<td>When on, a user’s page opens directly on the <em>Buy</em> tab — the intended mode for screens with a barcode scanner.</td>
+<td>When on, a user’s page opens on the <em>Buy</em> tab instead of <em>Cash</em>.</td>
 </tr>
 </tbody>
 </table></div>
@@ -132,13 +132,13 @@ that the money arrived — reconcile your PayPal account against the books.</p>
 <td><code>dateFormat</code></td>
 <td>string</td>
 <td><code>'YYYY-MM-DD HH:mm:ss'</code></td>
-<td>Display format for timestamps.</td>
+<td>How dates look in the UI. Today and yesterday are shown as words.</td>
 </tr>
 <tr>
 <td><code>timezone</code></td>
 <td>string</td>
 <td><code>'auto'</code></td>
-<td>Timezone for display; <code>auto</code> uses the server/browser default.</td>
+<td>Timezone for times in the UI, e.g. <code>'Europe/Berlin'</code>. <code>auto</code> uses the server’s timezone, which is <strong>UTC in Docker</strong>.</td>
 </tr>
 <tr>
 <td><code>language</code></td>
@@ -191,6 +191,10 @@ that the money arrived — reconcile your PayPal account against the books.</p>
 </tr>
 </tbody>
 </table></div>
+<h2 id="payment">payment</h2>
+<p><code>transactions</code>, <code>splitInvoice</code>, <code>deposit</code> and <code>dispense</code> only change what the
+UI shows. The API ignores them. To limit amounts everywhere, use
+<code>payment.boundary</code> and <code>account.boundary</code>.</p>
 <h2 id="paymentundo">payment.undo</h2>
 <div class="table-responsive"><table class="table">
 <thead>

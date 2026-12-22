@@ -22,6 +22,10 @@ proxy in front. See <a href="/install/">Install</a> for details.</p>
 credited when the member returns from PayPal, but strichliste cannot confirm
 the payment completed. Reconcile your PayPal account against the books, the
 same way you compare the cash box against the metrics page.</p>
+<h2 id="can-i-import-users-from-ldap">Can I import users from LDAP?</h2>
+<p>Not anymore. The LDAP import was removed in 3.0.0. Members can add themselves
+at the screen, or you create them with a small script against the
+<a href="/docs/api/">API</a>.</p>
 <h2 id="what-about-my-members-data-gdpr">What about my members’ data (GDPR)?</h2>
 <p>strichliste stores names, optional e-mail addresses, and a complete log of who
 booked what and when — visible to everyone at the kiosk. That is personal
@@ -35,11 +39,9 @@ at your existing database (SQLite, MariaDB/MySQL or Postgres) and start the
 app — the migrations bring it up to date safely on first boot. Back up first.
 Step by step: <a href="/docs/migrate-from-strichliste2/">Migrate from strichliste 2</a>.</p>
 <h2 id="how-do-i-import-my-old-strichliste-1-data">How do I import my old strichliste 1 data?</h2>
-<p>The much older strichliste 1 used a different schema, so it needs a one-time
-conversion with the
-<a href="/docs/commands/#import-a-strichliste-1-database"><code>app:import</code> command</a>. It
-replaces all data and refuses to run against a non-empty database without
-<code>--force</code>, so only run it on a fresh install.</p>
+<p>strichliste 3 can’t read it directly. Import it with the old version 1.8.2
+first, then start strichliste 3 on the result. It takes three commands:
+<a href="/docs/migrate-from-strichliste2/#coming-from-strichliste-1">Coming from strichliste 1</a>.</p>
 <h2 id="how-to-get-in-touch">How to get in touch?</h2>
 <p>Question the documentation doesn’t answer? Open an issue on the
 <a href="https://github.com/strichliste/strichliste-backend/issues">GitHub issue tracker</a>.</p>

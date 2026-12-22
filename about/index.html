@@ -10,22 +10,23 @@ put in the cash box, and strichliste tracks everyone’s balance.</p>
 Anyone at the kiosk can book on any account, just like anyone could make a
 pencil mark on paper. Over paper you gain correct arithmetic, an undo button,
 statistics, and an API for barcode scanners and phone apps.</p>
-<p><img alt="The user list — what the screen by the fridge shows by default" loading="lazy" decoding="async" width="1280" height="800" src="/_astro/user-list.C4KMMMzT_1QqAYr.webp" srcset=""></p>
+<p><img alt="strichliste user list: every member with their current balance" loading="lazy" decoding="async" width="2560" height="1600" src="/_astro/user-list.CE8IlCIP_Z2rLdsf.webp" srcset=""></p>
 <h2 id="feature-tour">Feature tour</h2>
 <ul>
 <li><strong>User accounts</strong> — anyone can add themselves with just a name (optionally
 an e-mail). Users inactive for a while move to an “inactive” tab and
-reappear on their next booking.</li>
+reappear on their next booking. Type part of a name to find anyone.</li>
 <li><strong>Deposit / dispense</strong> — put money in or take it out, via configurable
 one-tap buttons or a free amount field. Balances may go negative down to a
 limit you set.</li>
 <li><strong>Articles with barcodes</strong> — keep a product list (“Club-Mate, 1.50 €”) and
-buy with one tap. A USB barcode scanner works on a user’s page without
-drivers or setup.</li>
-<li><strong>Undo</strong> — every transaction has an undo button for a configurable grace
-period.</li>
+buy with one tap. The most bought articles come first. A USB barcode
+scanner works on a user’s page without drivers or setup.</li>
+<li><strong>Receipt and undo</strong> — after each booking you see what was booked, with an
+Undo button next to it. How long undo works is configurable.</li>
 <li><strong>Transfers and split invoice</strong> — send money to another account with an
-optional comment, or split one order across several members in one step.</li>
+optional comment, or split one order across several members. You see
+everyone’s exact share before you submit.</li>
 <li><strong>Statistics</strong> — a system metrics page (sum of all balances for cash-box
 reconciliation, transaction volume, top articles) and a personal metrics
 page per user.</li>
@@ -41,11 +42,12 @@ everywhere.</li>
 <li><strong>REST API + OpenAPI docs</strong> — everything above is scriptable; see the
 <a href="/docs/api/">API documentation</a>.</li>
 </ul>
-<p><img alt="A user’s page with the buy tab open" loading="lazy" decoding="async" width="1280" height="800" src="/_astro/user-buy.C9wbZAgC_zxSnu.webp" srcset=""></p>
-<p><img alt="The metrics page: sum of all balances, transaction volume and top articles" loading="lazy" decoding="async" width="1280" height="800" src="/_astro/metrics.CamspCtX_ZBfSuN.webp" srcset=""></p>
+<p><img alt="Buying a drink in strichliste: article buttons, a receipt with Undo and recent transactions" loading="lazy" decoding="async" width="2560" height="1600" src="/_astro/user-buy.CErBIp5a_Z1CjV98.webp" srcset=""></p>
+<p><img alt="Splitting a pizza bill between three people, with each share shown" loading="lazy" decoding="async" width="2560" height="1600" src="/_astro/split-invoice.B31RgzTc_PBMRa.webp" srcset=""></p>
+<p><img alt="strichliste metrics: sum of all balances, users, transactions and daily turnover" loading="lazy" decoding="async" width="2560" height="1600" src="/_astro/metrics.DO40vo7S_ZRkYqN.webp" srcset=""></p>
 <h2 id="architecture">Architecture</h2>
 <p>strichliste is <strong>one application</strong> — one thing to install, one thing to
-update (PHP 8.4+, Symfony 8.1). It serves two faces:</p>
+update (PHP 8.4+, Symfony 8.2). It serves two faces:</p>
 <ul>
 <li><strong>The web UI</strong> — server-rendered pages for a wall-mounted touchscreen.
 It is <strong>fully operable without JavaScript</strong> — every action is a real HTML
