@@ -13,23 +13,23 @@ the fridge.</p>
 </li>
 <li>
 <p>Run <code>docker compose up -d</code> and open
-<code>http://&lt;server-ip&gt;:8080/metrics/prometheus</code>. You should see a list of
-numbers.</p>
+<code>http://&lt;server-ip&gt;:8080/metrics</code>. You should see a list of numbers.</p>
 </li>
 <li>
 <p>Add strichliste to your <code>prometheus.yml</code>:</p>
 <pre class="astro-code github-light-high-contrast" style="background-color:#ffffff;color:#010409; overflow-x: auto;" tabindex="0" data-language="yaml"><code><span class="line"><span style="color:#023B95">scrape_configs</span><span style="color:#010409">:</span></span>
 <span class="line"><span style="color:#010409">  - </span><span style="color:#023B95">job_name</span><span style="color:#010409">: </span><span style="color:#032563">strichliste</span></span>
-<span class="line"><span style="color:#023B95">    metrics_path</span><span style="color:#010409">: </span><span style="color:#032563">/metrics/prometheus</span></span>
 <span class="line"><span style="color:#023B95">    static_configs</span><span style="color:#010409">:</span></span>
 <span class="line"><span style="color:#010409">      - </span><span style="color:#023B95">targets</span><span style="color:#010409">: [</span><span style="color:#032563">"your-server:8080"</span><span style="color:#010409">]</span></span></code></pre>
 </li>
 </ol>
-<p><strong>Page not found?</strong> An older <code>docker-compose.yml</code> doesn’t pass the variable on,
+<p><strong>You see the Statistics page instead?</strong> Then it is still off. An older <code>docker-compose.yml</code> doesn’t pass the variable on,
 see <a href="/docs/configuration/#with-variables">Configuration</a>. If you use your own
 <code>strichliste.yaml</code>, add this line below <code>strichliste:</code> instead, indented like
 <code>article:</code>:</p>
 <pre class="astro-code github-light-high-contrast" style="background-color:#ffffff;color:#010409; overflow-x: auto;" tabindex="0" data-language="yaml"><code><span class="line"><span style="color:#023B95">metrics</span><span style="color:#010409">: { </span><span style="color:#023B95">prometheus</span><span style="color:#010409">: </span><span style="color:#023B95">true</span><span style="color:#010409"> }</span></span></code></pre>
+<p><strong>Still on 3.1.0?</strong> There the address is <code>/metrics/prometheus</code>. When you update,
+remove <code>metrics_path</code> from your <code>prometheus.yml</code>.</p>
 <blockquote>
 <p>There is no login, so everyone in your network can read the numbers. User names
 never appear.</p>
