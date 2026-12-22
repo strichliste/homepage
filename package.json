@@ -16,7 +16,6 @@
     "@astrojs/rss": "^4.0.20",
     "@astrojs/sitemap": "^3.7.8",
     "astro": "^7.5.3",
-    "bootstrap": "^5.3.9",
     "satteri": "^0.11.7"
   },
   "devDependencies": {

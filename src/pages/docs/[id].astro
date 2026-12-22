@@ -4,16 +4,22 @@ import { getCollection, render } from 'astro:content';
 import ContentLayout from '../../layouts/ContentLayout.astro';
 
 export async function getStaticPaths() {
-  const docs = await getCollection('docs');
-  return docs.map((doc) => ({ params: { id: doc.id }, props: { doc } }));
+  const docs = (await getCollection('docs')).sort((a, b) => a.data.order - b.data.order);
+  const siblings = docs.map((doc) => ({ title: doc.data.title, href: `/docs/${doc.id}/` }));
+  return docs.map((doc) => ({ params: { id: doc.id }, props: { doc, siblings } }));
 }
 
 type Props = InferGetStaticPropsType<typeof getStaticPaths>;
 
-const { doc } = Astro.props;
-const { Content } = await render(doc);
+const { doc, siblings } = Astro.props;
+const { Content, headings } = await render(doc);
 ---
 
-<ContentLayout title={doc.data.title} description={doc.data.description}>
+<ContentLayout
+  title={doc.data.title}
+  description={doc.data.description}
+  headings={headings}
+  siblings={siblings}
+>
   <Content />
 </ContentLayout>

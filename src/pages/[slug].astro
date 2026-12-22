@@ -11,9 +11,9 @@ export async function getStaticPaths() {
 type Props = InferGetStaticPropsType<typeof getStaticPaths>;
 
 const { page } = Astro.props;
-const { Content } = await render(page);
+const { Content, headings } = await render(page);
 ---
 
-<ContentLayout title={page.data.title} description={page.data.description}>
+<ContentLayout title={page.data.title} description={page.data.description} headings={headings}>
   <Content />
 </ContentLayout>

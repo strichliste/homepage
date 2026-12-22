@@ -9,11 +9,12 @@ interface NavItem {
 }
 
 export const NAV_ITEMS: NavItem[] = [
-  { name: 'Home', href: '/' },
   { name: 'About', href: '/about/' },
   { name: 'Install', href: '/install/' },
   { name: 'Docs', href: '/docs/' },
-  { name: 'Demo', href: 'https://demo.strichliste.org' },
-  { name: 'Source', href: 'https://github.com/strichliste' },
   { name: 'FAQ', href: '/faq/' },
+  { name: 'News', href: '/news/' },
+  { name: 'GitHub', href: 'https://github.com/strichliste' },
 ];
+
+export const DEMO_URL = 'https://demo.strichliste.org';

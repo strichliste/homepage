@@ -11,9 +11,7 @@ const posts = await getNewsPosts();
       posts.map((post) => (
         <li>
           <a href={newsPath(post)}>{post.data.title}</a>
-          <span class="page-meta">
-            <time datetime={isoDate(post.data.date)}>{formatDate(post.data.date)}</time>
-          </span>
+          <time datetime={isoDate(post.data.date)}>{formatDate(post.data.date)}</time>
         </li>
       ))
     }

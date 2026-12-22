@@ -1,395 +1,1004 @@
-/* Brand link color via Bootstrap's link variables. #d9230f on white is ~5:1. */
+/* A fridge door, squared paper, a blue ballpoint pen and a red magnet. */
 :root {
-  --bs-link-color: #d9230f;
-  --bs-link-color-rgb: 217, 35, 15;
-  --bs-link-hover-color: #91170a;
-  --bs-link-hover-color-rgb: 145, 23, 10;
+  --red: #d9230f;
+  --red-dark: #a51a0a;
+  --door: #e6e9ea;
+  --pen: #1e3a9f;
+  --grid: #d3e1ee;
+  --ink: #202426;
+  --muted: #5b6468;
+  --line: #dfe2e4;
+  --shade: #f3f3f3;
+  --radius: 10px;
 }
 
-/* Visible keyboard focus indicator; :focus-visible leaves mouse clicks alone. */
-a:focus-visible,
-button:focus-visible {
-  outline: 2px solid #d9230f;
-  outline-offset: 2px;
+*,
+::before,
+::after {
+  box-sizing: border-box;
 }
 
-.header {
-  border-bottom: 2px solid #eeeeee;
-  padding-top: clamp(1.25rem, 3vw, 2.5rem);
+html {
+  scroll-padding-top: 24px;
+  -webkit-text-size-adjust: 100%;
 }
 
-a.logo {
+body {
+  margin: 0;
+  background: #fff;
+  color: var(--ink);
+  font: 1.0625rem/1.6 var(--font-sans);
+}
+
+h1,
+h2,
+h3 {
+  margin: 0;
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+
+h1 {
+  font-size: clamp(2.125rem, 1.6rem + 2.2vw, 3rem);
+}
+
+h2 {
+  font-size: clamp(1.625rem, 1.35rem + 1.2vw, 2.125rem);
+}
+
+h3 {
+  font-size: 1.25rem;
+}
+
+p {
+  margin: 0 0 1rem;
+}
+
+a {
+  color: var(--red);
+  text-underline-offset: 0.15em;
+}
+
+a:hover {
+  color: var(--red-dark);
+}
+
+:focus-visible {
+  outline: 3px solid var(--pen);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+main:focus {
+  outline: none;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+ul[role='list'],
+ol[role='list'] {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+code,
+pre {
+  font-family: var(--font-mono);
+}
+
+.wrap {
+  width: 100%;
+  max-width: 1240px;
+  margin-inline: auto;
+  padding-inline: clamp(20px, 4vw, 40px);
+}
+
+.section {
+  padding-block: clamp(56px, 8vw, 96px);
+}
+
+.section > h2 {
+  margin-bottom: 32px;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.skip-link {
+  position: absolute;
+  z-index: 20;
+  padding: 12px 20px;
+  background: #fff;
+  transform: translateY(-120%);
+}
+
+.skip-link:focus {
+  transform: none;
+}
+
+/* Header */
+
+.site-header .wrap {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 24px;
+  padding-block: 14px;
+}
+
+.logo img {
   display: block;
-  padding-bottom: 10px;
+  width: clamp(180px, 18vw, 220px);
 }
 
-/* Shrink the 251px wordmark on narrow screens so logo and burger button
-   share one header row instead of wrapping. */
-@media (max-width: 575.98px) {
-  a.logo img {
-    width: 180px;
-    height: auto;
-  }
+.site-nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
 }
 
-.nav {
-  color: #687074;
-  text-transform: uppercase;
-  line-height: 1.6;
-  /* Pull the list down so the links' 2px underline paints exactly on top of
-     the header's 2px bottom border instead of floating below it. */
-  margin-bottom: -2px;
-}
-
-.nav a {
-  display: block;
-  padding: 10px 25px;
-  font-size: 0.9375rem;
-  color: #687074;
+.site-nav a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding-inline: 14px;
+  color: var(--ink);
   text-decoration: none;
-  /* Transparent placeholder so hover/active only recolor the underline and
-     never shift the layout. */
-  border-bottom: 2px solid transparent;
 }
 
-.nav li a:hover,
-.nav li a:focus {
-  color: #687074;
-  border-bottom-color: #d9230f;
+.site-nav a:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
 }
 
-.nav li.active a {
-  color: #d9230f;
-  border-bottom-color: #d9230f;
+.site-nav a[aria-current] {
+  color: var(--red);
+  font-weight: 700;
 }
 
-/* Burger toggle for the collapsed mobile nav. Hidden by default; the `js`
-   class (set inline in <head>) reveals it below the lg breakpoint, so
-   without JavaScript the nav simply stays fully visible and wraps. */
+.site-nav .nav-demo {
+  margin-left: 8px;
+  border: 2px solid var(--ink);
+  border-radius: var(--radius);
+  font-weight: 700;
+}
+
 .nav-toggle {
   display: none;
-  align-items: center;
-  gap: 8px;
   min-height: 44px;
-  padding: 8px 12px;
-  border: 1px solid #e4e9f0;
-  border-radius: 4px;
+  padding: 0 18px;
   background: none;
-  color: #687074;
-  font-size: 0.9375rem;
-  text-transform: uppercase;
-  line-height: 1.6;
+  border: 2px solid var(--ink);
+  border-radius: var(--radius);
+  font-weight: 700;
 }
 
-.nav-toggle-icon {
-  position: relative;
-  display: block;
-  width: 18px;
-  height: 2px;
-  background-color: currentColor;
-}
-
-.nav-toggle-icon::before,
-.nav-toggle-icon::after {
-  content: '';
-  position: absolute;
-  left: 0;
-  width: 18px;
-  height: 2px;
-  background-color: currentColor;
-}
-
-.nav-toggle-icon::before {
-  top: -5px;
-}
-
-.nav-toggle-icon::after {
-  top: 5px;
-}
-
-/* Collapse below lg, not md: between ~750 and 990px the 7 links plus the
-   logo don't fit on one row either. */
-@media (max-width: 991.98px) {
-  .js .header {
-    position: relative;
-    align-items: center;
-  }
-
+/* Without JavaScript the menu simply stays open and wraps. */
+@media (max-width: 859px) {
   .js .nav-toggle {
-    display: inline-flex;
-    margin-bottom: 10px;
+    display: block;
   }
 
-  .js .site-nav .nav {
+  .js .site-nav ul {
     display: none;
   }
 
-  /* Open state lives only in aria-expanded, so styling and the screen
-     reader announcement can never disagree. Painted below the header's
-     2px bottom border, hence the +2px. */
-  .js .nav-toggle[aria-expanded='true'] + .nav {
-    display: block;
+  /* The open state lives only in aria-expanded. */
+  .js .nav-toggle[aria-expanded='true'] + ul {
     position: absolute;
-    top: calc(100% + 2px);
+    z-index: 10;
+    top: 100%;
     left: 0;
     right: 0;
-    z-index: 1000;
-    margin: 0;
-    background-color: #fff;
-    border-bottom: 2px solid #eeeeee;
+    display: block;
+    padding: 4px clamp(20px, 4vw, 40px) 20px;
+    background: #fff;
+    border-bottom: 1px solid var(--line);
+    box-shadow: 0 16px 24px rgb(32 36 38 / 0.12);
   }
 
-  .js .nav-toggle[aria-expanded='true'] + .nav a {
-    display: flex;
-    align-items: center;
-    min-height: 44px;
-    padding: 10px 20px;
-    border-bottom: 0;
-    border-left: 3px solid transparent;
+  .js .site-nav a {
+    min-height: 52px;
+    padding-inline: 0;
+    font-size: 1.125rem;
   }
 
-  .js .nav-toggle[aria-expanded='true'] + .nav li.active a {
-    border-left-color: #d9230f;
-  }
-
-  /* Without JS the nav stays expanded and wraps; keep the links compact
-     but still comfortably tappable (44px tall). */
-  html:not(.js) .nav a {
-    padding: 10px 14px;
+  .js .site-nav .nav-demo {
+    justify-content: center;
+    margin: 8px 0 0;
   }
 }
 
-.slider {
-  background-size: cover;
-  background-image: url(../assets/teaser/strichliste-blur.jpg);
-  background-color: #595959;
-  min-height: clamp(16.25rem, 30vw, 21.875rem);
-  position: relative;
-  border-bottom: 2px solid #eeeeee;
+/* Hero */
+
+.hero {
+  background: var(--door);
+  overflow: clip;
 }
 
-.slider-headline-1 {
-  text-transform: uppercase;
-  /* ~30px at 360px viewport up to the design's 50px on desktop. */
-  font-size: clamp(1.75rem, 1rem + 4vw, 3.125rem);
-  font-weight: normal;
-  line-height: inherit;
-  margin-top: clamp(1.875rem, 4vw, 3.125rem);
-  margin-bottom: 0;
+.hero .wrap {
+  display: grid;
+  gap: 48px clamp(32px, 6vw, 88px);
+  align-items: center;
+  padding-block: clamp(44px, 6vw, 80px) clamp(56px, 7vw, 96px);
 }
 
-.slider-headline-1,
-.slider-headline-2 {
-  /* 0.7 alpha keeps white text above 4.5:1 over any region of the teaser
-     photo, not just the dark ones. */
-  background-color: rgba(0, 0, 0, 0.7);
-  padding: 5px 10px;
+.hero h1 {
+  font-size: clamp(2.625rem, 1.6rem + 4.4vw, 4.75rem);
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
 
-  /* Shrink-wraps the highlight box like inline-block but forces its own
-     line, so the markup needs no <br /> between the two headlines. */
-  display: table;
+.hero-text p {
+  max-width: 34em;
+  margin: 24px 0 0;
+  font-size: clamp(1.125rem, 1rem + 0.5vw, 1.3125rem);
+  line-height: 1.5;
+}
+
+.hero-text .actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 32px;
+  font-size: 1.0625rem;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 52px;
+  padding: 0 24px;
+  background: var(--red);
+  border: 2px solid var(--red);
+  border-radius: var(--radius);
+  color: #fff;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.button:hover {
+  background: var(--red-dark);
+  border-color: var(--red-dark);
   color: #fff;
 }
 
-.slider-headline-2 {
-  font-size: clamp(1rem, 0.85rem + 0.7vw, 1.25rem);
-  margin-top: 20px;
-  margin-bottom: 0;
+.button-outline {
+  background: none;
+  border-color: var(--ink);
+  color: var(--ink);
 }
 
-.slider-cta {
+.button-outline:hover {
+  background: var(--ink);
+  border-color: var(--ink);
+}
+
+@media (min-width: 900px) {
+  .hero .wrap {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 480px);
+  }
+}
+
+/* The sheet: everything sits on the 20px grid of the paper. */
+
+.sheet {
+  position: relative;
+  padding: 40px 20px 20px;
+  background:
+    linear-gradient(var(--grid) 1px, transparent 1px) 0 -1px / 20px 20px,
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px) -1px 0 / 20px 20px,
+    #fff;
+  color: var(--ink);
+  box-shadow: 0 1px 2px rgb(32 36 38 / 0.25), 0 22px 36px -14px rgb(32 36 38 / 0.35);
+  rotate: 1.5deg;
+}
+
+/* The magnet */
+.sheet::before {
+  content: '';
+  position: absolute;
+  top: -16px;
+  left: calc(50% - 20px);
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--red);
+  box-shadow: inset 0 0 0 5px #b81c0b, 0 4px 6px rgb(32 36 38 / 0.35);
+}
+
+.sheet-title,
+.sheet-name {
+  color: var(--pen);
+  font-family: var(--font-pen);
+  font-size: 2.25rem;
+  line-height: 1;
+}
+
+.sheet-title {
+  margin: 0;
+  height: 60px;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 5px;
+}
+
+.sheet-row {
+  display: grid;
+  grid-template-columns: 90px minmax(0, 1fr) auto;
+  align-items: center;
+  width: 100%;
+  height: 60px;
+  padding: 0 4px;
+  background: none;
+  border: 0;
+  border-radius: 4px;
+  text-align: left;
+}
+
+.sheet-row:hover {
+  background: rgb(30 58 159 / 0.08);
+}
+
+.sheet :focus-visible {
+  outline-offset: 0;
+}
+
+.sheet-total {
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.sheet-status {
   display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-  margin-top: 20px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 60px;
+  margin: 0;
+  line-height: 1.25;
 }
 
-/* Bootstrap's blue primary button in brand red, via its button variables. */
-.slider-cta .btn {
-  padding: 10px 20px;
+.sheet-undo {
+  min-height: 44px;
+  padding: 0 18px;
+  background: #fff;
+  border: 2px solid var(--pen);
+  border-radius: var(--radius);
+  color: var(--pen);
+  font-weight: 700;
 }
 
-.slider-cta .btn-primary {
-  --bs-btn-bg: #d9230f;
-  --bs-btn-border-color: #d9230f;
-  --bs-btn-hover-bg: #91170a;
-  --bs-btn-hover-border-color: #91170a;
-  --bs-btn-active-bg: #91170a;
-  --bs-btn-active-border-color: #91170a;
+html:not(.js) .sheet-status {
+  visibility: hidden;
 }
 
-.content {
-  padding: 40px 0;
-  /* Long unbroken tokens (URLs, config keys) in prose must never force a
-     page-wide horizontal scroll on narrow screens. */
-  overflow-wrap: anywhere;
+html:not(.js) .sheet-row {
+  pointer-events: none;
 }
 
-.headline {
-  border-bottom: 1px dotted #e4e9f0;
-  margin: 10px 0 25px 0;
+@media (max-width: 419px) {
+  .sheet-name {
+    font-size: 2rem;
+  }
+
+  .sheet-row {
+    grid-template-columns: 74px minmax(0, 1fr) auto;
+  }
 }
 
-.headline h2 {
-  margin: 0 0 -2px 0;
-  padding-bottom: 5px;
-  display: inline-block;
-  border-bottom: 2px solid #d9230f;
+/* Tally marks: every fifth stroke crosses the four before it. */
+.strokes {
+  display: flex;
+  align-items: center;
+  height: 34px;
 }
 
-/* One fluid type scale for all content headings: 40/32/24px on desktop
-   down to 32/24/19px on phones. Bootstrap's own RFS formulas let h2 and
-   h3 converge to nearly the same size on small screens; these keep every
-   level visually distinct at any width. */
-.content h1 {
-  font-size: clamp(2rem, 1.5rem + 1.5vw, 2.5rem);
+.strokes i {
+  flex: none;
+  width: 3px;
+  height: 30px;
+  margin-right: 7px;
+  border-radius: 2px;
+  background: var(--pen);
+  rotate: 3deg;
 }
 
-.content h2 {
-  font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem);
+.strokes i:nth-child(5n + 2) {
+  rotate: -2deg;
 }
 
-.content h3 {
-  font-size: clamp(1.1875rem, 1.05rem + 0.6vw, 1.5rem);
+.strokes i:nth-child(5n + 3) {
+  rotate: 5deg;
+  translate: 0 -1px;
 }
 
-/* Breathing room between sections on long reference pages. Declared before
-   the .intro rule so its tighter margins keep winning where both apply. */
-.content h2 {
-  margin-top: 30px;
+.strokes i:nth-child(5n + 4) {
+  rotate: 1deg;
+  translate: 0 1px;
 }
 
-.content h3 {
-  margin-top: 20px;
+.strokes i:nth-child(5n) {
+  height: 46px;
+  margin-left: -25px;
+  margin-right: 34px;
+  rotate: -66deg;
 }
 
-/* Section sub-headings: smaller than the 32px section headlines but with
-   h2 (22px) still clearly above h3 (18px), which stays above body (16px). */
-.intro h2 {
-  font-size: 1.375rem;
-  margin: 10px 0;
+@media (max-width: 419px) {
+  .sheet .strokes i {
+    margin-right: 5px;
+  }
+
+  .sheet .strokes i:nth-child(5n) {
+    height: 40px;
+    margin-left: -20px;
+    margin-right: 25px;
+  }
 }
 
-.lastnews h3,
-.features h3 {
+@media (prefers-reduced-motion: no-preference) {
+  .strokes .new {
+    animation: draw 0.18s ease-out;
+  }
+
+  @keyframes draw {
+    from {
+      clip-path: inset(0 0 100%);
+    }
+  }
+}
+
+/* Home sections */
+
+.steps {
+  display: grid;
+  gap: 32px clamp(24px, 4vw, 56px);
+}
+
+.steps h3 {
+  margin: 12px 0 4px;
+}
+
+.steps p,
+.facts p,
+.showcase p {
+  margin: 0;
+  color: var(--muted);
+}
+
+.screens {
+  margin-top: 48px;
+}
+
+.screens img,
+.showcase img {
+  display: block;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+/* The desktop screenshot is unreadable on a phone, so show the phone one. */
+.screens img:first-child {
+  display: none;
+}
+
+.screens img:last-child {
+  width: min(100%, 300px);
+  margin-inline: auto;
+}
+
+.band {
+  background: var(--shade);
+}
+
+.showcase {
+  display: grid;
+  gap: 40px clamp(24px, 4vw, 48px);
+}
+
+.showcase h3 {
+  margin: 20px 0 4px;
+}
+
+.facts {
+  display: grid;
+  gap: 28px clamp(24px, 4vw, 48px);
+  margin-top: 56px !important;
+}
+
+.facts h3 {
+  margin-bottom: 4px;
   font-size: 1.125rem;
-  margin: 10px 0;
 }
 
-/* 20/30px have no Bootstrap spacing equivalent (mb-4 is 24px, mb-5 is 48px). */
-.margin-bottom-20 {
-  margin-bottom: 20px;
-}
-.margin-bottom-30 {
-  margin-bottom: 30px;
+.users {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 36px 24px;
 }
 
-.users .img-container {
-  height: 110px;
-  margin-bottom: 10px;
+.users a {
+  display: block;
+  color: var(--ink);
+  font-size: 0.9375rem;
+  line-height: 1.35;
+  text-align: center;
+  text-decoration: none;
 }
 
-/* Constrain BOTH axes with auto width/height so the browser scales logos
-   by their intrinsic ratio (max-height alone squashed tall logos against
-   the column width). 85% doubles as breathing room around each logo. */
-.users .img-container img {
+.users a:hover {
+  text-decoration: underline;
+}
+
+.users span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 84px;
+  margin-bottom: 12px;
+}
+
+/* Limit both sides so logos keep their proportions. */
+.users img {
   width: auto;
-  height: auto;
-  max-width: 85%;
-  max-height: 85%;
+  max-width: 130px;
+  max-height: 100%;
 }
 
-.users .user {
+.install-band {
+  background: var(--pen);
+  color: #fff;
+}
+
+.install-band .wrap {
+  display: grid;
+  gap: 32px clamp(32px, 5vw, 72px);
+  align-items: center;
+}
+
+.install-band h2 {
+  margin-bottom: 12px;
+}
+
+.install-band p:last-child,
+.install-band .code {
+  margin: 0;
+}
+
+.install-band a {
+  color: #fff;
+  font-weight: 700;
+}
+
+.install-band :focus-visible {
+  outline-color: #fff;
+}
+
+@media (min-width: 700px) {
+  .steps {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  /* 16:10 next to 1:2 at these widths gives both the same height. */
+  .screens {
+    display: grid;
+    grid-template-columns: minmax(0, 3.2fr) minmax(0, 1fr);
+    gap: 24px;
+  }
+
+  .screens img:first-child {
+    display: block;
+  }
+
+  .screens img:last-child {
+    width: 100%;
+  }
+
+  .showcase {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .facts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1000px) {
+  .facts {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .install-band .wrap {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  }
+}
+
+/* Text pages */
+
+.page {
+  padding-block: clamp(32px, 5vw, 64px) 96px;
+}
+
+.prose {
+  min-width: 0;
+  max-width: 46rem;
+  /* Long URLs and config keys must not widen the page on phones. */
+  overflow-wrap: break-word;
+}
+
+.prose h1 {
   margin-bottom: 24px;
 }
 
-/* Markdown content images: what Bootstrap's img-fluid/border/rounded do,
-   as CSS — the Markdown pipeline can't hand classes to the image service. */
-.content img {
-  max-width: 100%;
-  height: auto;
-  border: 1px solid var(--bs-border-color);
-  border-radius: var(--bs-border-radius);
+.prose h2 {
+  margin: 56px 0 14px;
 }
 
-/* Uniform look for fenced code blocks: highlighted blocks come with an
-   inline background but no padding, plain ones with neither. */
-.content pre {
-  background-color: #f7f7f7;
-  border: 1px solid #e4e9f0;
-  border-radius: 4px;
-  padding: 12px 15px;
-  margin-bottom: 20px;
-  overflow-x: auto;
+.prose h3 {
+  margin: 36px 0 10px;
 }
 
-/* A plain pre is a direct row child: our padding replaces the row gutter
-   it would otherwise get, so restore the offset as margin to keep it
-   aligned with the highlighted blocks. */
-.content.row > pre {
-  margin-right: calc(var(--bs-gutter-x) * 0.5);
-  margin-left: calc(var(--bs-gutter-x) * 0.5);
-  width: calc(100% - var(--bs-gutter-x));
+.prose ul:not([role]),
+.prose ol {
+  margin: 0 0 1rem;
+  padding-left: 1.5rem;
 }
 
-/* Markdown lists are direct row children too, so the row gutter overrides
-   the browser/Bootstrap 2rem list indent and the bullets hang outside the
-   text column. Restore the indent on top of the gutter. */
-.content.row > ul:not(.page-list),
-.content.row > ol {
-  padding-left: calc(var(--bs-gutter-x) * 0.5 + 2rem);
-}
-
-.content.row > ul:not(.page-list) > li + li,
-.content.row > ol > li + li {
+.prose li + li {
   margin-top: 6px;
 }
 
-/* Listing pages (news archive, docs index). The ul is a direct row child,
-   so it keeps the row gutter padding and lines up with the heading. */
-.page-list {
+.prose li::marker {
+  color: var(--muted);
+}
+
+.prose img {
+  display: block;
+  margin-block: 28px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+.prose blockquote {
+  margin: 24px 0;
+  padding: 16px 20px;
+  background: #fdeeec;
+  border-radius: var(--radius);
+}
+
+.prose blockquote p:last-child {
+  margin: 0;
+}
+
+.prose :not(pre) > code {
+  padding: 0.1em 0.35em;
+  background: var(--shade);
+  border-radius: 4px;
+  font-size: 0.9em;
+}
+
+.prose blockquote code {
+  background: #fff !important;
+}
+
+.prose a code {
+  color: inherit;
+}
+
+.code {
+  display: flex;
+  align-items: flex-start;
+  min-width: 0;
+  margin: 0 0 1.25rem;
+  background: var(--shade);
+  border-radius: var(--radius);
+}
+
+pre {
+  margin: 0 0 1.25rem;
+  padding: 16px 18px;
+  background: var(--shade) !important;
+  border-radius: var(--radius);
+  color: var(--ink);
+  font-size: 0.9375rem;
+  line-height: 1.6;
+  overflow-x: auto;
+}
+
+.code pre {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+}
+
+.copy {
+  flex: none;
+  margin: 8px;
+  min-height: 36px;
+  padding: 0 12px;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  color: var(--ink);
+  font-size: 0.875rem;
+}
+
+.copy:hover {
+  border-color: var(--ink);
+}
+
+.table-scroll {
+  margin-bottom: 1.25rem;
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+th,
+td {
+  padding: 10px 20px 10px 0;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+}
+
+th {
+  white-space: nowrap;
+}
+
+/* Keys, types and defaults stay in one piece; the last column takes the rest. */
+td:not(:last-child) {
+  white-space: nowrap;
+}
+
+td:last-child {
+  min-width: 16rem;
+}
+
+/* On phones each row becomes a block: key, type and default, then the text. */
+@media (max-width: 599px) {
+  .table-scroll table,
+  .table-scroll tbody,
+  .table-scroll tr {
+    display: block;
+  }
+
+  .table-scroll thead {
+    display: none;
+  }
+
+  .table-scroll tr {
+    padding: 12px 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .table-scroll td {
+    display: inline-block;
+    padding: 0 12px 0 0;
+    border: 0;
+  }
+
+  .table-scroll td:last-child {
+    display: block;
+    min-width: 0;
+    padding: 6px 0 0;
+  }
+
+  /* The settings tables: key, type, default, what it does. */
+  .table-scroll td:nth-child(3):nth-last-child(2)::before {
+    content: 'default ';
+    color: var(--muted);
+  }
+}
+
+/* The three ways into the install page. */
+.choices ul:not([role]) {
+  display: grid;
+  gap: 12px;
+  margin: 24px 0 0;
+  padding: 0;
   list-style: none;
-  margin-top: 10px;
 }
 
-.page-list li {
-  padding: 12px 0;
-  border-bottom: 1px dotted #e4e9f0;
+.prose .choices li {
+  position: relative;
+  margin: 0;
+  padding: 18px 20px;
+  border: 2px solid var(--line);
+  border-radius: var(--radius);
+  line-height: 1.45;
 }
 
-.page-list li:last-child {
-  border-bottom: 0;
+.prose .choices li:hover {
+  border-color: var(--red);
 }
 
-.page-list a {
+.choices strong {
+  display: block;
+  margin-bottom: 4px;
   font-size: 1.125rem;
 }
 
-.page-list p {
-  margin: 2px 0 0;
+/* The whole box is the link. */
+.choices a::after {
+  content: '';
+  position: absolute;
+  inset: 0;
 }
 
-.page-meta {
-  color: #687074;
+@media (min-width: 700px) {
+  .choices ul:not([role]) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+aside summary {
+  padding: 12px 16px;
+  background: var(--shade);
+  border-radius: var(--radius);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+aside nav {
+  padding: 8px 16px;
+}
+
+aside {
+  margin-bottom: 32px;
+}
+
+aside a {
+  display: block;
+  padding: 7px 0;
+  color: var(--ink);
+  line-height: 1.35;
+  text-decoration: none;
+  overflow-wrap: break-word;
+}
+
+aside a:hover {
+  text-decoration: underline;
+}
+
+aside a[aria-current] {
+  color: var(--red);
+  font-weight: 700;
+}
+
+aside li ul {
+  margin-bottom: 8px !important;
+  padding-left: 16px !important;
+}
+
+aside li ul a {
+  padding-block: 5px;
+  color: var(--muted);
   font-size: 0.9375rem;
 }
 
-.page-list .page-meta {
+@media (min-width: 900px) {
+  .has-aside {
+    display: grid;
+    grid-template-columns: 230px minmax(0, 1fr);
+    gap: clamp(40px, 6vw, 88px);
+  }
+
+  aside {
+    position: sticky;
+    top: 24px;
+    align-self: start;
+    max-height: calc(100vh - 48px);
+    margin: 0;
+    overflow-y: auto;
+  }
+
+  aside summary {
+    padding: 8px 0;
+    background: none;
+    list-style: none;
+    pointer-events: none;
+  }
+
+  aside summary::-webkit-details-marker {
+    display: none;
+  }
+
+  aside nav {
+    padding: 0;
+  }
+}
+
+.page-list li {
+  padding: 18px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.prose .page-list li + li {
+  margin: 0;
+}
+
+.page-list a {
+  font-size: 1.1875rem;
+  font-weight: 700;
+}
+
+.page-list p {
+  margin: 4px 0 0;
+}
+
+.page-list + p {
+  margin: 24px 0 0;
+}
+
+.page-meta,
+.page-list time {
+  color: var(--muted);
+}
+
+.page-list time {
   display: block;
   margin-top: 2px;
 }
 
-.content blockquote {
-  border-left: 5px solid #d9230f;
-  padding-left: 15px;
+/* Footer */
+
+.site-footer {
+  border-top: 1px solid var(--line);
 }
 
-.footer {
-  border-top: 2px solid #eeeeee;
-  margin-top: 20px;
-  padding: 20px 0 40px;
-  color: #687074;
-  font-size: 0.9375rem;
+.site-footer .wrap {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 32px;
+  padding-block: 28px;
+}
+
+.site-footer p {
+  margin: 0;
+  color: var(--muted);
+}
+
+.site-footer ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 24px;
+}
+
+.site-footer a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--ink);
 }
 
 /* No-JS fallback of ObfuscatedEmail: the DOM holds the address reversed
@@ -398,8 +1007,4 @@ a.logo {
   unicode-bidi: bidi-override;
   direction: rtl;
   white-space: nowrap;
-}
-
-.footer p {
-  margin: 0;
 }

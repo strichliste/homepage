@@ -1,4 +1,5 @@
 ---
+import type { MarkdownHeading } from 'astro';
 import Layout from './Layout.astro';
 
 interface Props {
@@ -6,17 +7,70 @@ interface Props {
   description?: string;
   ogType?: 'website' | 'article';
   noindex?: boolean;
+  /** Shown as "On this page" when there are enough of them. */
+  headings?: MarkdownHeading[];
+  /** Sibling pages; the current one also lists its headings. */
+  siblings?: { title: string; href: string }[];
 }
 
-const { title, description, ogType, noindex } = Astro.props;
+const { title, description, ogType, noindex, headings = [], siblings } = Astro.props;
+const sections = headings.filter((heading) => heading.depth === 2);
+const showSections = sections.length > 2;
 ---
 
 <Layout title={title} description={description} ogType={ogType} noindex={noindex}>
   <slot name="head" slot="head" />
-  <div class="container">
-    <div class="row content margin-bottom-20">
+  <div class:list={['wrap', 'page', { 'has-aside': siblings || showSections }]}>
+    {
+      (siblings || showSections) && (
+        <aside>
+          <details open>
+            <summary>{siblings ? 'Documentation' : 'On this page'}</summary>
+            <nav aria-label={siblings ? 'Documentation' : 'On this page'}>
+              <ul role="list">
+                {siblings
+                  ? siblings.map((page) => (
+                      <li>
+                        {page.href === Astro.url.pathname ? (
+                          <>
+                            <a href={page.href} aria-current="page">
+                              {page.title}
+                            </a>
+                            {showSections && (
+                              <ul role="list">
+                                {sections.map((heading) => (
+                                  <li>
+                                    <a href={`#${heading.slug}`}>{heading.text}</a>
+                                  </li>
+                                ))}
+                              </ul>
+                            )}
+                          </>
+                        ) : (
+                          <a href={page.href}>{page.title}</a>
+                        )}
+                      </li>
+                    ))
+                  : sections.map((heading) => (
+                      <li>
+                        <a href={`#${heading.slug}`}>{heading.text}</a>
+                      </li>
+                    ))}
+              </ul>
+            </nav>
+          </details>
+        </aside>
+      )
+    }
+    <div class="prose">
       <h1>{title}</h1>
       <slot />
     </div>
   </div>
 </Layout>
+
+<script>
+  // Collapsed on small screens, where the list would push the page down.
+  const details = document.querySelector<HTMLDetailsElement>('aside details');
+  if (details && matchMedia('(max-width: 899px)').matches) details.open = false;
+</script>

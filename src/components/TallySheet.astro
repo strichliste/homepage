@@ -1,0 +1,82 @@
+---
+/** The paper list by the fridge. Tapping a name adds a stroke (needs JavaScript). */
+const PRICE = 1.5;
+const MAX = 15;
+const rows = [
+  { name: 'Ada', count: 7 },
+  { name: 'Grace', count: 3 },
+  { name: 'Kim', count: 11 },
+  { name: 'Linus', count: 5 },
+];
+const euro = (count: number) => `€${(count * PRICE).toFixed(2)}`;
+---
+
+<div class="sheet" data-price={PRICE} data-max={MAX}>
+  <p class="sheet-title">Club-Mate, {euro(1)}</p>
+  <ul role="list">
+    {
+      rows.map(({ name, count }) => (
+        <li>
+          <button type="button" class="sheet-row" data-name={name} data-count={count}>
+            <span class="sheet-name">{name}</span>
+            <span class="strokes" aria-hidden="true">
+              {Array.from({ length: count }, () => (
+                <i />
+              ))}
+            </span>
+            <span class="sheet-total">{euro(count)}</span>
+          </button>
+        </li>
+      ))
+    }
+  </ul>
+  <p class="sheet-status">
+    <span role="status">Tap a name to add a stroke.</span>
+    <button type="button" class="sheet-undo" hidden>Undo</button>
+  </p>
+</div>
+
+<script>
+  const sheet = document.querySelector<HTMLElement>('.sheet')!;
+  const status = sheet.querySelector<HTMLElement>('[role=status]')!;
+  const undo = sheet.querySelector<HTMLButtonElement>('.sheet-undo')!;
+  const price = Number(sheet.dataset.price);
+  const max = Number(sheet.dataset.max);
+  let last: HTMLElement | undefined;
+
+  function book(row: HTMLElement, change: 1 | -1) {
+    const count = Number(row.dataset.count) + change;
+    const strokes = row.querySelector('.strokes')!;
+    if (change > 0) {
+      const stroke = document.createElement('i');
+      stroke.className = 'new';
+      strokes.append(stroke);
+    } else {
+      strokes.lastElementChild?.remove();
+    }
+    row.dataset.count = String(count);
+    row.querySelector('.sheet-total')!.textContent = `€${(count * price).toFixed(2)}`;
+  }
+
+  sheet.querySelectorAll<HTMLElement>('.sheet-row').forEach((row) => {
+    row.addEventListener('click', () => {
+      if (Number(row.dataset.count) >= max) {
+        status.textContent = `No space left for ${row.dataset.name}. The app never runs out of paper.`;
+        undo.hidden = true;
+        return;
+      }
+      book(row, 1);
+      last = row;
+      status.textContent = `${row.dataset.name} took a Club-Mate.`;
+      undo.hidden = false;
+    });
+  });
+
+  undo.addEventListener('click', () => {
+    if (!last) return;
+    book(last, -1);
+    status.textContent = `Undone. ${last.dataset.name} has one stroke less.`;
+    undo.hidden = true;
+    last.focus();
+  });
+</script>

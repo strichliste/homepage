@@ -5,11 +5,15 @@ description: "Install strichliste with Docker Compose in a few minutes, update i
 
 What do you want to do?
 
-* **[Install strichliste](#install)**: you're new here.
-* **[Update strichliste 3](#update)**: you already run version 3 and want the
+<div class="choices">
+
+* **[Install strichliste](#install)** You're new here.
+* **[Update strichliste 3](#update)** You already run version 3 and want the
   latest one.
-* **[Upgrade from strichliste 2](#upgrade-from-strichliste-2)**: you keep all
+* **[Upgrade from strichliste 2](#upgrade-from-strichliste-2)** You keep all
   users, balances and bookings.
+
+</div>
 
 ## Install
 
