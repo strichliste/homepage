@@ -33,9 +33,8 @@ is easier.
 
 ## How to update
 
-[Back up](/install/#before-you-rely-on-it-for-real-money) first, then follow
-[Update](/install/#update). Running from a git checkout?
-[See your options](/install/#keeping-your-existing-data).
+* **From strichliste 2:** [upgrade and keep your data](/install/#upgrade-from-strichliste-2).
+* **Already on 3:** [update with one command](/install/#update).
 
 New here? Start with [Getting started](/docs/getting-started/). All details are
 in the [changelog](https://github.com/strichliste/strichliste-backend/blob/master/CHANGELOG.md).

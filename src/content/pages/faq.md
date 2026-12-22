@@ -51,7 +51,7 @@ retention duties before deleting financial records.
 No. From strichliste 2 onwards there is no import step: point `DATABASE_URL`
 at your existing database (SQLite, MariaDB/MySQL or Postgres) and start the
 app — the migrations bring it up to date safely on first boot. Back up first.
-Step by step: [Migrate from strichliste 2](/docs/migrate-from-strichliste2/).
+Step by step: [Upgrade from strichliste 2](/docs/migrate-from-strichliste2/).
 
 ## How do I import my old strichliste 1 data?
 

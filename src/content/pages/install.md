@@ -1,13 +1,21 @@
 ---
-title: Install strichliste
-description: "Install strichliste with Docker Compose in a few minutes: download one file, start it, done. Also covers updates, settings, HTTPS and backups."
+title: Install and update strichliste
+description: "Install strichliste with Docker Compose in a few minutes, update it with one command, or upgrade from strichliste 2 and keep all your data."
 ---
+
+What do you want to do?
+
+* **[Install strichliste](#install)**: you're new here.
+* **[Update strichliste 3](#update)**: you already run version 3 and want the
+  latest one.
+* **[Upgrade from strichliste 2](#upgrade-from-strichliste-2)**: you keep all
+  users, balances and bookings.
+
+## Install
 
 You need [Docker](https://docs.docker.com/engine/install/) with Compose v2.
 Any recent Docker Desktop has it. A Raspberry Pi 4 or 5 with a 64-bit OS works
 too.
-
-## Install with Docker Compose
 
 1. Create a folder and download
    [`docker-compose.yml`](https://github.com/strichliste/strichliste-backend/releases/latest/download/docker-compose.yml):
@@ -26,23 +34,88 @@ too.
 3. Open **http://localhost:8080**, or `http://<server-ip>:8080` from a tablet
    or phone in your network.
 
-That's all. The database is created on the first start. New here?
-[Getting started](/docs/getting-started/) shows your first booking.
+That's all. The database is created on the first start.
 
 > **Security first:** strichliste has no passwords, by design. Keep it inside
 > your own network (LAN/VPN), or put a password-protecting proxy in front.
 > **Do not port-forward strichliste to the internet.**
 
+Next: [make your first booking](/docs/getting-started/#2-create-a-user),
+[change the settings](#change-settings) and [set up a backup](#backup).
+
 ## Update
 
-[Back up](#before-you-rely-on-it-for-real-money) first, then run this in your
-strichliste folder:
+For strichliste 3. The [changelog](https://github.com/strichliste/strichliste-backend/blob/master/CHANGELOG.md)
+shows what's new.
+
+1. [Make a backup](#backup).
+2. Run this in the folder with your `docker-compose.yml`:
+
+   ```bash
+   docker compose pull && docker compose up -d
+   ```
+
+Your data and settings stay, and database changes are applied on start. You
+always get the latest version 3, never a surprise version 4.
+
+**Installed from a git checkout?** Run `git pull && make prod` instead. You can
+also [switch to the setup above](https://github.com/strichliste/strichliste-backend#switch-from-a-source-build),
+unless you use the bundled Postgres.
+
+**Something broke?** Put the version you had before into `.env`, for example
+`STRICHLISTE_VERSION=3.0.2`, and run `docker compose up -d`. If it still doesn't
+work, restore your backup.
+
+## Upgrade from strichliste 2
+
+There is nothing to import. strichliste 3 starts on your existing database and
+upgrades it on the first start.
+
+**Classic install (PHP and web server):**
+
+1. Stop strichliste 2 and back up its database.
+2. Download the new `docker-compose.yml` and enter your database.
+3. Start strichliste 3 and copy your settings over.
+
+The [upgrade guide](/docs/migrate-from-strichliste2/) has the commands for each
+step.
+
+**Docker install from a git checkout (2.1 or newer):** back up your database,
+then run `git pull && make prod`.
+
+**Still on strichliste 1?** Convert your data first:
+[Coming from strichliste 1](/docs/migrate-from-strichliste2/#coming-from-strichliste-1).
+If your install has an `/api`, you are already on 2 or newer.
+
+## Backup
+
+Set up a nightly backup *before* you use strichliste for real money. This works
+while it is running:
 
 ```bash
-docker compose pull && docker compose up -d
+docker compose exec app rm -f /app/var/backup.db
+docker compose exec app php bin/console dbal:run-sql "VACUUM INTO '/app/var/backup.db'"
+docker compose cp app:/app/var/backup.db strichliste-$(date +%F).db
 ```
 
-You stay on version 3. Database changes are applied on start.
+In a cron job, use `docker compose exec -T`. With your own database server, use
+`mysqldump` or `pg_dump` instead. For the Postgres bundled with a git checkout:
+
+```bash
+docker compose exec -T database pg_dump -U strichliste strichliste > strichliste-$(date +%F).sql
+```
+
+**To restore** an SQLite backup, copy the file back and restart:
+
+```bash
+docker compose cp ./your-backup.db app:/app/var/data.db
+docker compose exec -u root app chown www-data /app/var/data.db
+docker compose restart app
+```
+
+Try it once before you need it.
+
+> `docker compose down` is safe. `docker compose down -v` **deletes all data**.
 
 ## Change settings
 
@@ -68,11 +141,6 @@ Most installs inside a LAN don't need it. If you want it:
   `HTTP_PORT=80` in `.env`, and uncomment the `443` line in
   `docker-compose.yml`. The certificate comes from Let's Encrypt, so the server
   must be reachable from the internet. Protect it with a password.
-
-## When something breaks
-
-Run `docker compose logs app`. It shows startup progress, requests and errors.
-For uptime monitoring, check `GET /api/settings`: it returns 200 and JSON.
 
 ## Choosing a database
 
@@ -114,6 +182,18 @@ Then apply the schema:
 ```bash
 php bin/console doctrine:migrations:migrate
 ```
+
+## When something breaks
+
+Run `docker compose logs app`. It shows startup progress, requests and errors.
+For uptime monitoring, check `GET /api/settings`: it returns 200 and JSON.
+
+## Common pitfalls
+
+* Using SQLite? Check the folder owner/group — otherwise strichliste can't
+  write to it.
+* JSON API requests need a `Content-Type: application/json` header — without
+  it the request is rejected.
 
 ## Bare metal (without Docker)
 
@@ -170,45 +250,4 @@ php bin/console asset-map:compile
    Errors land in your PHP-FPM/web-server error log — the app does not write
    log files of its own.
 
-## Common pitfalls
-
-* Using SQLite? Check the folder owner/group — otherwise strichliste can't
-  write to it.
-* JSON API requests need a `Content-Type: application/json` header — without
-  it the request is rejected.
-
-## Keeping your existing data
-
-**Already running strichliste 2 or newer?** There is **no import step** —
-strichliste 3 starts on your existing database and upgrades it on first boot.
-Step by step: [Migrate from strichliste 2](/docs/migrate-from-strichliste2/).
-
-Coming from the much older **strichliste 1**? Import it with version 1.8.2
-first: [Coming from strichliste 1](/docs/migrate-from-strichliste2/#coming-from-strichliste-1).
-(If your install already serves an `/api`, you are on 2 or newer and need no
-import.)
-
-**Installed from a git checkout?** You can
-[switch to the new setup](https://github.com/strichliste/strichliste-backend#switch-from-a-source-build)
-and keep your data. Only if you use the bundled Postgres, stay on the checkout
-and update with `git pull && make prod`.
-
-## Before you rely on it for real money
-
-Set up a nightly backup *before* go-live. This works while strichliste is
-running:
-
-```bash
-docker compose exec app rm -f /app/var/backup.db
-docker compose exec app php bin/console dbal:run-sql "VACUUM INTO '/app/var/backup.db'"
-docker compose cp app:/app/var/backup.db strichliste-$(date +%F).db
-```
-
-In a cron job, use `docker compose exec -T`. With your own database server, use
-`mysqldump` or `pg_dump` instead.
-
-> `docker compose down` is safe. `docker compose down -v` **deletes all data**.
-
-The README's
-[backup, upgrades & rollback section](https://github.com/strichliste/strichliste-backend#backup-upgrades-rollback)
-covers restore and rollback in full. Test your backup before you need it.
+**To update**, back up, get the new code and repeat steps 2, 3 and 5.

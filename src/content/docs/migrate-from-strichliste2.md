@@ -1,15 +1,20 @@
 ---
-title: Migrate from strichliste 2
-description: Point strichliste 3 at your existing database — no export, no import.
+title: Upgrade from strichliste 2
+description: Upgrade strichliste 2 to 3 and keep all users, balances and bookings. No export, no import.
 order: 6
 ---
 
-strichliste 3 starts directly on a strichliste 2 database. On first boot it
-upgrades the schema and keeps all users, balances, articles and history.
-The API keeps its exact shape, so barcode scanners and apps keep working
-(undo via the API now follows the
-[payment.undo](/docs/configuration/#paymentundo) window). The separate web
-frontend is gone — strichliste 3 serves the UI itself.
+strichliste 3 starts directly on your strichliste 2 database. On the first start
+it upgrades it and keeps all users, balances, articles and history. Plan about
+30 minutes.
+
+**What changes:** the separate web frontend is gone, strichliste 3 brings its
+own. Barcode scanners and apps keep working, because the API stays the same.
+Only undo via the API now follows the
+[payment.undo](/docs/configuration/#paymentundo) window.
+
+**Already running strichliste 2 with Docker from a git checkout?** You don't need
+this guide. Back up, then run `git pull && make prod`.
 
 ## 1. Stop strichliste 2 and back up
 
@@ -31,7 +36,7 @@ back.
 ## 2. Point strichliste 3 at your database
 
 On the machine that will run strichliste 3, create a folder and download
-`docker-compose.yml` as shown in [Install](/install/#install-with-docker-compose),
+`docker-compose.yml` as shown in [Install](/install/#install),
 but **don't start it yet**. A new machine is fine, it only needs to reach the
 database.
 
@@ -101,6 +106,6 @@ users, balances and transactions. You add the articles by hand afterwards.
    ```
 
 3. You now have a `data.db`. Use it as the SQLite file in
-   [step 2](#2-point-strichliste-3-at-your-database) above.
+   [step 3](#3-start-it) above.
 
 Keep the original `database.sqlite` as your backup.
