@@ -27,6 +27,10 @@ See how many Club-Mate went this week, or what should be in the cash box. User
 names never appear. It is off by default:
 [turn it on](/docs/prometheus/#turn-it-on).
 
+**Changed in 3.1.1:** the address is now `/metrics` instead of
+`/metrics/prometheus`. The old Metrics page is now called **Statistics** and lives
+at `/statistics`.
+
 ## How to update
 
 1. [Make a backup](/install/#backup).

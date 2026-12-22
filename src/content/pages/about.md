@@ -34,9 +34,9 @@ statistics, and an API for barcode scanners and phone apps.
 * **Transfers and split invoice** — send money to another account with an
   optional comment, or split one order across several members. You see
   everyone's exact share before you submit.
-* **Statistics** — a system metrics page (sum of all balances for cash-box
-  reconciliation, transaction volume, top articles) and a personal metrics
-  page per user.
+* **Statistics** — a page for the whole system (sum of all balances for cash-box
+  reconciliation, transaction volume, top articles) and a personal one
+  per user.
 * **Prometheus endpoint** <span class="since">since 3.1.0</span> — [graphs and alerts](/docs/prometheus/)
   for users, balances and purchases, for example in Grafana. Off by default.
 * **Search** — find users and articles from the header on every page.
@@ -55,7 +55,7 @@ statistics, and an API for barcode scanners and phone apps.
 
 ![Splitting a pizza bill between three people, with each share shown](../../assets/screenshots/split-invoice.png)
 
-![strichliste metrics: sum of all balances, users, transactions and daily turnover](../../assets/screenshots/metrics.png)
+![strichliste statistics: sum of all balances, users, transactions and daily turnover](../../assets/screenshots/metrics.png)
 
 ## Architecture
 

@@ -86,7 +86,7 @@ older `strichliste.yaml` keeps working.
 
 | key | type | default | what it does |
 | --- | --- | --- | --- |
-| `prometheus` <span class="since">since 3.1.0</span> | bool | `false` | Serves numbers for [Prometheus](/docs/prometheus/) at `/metrics/prometheus`. There is no login: everyone in your network can read them. |
+| `prometheus` <span class="since">since 3.1.0</span> | bool | `false` | Serves numbers for [Prometheus](/docs/prometheus/) at `/metrics`. There is no login: everyone in your network can read them. |
 
 ## paypal
 

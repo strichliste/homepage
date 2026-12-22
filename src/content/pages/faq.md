@@ -29,7 +29,7 @@ proxy in front. See [Install](/install/) for details.
 No. It's a payment *link*, not a verified payment integration: the account is
 credited when the member returns from PayPal, but strichliste cannot confirm
 the payment completed. Reconcile your PayPal account against the books, the
-same way you compare the cash box against the metrics page.
+same way you compare the cash box against the statistics page.
 
 ## Can I import users from LDAP?
 

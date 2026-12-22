@@ -17,20 +17,18 @@ the fridge.
    ```
 
 2. Run `docker compose up -d` and open
-   `http://<server-ip>:8080/metrics/prometheus`. You should see a list of
-   numbers.
+   `http://<server-ip>:8080/metrics`. You should see a list of numbers.
 
 3. Add strichliste to your `prometheus.yml`:
 
    ```yaml
    scrape_configs:
      - job_name: strichliste
-       metrics_path: /metrics/prometheus
        static_configs:
          - targets: ["your-server:8080"]
    ```
 
-**Page not found?** An older `docker-compose.yml` doesn't pass the variable on,
+**You see the Statistics page instead?** Then it is still off. An older `docker-compose.yml` doesn't pass the variable on,
 see [Configuration](/docs/configuration/#with-variables). If you use your own
 `strichliste.yaml`, add this line below `strichliste:` instead, indented like
 `article:`:
@@ -38,6 +36,9 @@ see [Configuration](/docs/configuration/#with-variables). If you use your own
 ```yaml
 metrics: { prometheus: true }
 ```
+
+**Still on 3.1.0?** There the address is `/metrics/prometheus`. When you update,
+remove `metrics_path` from your `prometheus.yml`.
 
 > There is no login, so everyone in your network can read the numbers. User names
 > never appear.
