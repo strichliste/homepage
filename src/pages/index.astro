@@ -13,7 +13,7 @@ import { formatDate, getNewsPosts, isoDate, newsPath } from '../lib/news';
 const posts = (await getNewsPosts()).slice(0, 3);
 
 const install = `mkdir strichliste && cd strichliste
-curl -fLO https://github.com/strichliste/strichliste-backend/releases/download/v3.0.2/docker-compose.yml
+curl -fLO https://github.com/strichliste/strichliste-backend/releases/latest/download/docker-compose.yml
 docker compose up -d`;
 
 const jsonLd = {
@@ -125,7 +125,7 @@ const jsonLd = {
         </li>
         <li>
           <h3>Open to your ideas</h3>
-          <p>Build your own client with the <a href="/docs/api/">REST API</a>.</p>
+          <p>Use the <a href="/docs/api/">REST API</a> or draw graphs with <a href="/docs/prometheus/">Prometheus</a>.</p>
         </li>
       </ul>
     </div>

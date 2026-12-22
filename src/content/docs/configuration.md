@@ -1,24 +1,65 @@
 ---
 title: Configuration
-description: Every setting in config/strichliste.yaml, with defaults.
+description: "Every strichliste setting with its default. Change them with environment variables in .env or in strichliste.yaml."
 order: 2
 ---
 
-All behavior is configured in **one file**, `config/strichliste.yaml`, under
-the `parameters.strichliste` key. The same values drive the web UI and are
-exposed to API clients via `GET /api/settings`.
+There are two ways to change a setting. With Docker, variables are the easiest.
 
-Applying changes:
+## With variables
 
-* **Bare metal**: edit the file, then `php bin/console cache:clear`.
+<span class="since">since 3.1.0</span> Every setting has a variable: `STRICHLISTE_` plus its path in
+capitals.
+
+| setting | variable |
+| --- | --- |
+| `i18n.language` | `STRICHLISTE_I18N_LANGUAGE` |
+| `article.perPage` | `STRICHLISTE_ARTICLE_PER_PAGE` |
+| `account.boundary.lower` | `STRICHLISTE_ACCOUNT_BOUNDARY_LOWER` |
+
+1. Add the ones you want to change to `.env`, next to your
+   `docker-compose.yml`:
+
+   ```dotenv
+   STRICHLISTE_I18N_LANGUAGE=de
+   STRICHLISTE_I18N_TIMEZONE=Europe/Berlin
+   STRICHLISTE_ACCOUNT_BOUNDARY_LOWER=-5000
+   STRICHLISTE_PAYMENT_DEPOSIT_STEPS=[100,500,1000]
+   ```
+
+2. Run `docker compose up -d`.
+
+> **Installed before 3.1.0?** Your `docker-compose.yml` doesn't pass these
+> variables on yet. Keep a copy of it, download the
+> [new one](https://github.com/strichliste/strichliste-backend/releases/latest/download/docker-compose.yml)
+> once and repeat your own changes in it. It needs Docker Compose 2.24 or newer.
+
+Good to know:
+
+* Where the tables below say `false` = no limit, use a very high number like
+  `2000000000`. To allow undo forever, leave
+  `STRICHLISTE_PAYMENT_UNDO_TIMEOUT=` empty.
+* **Bare metal**: put the variables in `.env.local`.
+* All names are at the top of
+  [`strichliste.yaml`](https://github.com/strichliste/strichliste-backend/blob/master/config/strichliste.yaml).
+
+## With a settings file
+
+This works in every version. Plain values in this file win over variables, so an
+older `strichliste.yaml` keeps working.
+
 * **Docker**:
   1. Download
-     [`strichliste.yaml`](https://github.com/strichliste/strichliste-backend/releases/download/v3.0.2/strichliste.yaml)
+     [`strichliste.yaml`](https://github.com/strichliste/strichliste-backend/releases/latest/download/strichliste.yaml)
      into the folder with your `docker-compose.yml` and edit it.
   2. Uncomment the `strichliste.yaml` line in `docker-compose.yml`.
   3. Run `docker compose up -d --force-recreate`. Do this after every change.
+* **Bare metal**: edit `config/strichliste.yaml`, then run
+  `php bin/console cache:clear`.
 
-Two recurring datatypes:
+`GET /api/settings` shows the values in use.
+
+## Types
 
 * **money** — always integer **cents**: `1000` = 10.00 €. There is no
   floating-point money anywhere.
@@ -32,8 +73,8 @@ Two recurring datatypes:
 | --- | --- | --- | --- |
 | `enabled` | bool | `true` | Master switch for the article system. Off: no *Buy* tab on user pages, no article routes in the UI. |
 | `autoOpen` | bool | `false` | When on, a user's page opens on the *Buy* tab instead of *Cash*. |
-| `perPage` | int or `false` | `20` | How many articles the *Buy* tab shows, most bought first. *Show more* reveals the next ones, the search always finds all. `0` or `false` shows everything. |
-| `favorites` | int or `false` | `3` | How many of a user's most bought articles are shown as buttons on the *Cash* tab. `0` or `false` hides them. |
+| `perPage` <span class="since">since 3.0.4</span> | int or `false` | `20` | How many articles the *Buy* tab shows, most bought first. *Show more* reveals the next ones, the search always finds all. `0` or `false` shows everything. |
+| `favorites` <span class="since">since 3.0.4</span> | int or `false` | `3` | How many of a user's most bought articles are shown as buttons on the *Cash* tab. `0` or `false` hides them. |
 
 ## common
 
@@ -41,11 +82,18 @@ Two recurring datatypes:
 | --- | --- | --- | --- |
 | `idleTimeout` | int (ms) | `30000` | After this many milliseconds without input, the screen returns to the user list — so it is never left on someone's account page. `0` disables. (Needs JavaScript; without JS there is simply no auto-return.) |
 
+## metrics
+
+| key | type | default | what it does |
+| --- | --- | --- | --- |
+| `prometheus` <span class="since">since 3.1.0</span> | bool | `false` | Serves numbers for [Prometheus](/docs/prometheus/) at `/metrics/prometheus`. There is no login: everyone in your network can read them. |
+
 ## paypal
 
 | key | type | default | what it does |
 | --- | --- | --- | --- |
 | `enabled` | bool | `false` | Show a PayPal top-up option on user pages. **Change `recipient` before enabling** — the shipped placeholder is a stranger's address. |
+| `sandbox` | bool | `true` | Uses PayPal's test system, so no real money moves. Set it to `false` for real payments. |
 | `recipient` | string | `foo@bar.de` (placeholder!) | The receiving PayPal account (e-mail address). |
 | `fee` | int (percent) | `0` | Percentage added **on top** of the chosen amount and paid by the user, so PayPal's cut doesn't drain the cash box. Example: top-up 10 €, `fee: 3` → user pays 10.30 €, account is credited 10 €. |
 

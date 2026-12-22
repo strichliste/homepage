@@ -27,7 +27,7 @@ statistics, and an API for barcode scanners and phone apps.
   buy with one tap. The most bought articles come first, and the search finds
   the rest. A USB barcode scanner works on a user's page without drivers or
   setup.
-* **Favorites** — your three most bought articles are buttons right on your
+* **Favorites** <span class="since">since 3.0.4</span> — your three most bought articles are buttons right on your
   page. The number is configurable.
 * **Receipt and undo** — after each booking you see what was booked, with an
   Undo button next to it. How long undo works is configurable.
@@ -37,6 +37,8 @@ statistics, and an API for barcode scanners and phone apps.
 * **Statistics** — a system metrics page (sum of all balances for cash-box
   reconciliation, transaction volume, top articles) and a personal metrics
   page per user.
+* **Prometheus endpoint** <span class="since">since 3.1.0</span> — [graphs and alerts](/docs/prometheus/)
+  for users, balances and purchases, for example in Grafana. Off by default.
 * **Search** — find users and articles from the header on every page.
 * **PayPal top-up** *(optional)* — users can settle their balance via
   paypal.me-style payment links, with a configurable percentage fee passed on

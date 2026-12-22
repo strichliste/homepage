@@ -70,5 +70,7 @@ Wi-Fi stops mattering.
   `/user/{id}`.
 * **Space dashboard**: `GET /api/metrics` serves the global numbers (sum of
   balances, transaction counts, top articles) as JSON.
+* **Prometheus and Grafana** <span class="since">since 3.1.0</span>: turn on the
+  [Prometheus endpoint](/docs/prometheus/).
 * **Events/MQTT**: strichliste emits no webhooks or MQTT messages —
   integrations poll the [API](/docs/api/).

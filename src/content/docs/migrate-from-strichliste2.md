@@ -1,7 +1,7 @@
 ---
 title: Upgrade from strichliste 2
 description: Upgrade strichliste 2 to 3 and keep all users, balances and bookings. No export, no import.
-order: 6
+order: 7
 ---
 
 strichliste 3 starts directly on your strichliste 2 database. On the first start

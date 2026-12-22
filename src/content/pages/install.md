@@ -22,11 +22,11 @@ Any recent Docker Desktop has it. A Raspberry Pi 4 or 5 with a 64-bit OS works
 too.
 
 1. Create a folder and download
-   [`docker-compose.yml`](https://github.com/strichliste/strichliste-backend/releases/download/v3.0.2/docker-compose.yml):
+   [`docker-compose.yml`](https://github.com/strichliste/strichliste-backend/releases/latest/download/docker-compose.yml):
 
    ```bash
    mkdir strichliste && cd strichliste
-   curl -fLO https://github.com/strichliste/strichliste-backend/releases/download/v3.0.2/docker-compose.yml
+   curl -fLO https://github.com/strichliste/strichliste-backend/releases/latest/download/docker-compose.yml
    ```
 
 2. Start it:
@@ -123,17 +123,19 @@ Try it once before you need it.
 
 ## Change settings
 
-**Port, version, database or reverse proxy:** these go into a file called
-`.env`. Download the example, edit it and start again:
+Settings go into a file called `.env`, next to your `docker-compose.yml`. If you
+don't have one yet, download the example, edit it and start again:
 
 ```bash
-curl -fL -o .env https://github.com/strichliste/strichliste-backend/releases/download/v3.0.2/example.env
+curl -fL -o .env https://github.com/strichliste/strichliste-backend/releases/latest/download/example.env
 docker compose up -d
 ```
 
-**Currency, language, timezone, limits and buttons:** these are in
-`strichliste.yaml`. [Configuration](/docs/configuration/) shows how to change
-them and lists every setting.
+* **Port, version, database or reverse proxy:** see the comments in the file.
+* **Currency, language, timezone, limits and buttons:** add them to the same file
+  <span class="since">since 3.1.0</span>, for example `STRICHLISTE_I18N_LANGUAGE=de`.
+  [Configuration](/docs/configuration/) lists every setting and explains what to
+  do if you installed an older version.
 
 ## HTTPS
 
@@ -191,6 +193,7 @@ php bin/console doctrine:migrations:migrate
 
 Run `docker compose logs app`. It shows startup progress, requests and errors.
 For uptime monitoring, check `GET /api/settings`: it returns 200 and JSON.
+For numbers and graphs, use [Prometheus](/docs/prometheus/) <span class="since">since 3.1.0</span>.
 
 ## Common pitfalls
 
