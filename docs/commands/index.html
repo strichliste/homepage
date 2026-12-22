@@ -14,7 +14,7 @@
 <tbody>
 <tr>
 <td><code>app:user:status &lt;user&gt; &lt;true|false&gt;</code></td>
-<td>Deactivate (<code>true</code>) or reactivate (<code>false</code>) an account, by name or id.</td>
+<td>Activate (<code>true</code>) or deactivate (<code>false</code>) an account, by name or id.</td>
 </tr>
 <tr>
 <td><code>app:user:cleanup</code></td>
@@ -44,10 +44,9 @@
 <code>POST /api/user/{id}/transaction</code> books the opening balance.</li>
 </ul>
 <h2 id="user-status">User status</h2>
-<p>Deactivates or reactivates a user account by id or name. Note the second
-argument is <code>disable</code>, so the sense is inverted: <strong><code>true</code> deactivates</strong> the
-account, <code>false</code> brings it back.</p>
-<pre class="astro-code github-light-high-contrast" style="background-color:#ffffff;color:#010409; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#702C00">php</span><span style="color:#032563"> bin/console</span><span style="color:#032563"> app:user:status</span><span style="color:#A0111F"> &lt;</span><span style="color:#032563">userI</span><span style="color:#010409">d</span><span style="color:#A0111F">&gt;</span><span style="color:#A0111F"> &lt;</span><span style="color:#032563">disabl</span><span style="color:#010409">e</span><span style="color:#A0111F">&gt;</span></span></code></pre>
+<p>Activates or deactivates a user account by id or name. <strong>Before 3.0.1 it was the
+other way round:</strong> <code>true</code> deactivated the account. Check your scripts.</p>
+<pre class="astro-code github-light-high-contrast" style="background-color:#ffffff;color:#010409; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#702C00">php</span><span style="color:#032563"> bin/console</span><span style="color:#032563"> app:user:status</span><span style="color:#A0111F"> &lt;</span><span style="color:#032563">userI</span><span style="color:#010409">d</span><span style="color:#A0111F">&gt;</span><span style="color:#A0111F"> &lt;</span><span style="color:#032563">activ</span><span style="color:#010409">e</span><span style="color:#A0111F">&gt;</span></span></code></pre>
 <div class="table-scroll"><table>
 <thead>
 <tr>
@@ -61,8 +60,8 @@ account, <code>false</code> brings it back.</p>
 <td>username or id</td>
 </tr>
 <tr>
-<td>disable</td>
-<td><code>true</code> deactivates the account, <code>false</code> reactivates it</td>
+<td>active</td>
+<td><code>true</code> activates the account, <code>false</code> deactivates it</td>
 </tr>
 </tbody>
 </table></div>
