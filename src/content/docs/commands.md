@@ -12,7 +12,7 @@ docker compose exec app php bin/console …
 
 | Command | Purpose |
 | --- | --- |
-| `app:user:status <user> <true\|false>` | Deactivate (`true`) or reactivate (`false`) an account, by name or id. |
+| `app:user:status <user> <true\|false>` | Activate (`true`) or deactivate (`false`) an account, by name or id. |
 | `app:user:cleanup` | Bulk-disable accounts inactive for longer than an interval. |
 | `app:retire-data` | **Delete** transactions older than an interval — the data-privacy tool. |
 | `cache:clear` | Apply `strichliste.yaml` changes (bare metal; the Docker entrypoint does this on boot). |
@@ -30,18 +30,17 @@ The import commands for strichliste 1 and LDAP were removed in 3.0.0.
 
 ## User status
 
-Deactivates or reactivates a user account by id or name. Note the second
-argument is `disable`, so the sense is inverted: **`true` deactivates** the
-account, `false` brings it back.
+Activates or deactivates a user account by id or name. **Before 3.0.1 it was the
+other way round:** `true` deactivated the account. Check your scripts.
 
 ```bash
-php bin/console app:user:status <userId> <disable>
+php bin/console app:user:status <userId> <active>
 ```
 
 | argument | description |
 | --- | --- |
 | userId | username or id |
-| disable | `true` deactivates the account, `false` reactivates it |
+| active | `true` activates the account, `false` deactivates it |
 
 ## Cleanup accounts
 

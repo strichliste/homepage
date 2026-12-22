@@ -24,8 +24,10 @@ statistics, and an API for barcode scanners and phone apps.
   one-tap buttons or a free amount field. Balances may go negative down to a
   limit you set.
 * **Articles with barcodes** — keep a product list ("Club-Mate, 1.50 €") and
-  buy with one tap. The most bought articles come first. A USB barcode
-  scanner works on a user's page without drivers or setup.
+  buy with one tap. A USB barcode scanner works on a user's page without
+  drivers or setup.
+* **Favorites** — your three most bought articles are buttons right on your
+  page. The number is configurable.
 * **Receipt and undo** — after each booking you see what was booked, with an
   Undo button next to it. How long undo works is configurable.
 * **Transfers and split invoice** — send money to another account with an
@@ -46,7 +48,7 @@ statistics, and an API for barcode scanners and phone apps.
 * **REST API + OpenAPI docs** — everything above is scriptable; see the
   [API documentation](/docs/api/).
 
-![Buying a drink in strichliste: article buttons, a receipt with Undo and recent transactions](../../assets/screenshots/user-buy.png)
+![A user page in strichliste: the three most bought articles as buttons, and a receipt with Undo](../../assets/screenshots/user-favorites.png)
 
 ![Splitting a pizza bill between three people, with each share shown](../../assets/screenshots/split-invoice.png)
 

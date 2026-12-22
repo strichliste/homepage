@@ -1,7 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import phoneDark from '../assets/screenshots/phone-dark.png';
-import userBuy from '../assets/screenshots/user-buy.png';
+import userFavorites from '../assets/screenshots/user-favorites.png';
 import splitInvoice from '../assets/screenshots/split-invoice.png';
 import metrics from '../assets/screenshots/metrics.png';
 import TallySheet from '../components/TallySheet.astro';
@@ -24,7 +24,7 @@ const jsonLd = {
   operatingSystem: 'Web',
   url: Astro.site?.toString(),
   description: SITE_DESCRIPTION,
-  screenshot: new URL(userBuy.src, Astro.site).toString(),
+  screenshot: new URL(userFavorites.src, Astro.site).toString(),
   offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR' },
   license: 'https://opensource.org/licenses/MIT',
   softwareHelp: new URL('/docs/', Astro.site).toString(),
@@ -61,7 +61,7 @@ const jsonLd = {
       <li>
         <span class="strokes" aria-hidden="true"><i></i><i></i></span>
         <h3>Pick your drink</h3>
-        <p>What people buy most comes first. A barcode scanner works too.</p>
+        <p>Your three favorites are one tap away. A barcode scanner works too.</p>
       </li>
       <li>
         <span class="strokes" aria-hidden="true"><i></i><i></i><i></i></span>
@@ -71,14 +71,14 @@ const jsonLd = {
     </ol>
     <div class="screens">
       <Image
-        src={userBuy}
-        alt="Buying a drink in strichliste: article buttons, a receipt with Undo and recent transactions"
+        src={userFavorites}
+        alt="A user page in strichliste: the three most bought articles as buttons, and a receipt with Undo"
         widths={[640, 960, 1280, 1920]}
         sizes="(min-width: 1240px) 900px, 75vw"
       />
       <Image
         src={phoneDark}
-        alt="strichliste on a phone in dark mode, ready to scan a barcode"
+        alt="strichliste on a phone in dark mode, right after buying a Club-Mate"
         widths={[320, 640]}
         sizes="(min-width: 700px) 25vw, 300px"
       />

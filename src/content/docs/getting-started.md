@@ -51,6 +51,9 @@ For any other amount, type it into the custom field and tap **+** or **−**.
 Balance: €3.50. That's the everyday loop at the kiosk: tap your name, tap what
 you took, drop coins in the cash box now and then.
 
+The **Cash** tab now also has a Club-Mate button. strichliste shows your three
+most bought articles there, so next time one tap is enough.
+
 ## 5. Undo a mistake
 
 Tap **Undo** on the receipt, or the arrow next to a recent transaction.
