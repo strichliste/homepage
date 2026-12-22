@@ -15,7 +15,7 @@ export const bootstrapTables = defineHastPlugin({
       ctx.wrapNode(node, {
         type: 'element',
         tagName: 'div',
-        properties: { className: 'table-responsive' },
+        properties: { className: ['table-responsive'] },
         children: [],
       });
     },
