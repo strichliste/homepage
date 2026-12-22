@@ -9,12 +9,16 @@ articles right on your page.
 
 <!--more-->
 
-![A user page in strichliste 3.0.4: Coffee, Water and Chocolate Bar as buttons at the top right](../../assets/screenshots/user-favorites.png)
+![A user page in strichliste 3.0.4: Coffee, Water and Chocolate Bar as buttons next to the tabs](../../assets/screenshots/user-favorites.png)
 
 ## What's new since 3.0.0
 
 * **Your favorites as buttons.** Want more, fewer or none? Set
   [`article.favorites`](/docs/configuration/#article).
+* **Shorter article list:** the Buy tab starts with the 20 most bought articles.
+  Tap **Show more** or search for the rest. Change the number with
+  [`article.perPage`](/docs/configuration/#article).
+* **More room on large screens.**
 * **Better on phones:** the message with the Undo button is now at the bottom of
   the screen, so the buttons no longer move.
 * **Much easier to install:** [download one file and start it](/install/). It also

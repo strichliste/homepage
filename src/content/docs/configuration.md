@@ -32,6 +32,7 @@ Two recurring datatypes:
 | --- | --- | --- | --- |
 | `enabled` | bool | `true` | Master switch for the article system. Off: no *Buy* tab on user pages, no article routes in the UI. |
 | `autoOpen` | bool | `false` | When on, a user's page opens on the *Buy* tab instead of *Cash*. |
+| `perPage` | int or `false` | `20` | How many articles the *Buy* tab shows, most bought first. *Show more* reveals the next ones, the search always finds all. `0` or `false` shows everything. |
 | `favorites` | int or `false` | `3` | How many of a user's most bought articles are shown as buttons on the *Cash* tab. `0` or `false` hides them. |
 
 ## common
