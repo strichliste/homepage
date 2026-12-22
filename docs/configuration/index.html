@@ -1,16 +1,22 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Configuration · strichliste</title><meta name="description" content="Every setting in config/strichliste.yaml, with defaults."><link rel="canonical" href="https://www.strichliste.org/docs/configuration/"><meta property="og:site_name" content="strichliste"><meta property="og:type" content="website"><meta property="og:title" content="Configuration"><meta property="og:description" content="Every setting in config/strichliste.yaml, with defaults."><meta property="og:url" content="https://www.strichliste.org/docs/configuration/"><meta property="og:image" content="https://www.strichliste.org/_astro/strichliste-blur.Gk1A4Lko.jpg"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Configuration"><meta name="twitter:description" content="Every setting in config/strichliste.yaml, with defaults."><meta name="twitter:image" content="https://www.strichliste.org/_astro/strichliste-blur.Gk1A4Lko.jpg"><link rel="alternate" type="application/rss+xml" href="https://www.strichliste.org/index.xml" title="strichliste — the digital tally sheet for hackerspaces &amp; clubs"><link rel="icon" sizes="128x128" href="/img/common/logo-touch-icon.png"><link rel="apple-touch-icon" href="/img/common/logo-touch-icon.png"><script>
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Configuration · strichliste</title><meta name="description" content="Every setting in config/strichliste.yaml, with defaults."><link rel="canonical" href="https://www.strichliste.org/docs/configuration/"><meta property="og:site_name" content="strichliste"><meta property="og:type" content="website"><meta property="og:title" content="Configuration"><meta property="og:description" content="Every setting in config/strichliste.yaml, with defaults."><meta property="og:url" content="https://www.strichliste.org/docs/configuration/"><meta property="og:image" content="https://www.strichliste.org/_astro/strichliste-blur.Gk1A4Lko.jpg"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Configuration"><meta name="twitter:description" content="Every setting in config/strichliste.yaml, with defaults."><meta name="twitter:image" content="https://www.strichliste.org/_astro/strichliste-blur.Gk1A4Lko.jpg"><link rel="alternate" type="application/rss+xml" href="https://www.strichliste.org/index.xml" title="strichliste — the digital tally sheet for hackerspaces &amp; clubs"><link rel="icon" sizes="128x128" href="/img/common/logo-touch-icon.png"><link rel="apple-touch-icon" href="/img/common/logo-touch-icon.png"><style>@font-face{font-family:"Atkinson Hyperlegible Next-c42db61c5c8048d3";src:url("/_astro/fonts/0e919ac60dbb60e0.woff2") format("woff2");font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;font-weight:400;font-style:normal;}@font-face{font-family:"Atkinson Hyperlegible Next-c42db61c5c8048d3";src:url("/_astro/fonts/1f2071eaea7276f5.woff2") format("woff2");font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;font-weight:700;font-style:normal;}@font-face{font-family:"Atkinson Hyperlegible Next-c42db61c5c8048d3";src:url("/_astro/fonts/cc6eb9e09dd30439.woff2") format("woff2");font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;font-weight:800;font-style:normal;}@font-face{font-family:"Atkinson Hyperlegible Next-c42db61c5c8048d3 fallback: Arial";src:local("Arial");font-display:swap;font-weight:400;font-style:normal;size-adjust:99.5961%;ascent-override:98.7991%;descent-override:31.7282%;line-gap-override:0%;}@font-face{font-family:"Atkinson Hyperlegible Next-c42db61c5c8048d3 fallback: Arial";src:local("Arial Bold");font-display:swap;font-weight:700;font-style:normal;size-adjust:92.5038%;ascent-override:106.374%;descent-override:34.1608%;line-gap-override:0%;}@font-face{font-family:"Atkinson Hyperlegible Next-c42db61c5c8048d3 fallback: Arial";src:local("Arial Bold");font-display:swap;font-weight:800;font-style:normal;size-adjust:92.5038%;ascent-override:106.374%;descent-override:34.1608%;line-gap-override:0%;}:root{--font-sans:"Atkinson Hyperlegible Next-c42db61c5c8048d3","Atkinson Hyperlegible Next-c42db61c5c8048d3 fallback: Arial",system-ui,sans-serif;}</style><link rel="preload" href="/_astro/fonts/0e919ac60dbb60e0.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/_astro/fonts/cc6eb9e09dd30439.woff2" as="font" type="font/woff2" crossorigin><style>@font-face{font-family:"Atkinson Hyperlegible Mono-16c24584d19f146f";src:url("/_astro/fonts/302a708b96456162.woff2") format("woff2");font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;font-weight:400;font-style:normal;}@font-face{font-family:"Atkinson Hyperlegible Mono-16c24584d19f146f fallback: Courier New";src:local("Courier New");font-display:swap;font-weight:400;font-style:normal;size-adjust:105.3162%;ascent-override:93.4329%;descent-override:30.0049%;}:root{--font-mono:"Atkinson Hyperlegible Mono-16c24584d19f146f","Atkinson Hyperlegible Mono-16c24584d19f146f fallback: Courier New",ui-monospace,monospace;}</style><style>@font-face{font-family:"Reenie Beanie-259ca48650969b64";src:url("/_astro/fonts/950b9880340c3ef8.woff2") format("woff2");font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;font-weight:400;font-style:normal;}:root{--font-pen:"Reenie Beanie-259ca48650969b64",cursive;}</style><script>
       // Marker for progressive enhancement: the burger menu only collapses
       // the nav when scripting is available; without JS the nav stays open.
       document.documentElement.classList.add('js');
-    </script><link rel="stylesheet" href="/_astro/Layout.C0MOS8mF.css"></head><body><a class="visually-hidden-focusable p-2" href="#main">Skip to main content</a><header class="header container d-flex justify-content-between align-items-end flex-wrap"><a class="logo" href="/"><img src="/_astro/strichliste-logo.Dv_sgQBX_179dzA.webp" alt="strichliste — home" loading="eager" decoding="async" width="251" height="35"></a><nav aria-label="Main" class="site-nav"><button type="button" class="nav-toggle" aria-expanded="false" aria-controls="site-menu"><span class="nav-toggle-icon" aria-hidden="true"></span>Menu</button><ul class="nav" id="site-menu" role="list"><li><a href="/">Home</a></li><li><a href="/about/">About</a></li><li><a href="/install/">Install</a></li><li class="active"><a href="/docs/" aria-current="true">Docs</a></li><li><a href="https://demo.strichliste.org">Demo</a></li><li><a href="https://github.com/strichliste">Source</a></li><li><a href="/faq/">FAQ</a></li></ul></nav></header><main id="main" tabindex="-1"><div class="container"><div class="row content margin-bottom-20"><h1>Configuration</h1><p>All behavior is configured in <strong>one file</strong>, <code>config/strichliste.yaml</code>, under
+    </script><link rel="stylesheet" href="/_astro/Layout.BIVrE1ty.css"></head><body><a class="skip-link" href="#main">Skip to main content</a><header class="site-header"><div class="wrap"><a class="logo" href="/"><img src="/_astro/strichliste-logo.Dv_sgQBX_179dzA.webp" alt="strichliste — home" loading="eager" decoding="async" width="251" height="35"></a><nav aria-label="Main" class="site-nav"><button type="button" class="nav-toggle" aria-expanded="false" aria-controls="site-menu">Menu</button><ul id="site-menu" role="list"><li><a href="/about/">About</a></li><li><a href="/install/">Install</a></li><li><a href="/docs/" aria-current="true">Docs</a></li><li><a href="/faq/">FAQ</a></li><li><a href="/news/">News</a></li><li><a href="https://github.com/strichliste">GitHub</a></li><li><a class="nav-demo" href="https://demo.strichliste.org">Live demo</a></li></ul></nav></div></header><main id="main" tabindex="-1"><div class="wrap page has-aside"><aside><details open><summary>Documentation</summary><nav aria-label="Documentation"><ul role="list"><li><a href="/docs/getting-started/">Getting started</a></li><li><a href="/docs/configuration/" aria-current="page">Configuration</a><ul role="list"><li><a href="#article">article</a></li><li><a href="#common">common</a></li><li><a href="#paypal">paypal</a></li><li><a href="#user">user</a></li><li><a href="#i18n">i18n</a></li><li><a href="#accountboundary">account.boundary</a></li><li><a href="#payment">payment</a></li><li><a href="#paymentundo">payment.undo</a></li><li><a href="#paymentboundary">payment.boundary</a></li><li><a href="#paymenttransactions">payment.transactions</a></li><li><a href="#paymentsplitinvoice">payment.splitInvoice</a></li><li><a href="#paymentdeposit--paymentdispense">payment.deposit / payment.dispense</a></li></ul></li><li><a href="/docs/commands/">Console commands</a></li><li><a href="/docs/api/">REST API</a></li><li><a href="/docs/screen/">The screen by the fridge</a></li><li><a href="/docs/migrate-from-strichliste2/">Upgrade from strichliste 2</a></li></ul></nav></details></aside><div class="prose"><h1>Configuration</h1><p>All behavior is configured in <strong>one file</strong>, <code>config/strichliste.yaml</code>, under
 the <code>parameters.strichliste</code> key. The same values drive the web UI and are
 exposed to API clients via <code>GET /api/settings</code>.</p>
 <p>Applying changes:</p>
 <ul>
 <li><strong>Bare metal</strong>: edit the file, then <code>php bin/console cache:clear</code>.</li>
-<li><strong>Docker</strong>: bind-mount your copy into the <code>app</code> service — the entrypoint
-recompiles the cache on every boot, so a restart applies it. See the
-README section <em>“Settings without rebuilding”</em> for the exact snippet.</li>
+<li><strong>Docker</strong>:
+<ol>
+<li>Download
+<a href="https://github.com/strichliste/strichliste-backend/releases/download/v3.0.2/strichliste.yaml"><code>strichliste.yaml</code></a>
+into the folder with your <code>docker-compose.yml</code> and edit it.</li>
+<li>Uncomment the <code>strichliste.yaml</code> line in <code>docker-compose.yml</code>.</li>
+<li>Run <code>docker compose up -d --force-recreate</code>. Do this after every change.</li>
+</ol>
+</li>
 </ul>
 <p>Two recurring datatypes:</p>
 <ul>
@@ -21,7 +27,7 @@ floating-point money anywhere.</li>
 (<a href="https://www.php.net/manual/en/datetime.formats.relative.php">format reference</a>).</li>
 </ul>
 <h2 id="article">article</h2>
-<div class="table-responsive"><table class="table">
+<div class="table-scroll"><table>
 <thead>
 <tr>
 <th>key</th>
@@ -46,7 +52,7 @@ floating-point money anywhere.</li>
 </tbody>
 </table></div>
 <h2 id="common">common</h2>
-<div class="table-responsive"><table class="table">
+<div class="table-scroll"><table>
 <thead>
 <tr>
 <th>key</th>
@@ -65,7 +71,7 @@ floating-point money anywhere.</li>
 </tbody>
 </table></div>
 <h2 id="paypal">paypal</h2>
-<div class="table-responsive"><table class="table">
+<div class="table-scroll"><table>
 <thead>
 <tr>
 <th>key</th>
@@ -99,7 +105,7 @@ floating-point money anywhere.</li>
 signed, single-use return link. strichliste does <strong>not</strong> verify with PayPal
 that the money arrived — reconcile your PayPal account against the books.</p>
 <h2 id="user">user</h2>
-<div class="table-responsive"><table class="table">
+<div class="table-scroll"><table>
 <thead>
 <tr>
 <th>key</th>
@@ -118,7 +124,7 @@ that the money arrived — reconcile your PayPal account against the books.</p>
 </tbody>
 </table></div>
 <h2 id="i18n">i18n</h2>
-<div class="table-responsive"><table class="table">
+<div class="table-scroll"><table>
 <thead>
 <tr>
 <th>key</th>
@@ -167,7 +173,7 @@ that the money arrived — reconcile your PayPal account against the books.</p>
 </tbody>
 </table></div>
 <h2 id="accountboundary">account.boundary</h2>
-<div class="table-responsive"><table class="table">
+<div class="table-scroll"><table>
 <thead>
 <tr>
 <th>key</th>
@@ -196,7 +202,7 @@ that the money arrived — reconcile your PayPal account against the books.</p>
 UI shows. The API ignores them. To limit amounts everywhere, use
 <code>payment.boundary</code> and <code>account.boundary</code>.</p>
 <h2 id="paymentundo">payment.undo</h2>
-<div class="table-responsive"><table class="table">
+<div class="table-scroll"><table>
 <thead>
 <tr>
 <th>key</th>
@@ -230,7 +236,7 @@ UI shows. The API ignores them. To limit amounts everywhere, use
 falls outside it, <code>DELETE …/transaction/{id}</code> is refused with
 <code>TransactionNotDeletableException</code>.</p>
 <h2 id="paymentboundary">payment.boundary</h2>
-<div class="table-responsive"><table class="table">
+<div class="table-scroll"><table>
 <thead>
 <tr>
 <th>key</th>
@@ -255,7 +261,7 @@ falls outside it, <code>DELETE …/transaction/{id}</code> is refused with
 </tbody>
 </table></div>
 <h2 id="paymenttransactions">payment.transactions</h2>
-<div class="table-responsive"><table class="table">
+<div class="table-scroll"><table>
 <thead>
 <tr>
 <th>key</th>
@@ -274,7 +280,7 @@ falls outside it, <code>DELETE …/transaction/{id}</code> is refused with
 </tbody>
 </table></div>
 <h2 id="paymentsplitinvoice">payment.splitInvoice</h2>
-<div class="table-responsive"><table class="table">
+<div class="table-scroll"><table>
 <thead>
 <tr>
 <th>key</th>
@@ -295,7 +301,7 @@ falls outside it, <code>DELETE …/transaction/{id}</code> is refused with
 <h2 id="paymentdeposit--paymentdispense">payment.deposit / payment.dispense</h2>
 <p>Deposit = putting money in; dispense = taking money out. Both share the same
 shape:</p>
-<div class="table-responsive"><table class="table">
+<div class="table-scroll"><table>
 <thead>
 <tr>
 <th>key</th>
@@ -325,4 +331,4 @@ shape:</p>
 </tr>
 </tbody>
 </table></div>
-</div></div></main><footer class="footer"><div class="container"><p>strichliste is <a href="https://github.com/strichliste">open source on GitHub</a> (MIT license) · <a href="/news/">News</a> · <a href="/index.xml">RSS feed</a> · <a href="/impressum/">Impressum</a> · <a href="/datenschutz/">Datenschutz</a></p></div></footer><script type="module">var e=document.querySelector(`.nav-toggle`),t=e?.closest(`nav`);e&&t&&(e.addEventListener(`click`,()=>{let t=e.getAttribute(`aria-expanded`)===`true`;e.setAttribute(`aria-expanded`,String(!t))}),t.addEventListener(`keydown`,t=>{t.key===`Escape`&&e.getAttribute(`aria-expanded`)===`true`&&(e.setAttribute(`aria-expanded`,`false`),e.focus())}));</script></body></html>
+</div></div></main><footer class="site-footer"><div class="wrap"><p>Free and open source under the MIT license.</p><ul role="list"><li><a href="https://github.com/strichliste">GitHub</a></li><li><a href="/index.xml">RSS feed</a></li><li><a href="/impressum/">Impressum</a></li><li><a href="/datenschutz/">Datenschutz</a></li></ul></div></footer><script type="module">var e=document.querySelector(`.nav-toggle`),t=e?.closest(`nav`);e&&t&&(e.addEventListener(`click`,()=>{let t=e.getAttribute(`aria-expanded`)===`true`;e.setAttribute(`aria-expanded`,String(!t))}),t.addEventListener(`keydown`,t=>{t.key===`Escape`&&e.getAttribute(`aria-expanded`)===`true`&&(e.setAttribute(`aria-expanded`,`false`),e.focus())})),document.querySelectorAll(`pre`).forEach(e=>{let t=document.createElement(`div`);t.className=`code`;let n=document.createElement(`button`);n.type=`button`,n.className=`copy`,n.textContent=`Copy`,n.addEventListener(`click`,async()=>{try{await navigator.clipboard.writeText(e.innerText.trim()),n.textContent=`Copied`}catch{n.textContent=`Copy failed`}setTimeout(()=>n.textContent=`Copy`,2e3)}),e.replaceWith(t),t.append(e,n)});</script></body></html><script type="module">var e=document.querySelector(`aside details`);e&&matchMedia(`(max-width: 899px)`).matches&&(e.open=!1);</script>

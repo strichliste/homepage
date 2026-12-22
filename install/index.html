@@ -1,94 +1,116 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Install strichliste · strichliste</title><meta name="description" content="How to install strichliste 3: with Docker (recommended) or directly on your own server."><link rel="canonical" href="https://www.strichliste.org/install/"><meta property="og:site_name" content="strichliste"><meta property="og:type" content="website"><meta property="og:title" content="Install strichliste"><meta property="og:description" content="How to install strichliste 3: with Docker (recommended) or directly on your own server."><meta property="og:url" content="https://www.strichliste.org/install/"><meta property="og:image" content="https://www.strichliste.org/_astro/strichliste-blur.Gk1A4Lko.jpg"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Install strichliste"><meta name="twitter:description" content="How to install strichliste 3: with Docker (recommended) or directly on your own server."><meta name="twitter:image" content="https://www.strichliste.org/_astro/strichliste-blur.Gk1A4Lko.jpg"><link rel="alternate" type="application/rss+xml" href="https://www.strichliste.org/index.xml" title="strichliste — the digital tally sheet for hackerspaces &amp; clubs"><link rel="icon" sizes="128x128" href="/img/common/logo-touch-icon.png"><link rel="apple-touch-icon" href="/img/common/logo-touch-icon.png"><script>
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Install and update strichliste · strichliste</title><meta name="description" content="Install strichliste with Docker Compose in a few minutes, update it with one command, or upgrade from strichliste 2 and keep all your data."><link rel="canonical" href="https://www.strichliste.org/install/"><meta property="og:site_name" content="strichliste"><meta property="og:type" content="website"><meta property="og:title" content="Install and update strichliste"><meta property="og:description" content="Install strichliste with Docker Compose in a few minutes, update it with one command, or upgrade from strichliste 2 and keep all your data."><meta property="og:url" content="https://www.strichliste.org/install/"><meta property="og:image" content="https://www.strichliste.org/_astro/strichliste-blur.Gk1A4Lko.jpg"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Install and update strichliste"><meta name="twitter:description" content="Install strichliste with Docker Compose in a few minutes, update it with one command, or upgrade from strichliste 2 and keep all your data."><meta name="twitter:image" content="https://www.strichliste.org/_astro/strichliste-blur.Gk1A4Lko.jpg"><link rel="alternate" type="application/rss+xml" href="https://www.strichliste.org/index.xml" title="strichliste — the digital tally sheet for hackerspaces &amp; clubs"><link rel="icon" sizes="128x128" href="/img/common/logo-touch-icon.png"><link rel="apple-touch-icon" href="/img/common/logo-touch-icon.png"><style>@font-face{font-family:"Atkinson Hyperlegible Next-c42db61c5c8048d3";src:url("/_astro/fonts/0e919ac60dbb60e0.woff2") format("woff2");font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;font-weight:400;font-style:normal;}@font-face{font-family:"Atkinson Hyperlegible Next-c42db61c5c8048d3";src:url("/_astro/fonts/1f2071eaea7276f5.woff2") format("woff2");font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;font-weight:700;font-style:normal;}@font-face{font-family:"Atkinson Hyperlegible Next-c42db61c5c8048d3";src:url("/_astro/fonts/cc6eb9e09dd30439.woff2") format("woff2");font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;font-weight:800;font-style:normal;}@font-face{font-family:"Atkinson Hyperlegible Next-c42db61c5c8048d3 fallback: Arial";src:local("Arial");font-display:swap;font-weight:400;font-style:normal;size-adjust:99.5961%;ascent-override:98.7991%;descent-override:31.7282%;line-gap-override:0%;}@font-face{font-family:"Atkinson Hyperlegible Next-c42db61c5c8048d3 fallback: Arial";src:local("Arial Bold");font-display:swap;font-weight:700;font-style:normal;size-adjust:92.5038%;ascent-override:106.374%;descent-override:34.1608%;line-gap-override:0%;}@font-face{font-family:"Atkinson Hyperlegible Next-c42db61c5c8048d3 fallback: Arial";src:local("Arial Bold");font-display:swap;font-weight:800;font-style:normal;size-adjust:92.5038%;ascent-override:106.374%;descent-override:34.1608%;line-gap-override:0%;}:root{--font-sans:"Atkinson Hyperlegible Next-c42db61c5c8048d3","Atkinson Hyperlegible Next-c42db61c5c8048d3 fallback: Arial",system-ui,sans-serif;}</style><link rel="preload" href="/_astro/fonts/0e919ac60dbb60e0.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/_astro/fonts/cc6eb9e09dd30439.woff2" as="font" type="font/woff2" crossorigin><style>@font-face{font-family:"Atkinson Hyperlegible Mono-16c24584d19f146f";src:url("/_astro/fonts/302a708b96456162.woff2") format("woff2");font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;font-weight:400;font-style:normal;}@font-face{font-family:"Atkinson Hyperlegible Mono-16c24584d19f146f fallback: Courier New";src:local("Courier New");font-display:swap;font-weight:400;font-style:normal;size-adjust:105.3162%;ascent-override:93.4329%;descent-override:30.0049%;}:root{--font-mono:"Atkinson Hyperlegible Mono-16c24584d19f146f","Atkinson Hyperlegible Mono-16c24584d19f146f fallback: Courier New",ui-monospace,monospace;}</style><style>@font-face{font-family:"Reenie Beanie-259ca48650969b64";src:url("/_astro/fonts/950b9880340c3ef8.woff2") format("woff2");font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;font-weight:400;font-style:normal;}:root{--font-pen:"Reenie Beanie-259ca48650969b64",cursive;}</style><script>
       // Marker for progressive enhancement: the burger menu only collapses
       // the nav when scripting is available; without JS the nav stays open.
       document.documentElement.classList.add('js');
-    </script><link rel="stylesheet" href="/_astro/Layout.C0MOS8mF.css"></head><body><a class="visually-hidden-focusable p-2" href="#main">Skip to main content</a><header class="header container d-flex justify-content-between align-items-end flex-wrap"><a class="logo" href="/"><img src="/_astro/strichliste-logo.Dv_sgQBX_179dzA.webp" alt="strichliste — home" loading="eager" decoding="async" width="251" height="35"></a><nav aria-label="Main" class="site-nav"><button type="button" class="nav-toggle" aria-expanded="false" aria-controls="site-menu"><span class="nav-toggle-icon" aria-hidden="true"></span>Menu</button><ul class="nav" id="site-menu" role="list"><li><a href="/">Home</a></li><li><a href="/about/">About</a></li><li class="active"><a href="/install/" aria-current="page">Install</a></li><li><a href="/docs/">Docs</a></li><li><a href="https://demo.strichliste.org">Demo</a></li><li><a href="https://github.com/strichliste">Source</a></li><li><a href="/faq/">FAQ</a></li></ul></nav></header><main id="main" tabindex="-1"><div class="container"><div class="row content margin-bottom-20"><h1>Install strichliste</h1><p>Installing <strong>strichliste 3</strong>, short version: use Docker, set two values in
-<code>.env</code>, run one command. The
-<a href="https://github.com/strichliste/strichliste-backend#readme">README</a> is the
-full operations manual (TLS, every setting, backup &amp; restore, upgrades,
-rollback); this page covers the essentials.</p>
-<blockquote>
-<p><strong>Security first:</strong> strichliste has no passwords anywhere — by design.
-Keep it reachable only inside your own network (LAN/VPN), or put a
-password-protecting proxy (HTTP basic auth) in front.
-<strong>Do not port-forward strichliste to the internet.</strong></p>
-</blockquote>
-<h2 id="try-it-in-five-minutes">Try it in five minutes</h2>
-<p>First time? <a href="/docs/getting-started/">Getting started</a> walks through this and
-your first booking.</p>
-<p>You need <strong>git</strong> and a <strong>running Docker</strong> (Engine 25+, Compose v2.30+ — any
-recent Docker Desktop qualifies):</p>
-<pre class="astro-code github-light" style="background-color:#fff;color:#24292e; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#6F42C1">git</span><span style="color:#032F62"> clone</span><span style="color:#032F62"> https://github.com/strichliste/strichliste-backend.git</span></span>
-<span class="line"><span style="color:#005CC5">cd</span><span style="color:#032F62"> strichliste-backend</span></span>
-<span class="line"><span style="color:#6F42C1">make</span><span style="color:#032F62"> up</span></span></code></pre>
-<p><code>make up</code> is <code>docker compose up -d --build --wait</code> with a longer first-boot
-timeout — the initial build downloads all dependencies and can outlast
-Docker’s default wait. No <code>make</code>? Run it directly:</p>
-<pre class="astro-code github-light" style="background-color:#fff;color:#24292e; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#6F42C1">docker</span><span style="color:#032F62"> compose</span><span style="color:#032F62"> up</span><span style="color:#005CC5"> -d</span><span style="color:#005CC5"> --build</span><span style="color:#005CC5"> --wait</span><span style="color:#005CC5"> --wait-timeout</span><span style="color:#005CC5"> 300</span></span></code></pre>
-<p>The first run takes a few minutes; later starts are quick. Then open
-<strong><a href="https://localhost">https://localhost</a></strong>. The browser shows a one-time certificate warning (in
-Chrome: <em>Your connection is not private</em> → <strong>Advanced</strong> → <strong>Proceed to
-localhost</strong>) — that’s the self-signed local certificate, expected on
-localhost. To silence it, run <code>make tls</code> once to trust the local CA (it asks
-for your password and only affects this machine). The database comes ready:
-add a user, add an article under <em>Article List</em>, buy it — that’s the whole
-loop.</p>
-<p>If ports 80/443 are already taken, set <code>HTTP_PORT</code> / <code>HTTPS_PORT</code> /
-<code>HTTP3_PORT</code> in <code>.env</code> and open the HTTPS port directly (e.g.
-<code>https://localhost:8443</code>).</p>
-<p>To wipe the dev data and start fresh: <code>docker compose down -v</code>, then <code>up</code>
-again.</p>
-<h2 id="production-with-docker-recommended">Production with Docker (recommended)</h2>
-<p>The repository ships a ready-to-run production container. It uses FrankenPHP
-(a web server with PHP built in) and keeps the app loaded between requests, so
-it stays fast even on a Raspberry Pi. It runs on arm64 too (Pi 4/5 with a
-64-bit OS).</p>
+    </script><link rel="stylesheet" href="/_astro/Layout.BIVrE1ty.css"></head><body><a class="skip-link" href="#main">Skip to main content</a><header class="site-header"><div class="wrap"><a class="logo" href="/"><img src="/_astro/strichliste-logo.Dv_sgQBX_179dzA.webp" alt="strichliste — home" loading="eager" decoding="async" width="251" height="35"></a><nav aria-label="Main" class="site-nav"><button type="button" class="nav-toggle" aria-expanded="false" aria-controls="site-menu">Menu</button><ul id="site-menu" role="list"><li><a href="/about/">About</a></li><li><a href="/install/" aria-current="page">Install</a></li><li><a href="/docs/">Docs</a></li><li><a href="/faq/">FAQ</a></li><li><a href="/news/">News</a></li><li><a href="https://github.com/strichliste">GitHub</a></li><li><a class="nav-demo" href="https://demo.strichliste.org">Live demo</a></li></ul></nav></div></header><main id="main" tabindex="-1"><div class="wrap page has-aside"><aside><details open><summary>On this page</summary><nav aria-label="On this page"><ul role="list"><li><a href="#install">Install</a></li><li><a href="#update">Update</a></li><li><a href="#upgrade-from-strichliste-2">Upgrade from strichliste 2</a></li><li><a href="#backup">Backup</a></li><li><a href="#change-settings">Change settings</a></li><li><a href="#https">HTTPS</a></li><li><a href="#choosing-a-database">Choosing a database</a></li><li><a href="#when-something-breaks">When something breaks</a></li><li><a href="#common-pitfalls">Common pitfalls</a></li><li><a href="#bare-metal-without-docker">Bare metal (without Docker)</a></li></ul></nav></details></aside><div class="prose"><h1>Install and update strichliste</h1><p>What do you want to do?</p>
+<div class="choices">
+<ul>
+<li><strong><a href="#install">Install strichliste</a></strong> You’re new here.</li>
+<li><strong><a href="#update">Update strichliste 3</a></strong> You already run version 3 and want the
+latest one.</li>
+<li><strong><a href="#upgrade-from-strichliste-2">Upgrade from strichliste 2</a></strong> You keep all
+users, balances and bookings.</li>
+</ul>
+</div>
+<h2 id="install">Install</h2>
+<p>You need <a href="https://docs.docker.com/engine/install/">Docker</a> with Compose v2.
+Any recent Docker Desktop has it. A Raspberry Pi 4 or 5 with a 64-bit OS works
+too.</p>
 <ol>
 <li>
-<p>Edit <code>.env</code>:</p>
-<ul>
-<li>set a unique <code>APP_SECRET</code> (<code>openssl rand -hex 32</code>),</li>
-<li>uncomment <code>COMPOSE_FILE=compose.yaml:compose.prod.yaml</code>, so a plain
-<code>docker compose up</code> later doesn’t start the development version,</li>
-<li>optionally set <code>SERVER_NAME</code>. Three choices:
-<ul>
-<li><code>localhost</code> (the default) — a self-signed certificate; browsers show
-a one-time warning.</li>
-<li><code>":80"</code> — plain HTTP, for when your own proxy handles HTTPS.</li>
-<li>a real hostname — automatic Let’s Encrypt certificates. Needs the box
-reachable from the internet, which goes against the LAN-only advice
-above, so most installs won’t want it.</li>
-</ul>
-</li>
-</ul>
-<p>Two things about <code>.env</code>: it is <strong>git-tracked</strong>, so your edits must survive
-<code>git pull</code> (watch for conflicts when upgrading). And a copy is <strong>baked
-into the image</strong> at build time — so never push a self-built image to a
-registry while <code>.env</code> holds real secrets; for registry deploys pass
-<code>APP_SECRET</code> as a real environment variable instead. No rebuild is needed
-after edits, though: <code>APP_SECRET</code>, <code>SERVER_NAME</code>, <code>DATABASE_URL</code> and the
-ports are read from <code>.env</code> each time you run the <code>up</code> command, so
-rerunning it applies them. (The app also warns on boot if <code>APP_SECRET</code> is
-still the committed value.)</p>
+<p>Create a folder and download
+<a href="https://github.com/strichliste/strichliste-backend/releases/download/v3.0.2/docker-compose.yml"><code>docker-compose.yml</code></a>:</p>
+<pre class="astro-code github-light-high-contrast" style="background-color:#ffffff;color:#010409; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#702C00">mkdir</span><span style="color:#032563"> strichliste</span><span style="color:#010409"> &amp;&amp; </span><span style="color:#512598">cd</span><span style="color:#032563"> strichliste</span></span>
+<span class="line"><span style="color:#702C00">curl</span><span style="color:#023B95"> -fLO</span><span style="color:#032563"> https://github.com/strichliste/strichliste-backend/releases/download/v3.0.2/docker-compose.yml</span></span></code></pre>
 </li>
 <li>
-<p>Start it with the raw command, or <code>make prod</code> (better for upgrades: it
-also re-pulls the base images, so FrankenPHP/PHP and Postgres security
-patches arrive — a plain <code>up --build</code> reuses the cached base layers):</p>
+<p>Start it:</p>
+<pre class="astro-code github-light-high-contrast" style="background-color:#ffffff;color:#010409; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#702C00">docker</span><span style="color:#032563"> compose</span><span style="color:#032563"> up</span><span style="color:#023B95"> -d</span></span></code></pre>
+</li>
+<li>
+<p>Open <strong><a href="http://localhost:8080">http://localhost:8080</a></strong>, or <code>http://&lt;server-ip&gt;:8080</code> from a tablet
+or phone in your network.</p>
 </li>
 </ol>
-<pre class="astro-code github-light" style="background-color:#fff;color:#24292e; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#6F42C1">docker</span><span style="color:#032F62"> compose</span><span style="color:#005CC5"> -f</span><span style="color:#032F62"> compose.yaml</span><span style="color:#005CC5"> -f</span><span style="color:#032F62"> compose.prod.yaml</span><span style="color:#032F62"> up</span><span style="color:#005CC5"> -d</span><span style="color:#005CC5"> --build</span><span style="color:#005CC5"> --wait</span></span>
-<span class="line"><span style="color:#6A737D"># or: make prod</span></span></code></pre>
-<p>The container waits for the database and applies migrations on every boot —
-first install and upgrade are the same command (<code>git pull &amp;&amp; make prod</code>).
-Health checks, restart policy and log rotation are preconfigured.</p>
-<p>There is <strong>no public prebuilt image</strong> yet — NAS/Portainer users build with
-<code>docker build --target frankenphp_prod</code> and push to their own registry (mind
-the baked-<code>.env</code> warning above).</p>
-<p>When something breaks, check <code>docker compose logs app</code> — access log, PHP
-errors and the entrypoint’s progress all go to container output. For uptime
-monitoring, probe <code>GET /api/settings</code> (cheap, unauthenticated, returns 200 +
-JSON).</p>
+<p>That’s all. The database is created on the first start.</p>
+<blockquote>
+<p><strong>Security first:</strong> strichliste has no passwords, by design. Keep it inside
+your own network (LAN/VPN), or put a password-protecting proxy in front.
+<strong>Do not port-forward strichliste to the internet.</strong></p>
+</blockquote>
+<p>Next: <a href="/docs/getting-started/#2-create-a-user">make your first booking</a>,
+<a href="#change-settings">change the settings</a> and <a href="#backup">set up a backup</a>.</p>
+<h2 id="update">Update</h2>
+<p>For strichliste 3. The <a href="https://github.com/strichliste/strichliste-backend/blob/master/CHANGELOG.md">changelog</a>
+shows what’s new.</p>
+<ol>
+<li>
+<p><a href="#backup">Make a backup</a>.</p>
+</li>
+<li>
+<p>Run this in the folder with your <code>docker-compose.yml</code>:</p>
+<pre class="astro-code github-light-high-contrast" style="background-color:#ffffff;color:#010409; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#702C00">docker</span><span style="color:#032563"> compose</span><span style="color:#032563"> pull</span><span style="color:#010409"> &amp;&amp; </span><span style="color:#702C00">docker</span><span style="color:#032563"> compose</span><span style="color:#032563"> up</span><span style="color:#023B95"> -d</span></span></code></pre>
+</li>
+</ol>
+<p>Your data and settings stay, and database changes are applied on start. You
+always get the latest version 3, never a surprise version 4.</p>
+<p><strong>Installed from a git checkout?</strong> Run <code>git pull &amp;&amp; make prod</code> instead. You can
+also <a href="https://github.com/strichliste/strichliste-backend#switch-from-a-source-build">switch to the setup above</a>,
+unless you use the bundled Postgres.</p>
+<p><strong>Something broke?</strong> Put the version you had before into <code>.env</code>, for example
+<code>STRICHLISTE_VERSION=3.0.2</code>, and run <code>docker compose up -d</code>. If it still doesn’t
+work, restore your backup.</p>
+<h2 id="upgrade-from-strichliste-2">Upgrade from strichliste 2</h2>
+<p>There is nothing to import. strichliste 3 starts on your existing database and
+upgrades it on the first start.</p>
+<p><strong>Classic install (PHP and web server):</strong></p>
+<ol>
+<li>Stop strichliste 2 and back up its database.</li>
+<li>Download the new <code>docker-compose.yml</code> and enter your database.</li>
+<li>Start strichliste 3 and copy your settings over.</li>
+</ol>
+<p>The <a href="/docs/migrate-from-strichliste2/">upgrade guide</a> has the commands for each
+step.</p>
+<p><strong>Docker install from a git checkout (2.1 or newer):</strong> back up your database,
+then run <code>git pull &amp;&amp; make prod</code>.</p>
+<p><strong>Still on strichliste 1?</strong> Convert your data first:
+<a href="/docs/migrate-from-strichliste2/#coming-from-strichliste-1">Coming from strichliste 1</a>.
+If your install has an <code>/api</code>, you are already on 2 or newer.</p>
+<h2 id="backup">Backup</h2>
+<p>Set up a nightly backup <em>before</em> you use strichliste for real money. This works
+while it is running:</p>
+<pre class="astro-code github-light-high-contrast" style="background-color:#ffffff;color:#010409; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#702C00">docker</span><span style="color:#032563"> compose</span><span style="color:#032563"> exec</span><span style="color:#032563"> app</span><span style="color:#032563"> rm</span><span style="color:#023B95"> -f</span><span style="color:#032563"> /app/var/backup.db</span></span>
+<span class="line"><span style="color:#702C00">docker</span><span style="color:#032563"> compose</span><span style="color:#032563"> exec</span><span style="color:#032563"> app</span><span style="color:#032563"> php</span><span style="color:#032563"> bin/console</span><span style="color:#032563"> dbal:run-sql</span><span style="color:#032563"> "VACUUM INTO '/app/var/backup.db'"</span></span>
+<span class="line"><span style="color:#702C00">docker</span><span style="color:#032563"> compose</span><span style="color:#032563"> cp</span><span style="color:#032563"> app:/app/var/backup.db</span><span style="color:#032563"> strichliste-</span><span style="color:#010409">$(</span><span style="color:#702C00">date</span><span style="color:#032563"> +%F</span><span style="color:#010409">)</span><span style="color:#032563">.db</span></span></code></pre>
+<p>In a cron job, use <code>docker compose exec -T</code>. With your own database server, use
+<code>mysqldump</code> or <code>pg_dump</code> instead. For the Postgres bundled with a git checkout:</p>
+<pre class="astro-code github-light-high-contrast" style="background-color:#ffffff;color:#010409; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#702C00">docker</span><span style="color:#032563"> compose</span><span style="color:#032563"> exec</span><span style="color:#023B95"> -T</span><span style="color:#032563"> database</span><span style="color:#032563"> pg_dump</span><span style="color:#023B95"> -U</span><span style="color:#032563"> strichliste</span><span style="color:#032563"> strichliste</span><span style="color:#A0111F"> &gt;</span><span style="color:#032563"> strichliste-</span><span style="color:#010409">$(</span><span style="color:#702C00">date</span><span style="color:#032563"> +%F</span><span style="color:#010409">)</span><span style="color:#032563">.sql</span></span></code></pre>
+<p><strong>To restore</strong> an SQLite backup, copy the file back and restart:</p>
+<pre class="astro-code github-light-high-contrast" style="background-color:#ffffff;color:#010409; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#702C00">docker</span><span style="color:#032563"> compose</span><span style="color:#032563"> cp</span><span style="color:#032563"> ./your-backup.db</span><span style="color:#032563"> app:/app/var/data.db</span></span>
+<span class="line"><span style="color:#702C00">docker</span><span style="color:#032563"> compose</span><span style="color:#032563"> exec</span><span style="color:#023B95"> -u</span><span style="color:#032563"> root</span><span style="color:#032563"> app</span><span style="color:#032563"> chown</span><span style="color:#032563"> www-data</span><span style="color:#032563"> /app/var/data.db</span></span>
+<span class="line"><span style="color:#702C00">docker</span><span style="color:#032563"> compose</span><span style="color:#032563"> restart</span><span style="color:#032563"> app</span></span></code></pre>
+<p>Try it once before you need it.</p>
+<blockquote>
+<p><code>docker compose down</code> is safe. <code>docker compose down -v</code> <strong>deletes all data</strong>.</p>
+</blockquote>
+<h2 id="change-settings">Change settings</h2>
+<p><strong>Port, version, database or reverse proxy:</strong> these go into a file called
+<code>.env</code>. Download the example, edit it and start again:</p>
+<pre class="astro-code github-light-high-contrast" style="background-color:#ffffff;color:#010409; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#702C00">curl</span><span style="color:#023B95"> -fL</span><span style="color:#023B95"> -o</span><span style="color:#032563"> .env</span><span style="color:#032563"> https://github.com/strichliste/strichliste-backend/releases/download/v3.0.2/example.env</span></span>
+<span class="line"><span style="color:#702C00">docker</span><span style="color:#032563"> compose</span><span style="color:#032563"> up</span><span style="color:#023B95"> -d</span></span></code></pre>
+<p><strong>Currency, language, timezone, limits and buttons:</strong> these are in
+<code>strichliste.yaml</code>. <a href="/docs/configuration/">Configuration</a> shows how to change
+them and lists every setting.</p>
+<h2 id="https">HTTPS</h2>
+<p>Most installs inside a LAN don’t need it. If you want it:</p>
+<ul>
+<li><strong>You have a reverse proxy</strong> (nginx, Traefik, Caddy): point it at port 8080
+and set <code>TRUSTED_PROXIES=private_ranges</code> in <code>.env</code>.</li>
+<li><strong>You have a public hostname:</strong> set <code>SERVER_NAME=strichliste.example.com</code> and
+<code>HTTP_PORT=80</code> in <code>.env</code>, and uncomment the <code>443</code> line in
+<code>docker-compose.yml</code>. The certificate comes from Let’s Encrypt, so the server
+must be reachable from the internet. Protect it with a password.</li>
+</ul>
 <h2 id="choosing-a-database">Choosing a database</h2>
 <p><strong>SQLite</strong>, <strong>MySQL/MariaDB</strong> and <strong>PostgreSQL</strong> are all supported — the
 database is a connection-string choice, not a code change:</p>
@@ -98,35 +120,41 @@ administration, one file to back up.</li>
 <li><strong>PostgreSQL / MariaDB</strong> — pick one when several devices write at once, or
 the instance is long-lived and busy.</li>
 </ul>
-<p><strong>With Docker</strong> you choose the database in <code>.env</code>. The bundled Postgres is the
-default. For something else, set <code>DATABASE_URL</code> to your connection string (an
-SQLite file, or an external MariaDB/MySQL or Postgres) and disable the bundled
-Postgres with an empty <code>COMPOSE_PROFILES=</code>. The image carries all three
-drivers and prepares the schema on boot. Single-container SQLite, for example
-(stored in the <code>app_var</code> volume — note the <strong>four</strong> slashes for an absolute
-path):</p>
-<pre class="astro-code github-light" style="background-color:#fff;color:#24292e; overflow-x: auto;" tabindex="0" data-language="dotenv"><code><span class="line"><span style="color:#E36209">DATABASE_URL</span><span style="color:#D73A49">=</span><span style="color:#032F62">"sqlite:////app/var/data.db"</span></span>
-<span class="line"><span style="color:#E36209">COMPOSE_PROFILES</span><span style="color:#D73A49">=</span></span></code></pre>
+<p><strong>With Docker</strong>, SQLite is the default and needs no setup. To use your own
+MySQL/MariaDB or PostgreSQL server, set <code>DATABASE_URL</code> in <code>.env</code>:</p>
+<pre class="astro-code github-light-high-contrast" style="background-color:#ffffff;color:#010409; overflow-x: auto;" tabindex="0" data-language="dotenv"><code><span class="line"><span style="color:#702C00">DATABASE_URL</span><span style="color:#A0111F">=</span><span style="color:#032563">"mysql://user:password@192.168.1.10:3306/strichliste?serverVersion=8.0.40&amp;charset=utf8mb4"</span></span></code></pre>
+<p>Use the server’s LAN IP, not <code>localhost</code>: inside the container, <code>localhost</code> is
+the container itself.</p>
 <p><strong>On bare metal</strong>, for example with <strong>mysql/mariadb</strong> on the same host:</p>
-<pre class="astro-code github-light" style="background-color:#fff;color:#24292e; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>DATABASE_URL="mysql://strichliste:32YourPassWord42@localhost/strichliste?serverVersion=10.11.2-MariaDB"</span></span></code></pre>
+<pre class="astro-code github-light-high-contrast" style="background-color:#ffffff;color:#010409; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>DATABASE_URL="mysql://strichliste:32YourPassWord42@localhost/strichliste?serverVersion=10.11.2-MariaDB"</span></span></code></pre>
 <p>Create a database and a separate user:</p>
-<pre class="astro-code github-light" style="background-color:#fff;color:#24292e; overflow-x: auto;" tabindex="0" data-language="sql"><code><span class="line"><span style="color:#D73A49">CREATE</span><span style="color:#D73A49"> DATABASE</span><span style="color:#6F42C1"> strichliste</span><span style="color:#24292E">;</span></span>
-<span class="line"><span style="color:#D73A49">CREATE</span><span style="color:#D73A49"> USER</span><span style="color:#24292E"> '</span><span style="color:#6F42C1">strichliste</span><span style="color:#24292E">'@</span><span style="color:#032F62">'localhost'</span><span style="color:#24292E"> IDENTIFIED </span><span style="color:#D73A49">BY</span><span style="color:#032F62"> '32YourPassWord42'</span><span style="color:#24292E">;</span></span>
-<span class="line"><span style="color:#D73A49">GRANT</span><span style="color:#24292E"> ALL PRIVILEGES </span><span style="color:#D73A49">ON</span><span style="color:#24292E"> strichliste.</span><span style="color:#D73A49">*</span><span style="color:#D73A49"> TO</span><span style="color:#032F62"> 'strichliste'</span><span style="color:#24292E">@</span><span style="color:#032F62">'localhost'</span><span style="color:#24292E">;</span></span>
-<span class="line"><span style="color:#24292E">FLUSH PRIVILEGES;</span></span></code></pre>
+<pre class="astro-code github-light-high-contrast" style="background-color:#ffffff;color:#010409; overflow-x: auto;" tabindex="0" data-language="sql"><code><span class="line"><span style="color:#A0111F">CREATE</span><span style="color:#A0111F"> DATABASE</span><span style="color:#512598"> strichliste</span><span style="color:#010409">;</span></span>
+<span class="line"><span style="color:#A0111F">CREATE</span><span style="color:#A0111F"> USER</span><span style="color:#010409"> '</span><span style="color:#512598">strichliste</span><span style="color:#010409">'@</span><span style="color:#032563">'localhost'</span><span style="color:#010409"> IDENTIFIED </span><span style="color:#A0111F">BY</span><span style="color:#032563"> '32YourPassWord42'</span><span style="color:#010409">;</span></span>
+<span class="line"><span style="color:#A0111F">GRANT</span><span style="color:#010409"> ALL PRIVILEGES </span><span style="color:#A0111F">ON</span><span style="color:#010409"> strichliste.</span><span style="color:#A0111F">*</span><span style="color:#A0111F"> TO</span><span style="color:#032563"> 'strichliste'</span><span style="color:#010409">@</span><span style="color:#032563">'localhost'</span><span style="color:#010409">;</span></span>
+<span class="line"><span style="color:#010409">FLUSH PRIVILEGES;</span></span></code></pre>
 <p>Then apply the schema:</p>
-<pre class="astro-code github-light" style="background-color:#fff;color:#24292e; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#6F42C1">php</span><span style="color:#032F62"> bin/console</span><span style="color:#032F62"> doctrine:migrations:migrate</span></span></code></pre>
+<pre class="astro-code github-light-high-contrast" style="background-color:#ffffff;color:#010409; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#702C00">php</span><span style="color:#032563"> bin/console</span><span style="color:#032563"> doctrine:migrations:migrate</span></span></code></pre>
+<h2 id="when-something-breaks">When something breaks</h2>
+<p>Run <code>docker compose logs app</code>. It shows startup progress, requests and errors.
+For uptime monitoring, check <code>GET /api/settings</code>: it returns 200 and JSON.</p>
+<h2 id="common-pitfalls">Common pitfalls</h2>
+<ul>
+<li>Using SQLite? Check the folder owner/group — otherwise strichliste can’t
+write to it.</li>
+<li>JSON API requests need a <code>Content-Type: application/json</code> header — without
+it the request is rejected.</li>
+</ul>
 <h2 id="bare-metal-without-docker">Bare metal (without Docker)</h2>
-<p>The classic setup still works, modernized:</p>
+<p>The classic setup still works:</p>
 <ol>
 <li><strong>Requirements</strong>: PHP ≥ 8.4 with <code>intl</code>, <code>ctype</code>, <code>iconv</code>, <code>json</code> and the
 PDO driver for your database (<code>pdo_sqlite</code>, <code>pdo_mysql</code> or <code>pdo_pgsql</code>);
 a web server with PHP-FPM.</li>
 <li><strong>Get the code</strong>: build from a git checkout:</li>
 </ol>
-<pre class="astro-code github-light" style="background-color:#fff;color:#24292e; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#6F42C1">composer</span><span style="color:#032F62"> install</span><span style="color:#005CC5"> --no-dev</span><span style="color:#005CC5"> --optimize-autoloader</span></span>
-<span class="line"><span style="color:#6F42C1">php</span><span style="color:#032F62"> bin/console</span><span style="color:#032F62"> importmap:install</span></span>
-<span class="line"><span style="color:#6F42C1">php</span><span style="color:#032F62"> bin/console</span><span style="color:#032F62"> asset-map:compile</span></span></code></pre>
+<pre class="astro-code github-light-high-contrast" style="background-color:#ffffff;color:#010409; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#702C00">composer</span><span style="color:#032563"> install</span><span style="color:#023B95"> --no-dev</span><span style="color:#023B95"> --optimize-autoloader</span></span>
+<span class="line"><span style="color:#702C00">php</span><span style="color:#032563"> bin/console</span><span style="color:#032563"> importmap:install</span></span>
+<span class="line"><span style="color:#702C00">php</span><span style="color:#032563"> bin/console</span><span style="color:#032563"> asset-map:compile</span></span></code></pre>
 <ol start="3">
 <li>
 <p><strong>Configure the database</strong> via environment (or <code>.env.local</code>) as shown
@@ -139,26 +167,26 @@ For Apache, the repository ships a rewrite rule in
 <a href="https://github.com/strichliste/strichliste-backend/blob/master/public/.htaccess.example"><code>public/.htaccess.example</code></a>
 — enable <code>mod_rewrite</code> and rename it to <code>.htaccess</code>. A minimal nginx
 server block:</p>
-<pre class="astro-code github-light" style="background-color:#fff;color:#24292e; overflow-x: auto;" tabindex="0" data-language="nginx"><code><span class="line"><span style="color:#D73A49">server</span><span style="color:#24292E"> {</span></span>
-<span class="line"><span style="color:#D73A49">    listen </span><span style="color:#005CC5">80</span><span style="color:#24292E">;</span></span>
-<span class="line"><span style="color:#D73A49">    server_name </span><span style="color:#24292E">strichliste.example.com;</span></span>
-<span class="line"><span style="color:#D73A49">    root </span><span style="color:#24292E">/var/www/strichliste/public;</span></span>
+<pre class="astro-code github-light-high-contrast" style="background-color:#ffffff;color:#010409; overflow-x: auto;" tabindex="0" data-language="nginx"><code><span class="line"><span style="color:#A0111F">server</span><span style="color:#010409"> {</span></span>
+<span class="line"><span style="color:#A0111F">    listen </span><span style="color:#023B95">80</span><span style="color:#010409">;</span></span>
+<span class="line"><span style="color:#A0111F">    server_name </span><span style="color:#010409">strichliste.example.com;</span></span>
+<span class="line"><span style="color:#A0111F">    root </span><span style="color:#010409">/var/www/strichliste/public;</span></span>
 <span class="line"></span>
-<span class="line"><span style="color:#D73A49">    location</span><span style="color:#6F42C1"> / </span><span style="color:#24292E">{</span></span>
-<span class="line"><span style="color:#D73A49">        try_files </span><span style="color:#24292E">$uri /index.php$is_args$args;</span></span>
-<span class="line"><span style="color:#24292E">    }</span></span>
+<span class="line"><span style="color:#A0111F">    location</span><span style="color:#702C00"> / </span><span style="color:#010409">{</span></span>
+<span class="line"><span style="color:#A0111F">        try_files </span><span style="color:#010409">$uri /index.php$is_args$args;</span></span>
+<span class="line"><span style="color:#010409">    }</span></span>
 <span class="line"></span>
-<span class="line"><span style="color:#D73A49">    location</span><span style="color:#D73A49"> ~</span><span style="color:#032F62"> ^/index\.php(/|$) </span><span style="color:#24292E">{</span></span>
-<span class="line"><span style="color:#6A737D">        # adjust to your PHP-FPM socket or 127.0.0.1:9000</span></span>
-<span class="line"><span style="color:#D73A49">        fastcgi_pass </span><span style="color:#24292E">unix:/run/php/php-fpm.sock;</span></span>
-<span class="line"><span style="color:#D73A49">        fastcgi_split_path_info </span><span style="color:#032F62">^(.+\.php)(/.*)$</span><span style="color:#24292E">;</span></span>
-<span class="line"><span style="color:#D73A49">        include </span><span style="color:#24292E">fastcgi_params;</span></span>
-<span class="line"><span style="color:#D73A49">        fastcgi_param </span><span style="color:#24292E">SCRIPT_FILENAME $realpath_root$fastcgi_script_name;</span></span>
-<span class="line"><span style="color:#D73A49">        fastcgi_param </span><span style="color:#24292E">DOCUMENT_ROOT $realpath_root;</span></span>
-<span class="line"><span style="color:#24292E">    }</span></span>
+<span class="line"><span style="color:#A0111F">    location</span><span style="color:#A0111F"> ~</span><span style="color:#032563"> ^/index\.php(/|$) </span><span style="color:#010409">{</span></span>
+<span class="line"><span style="color:#59636E">        # adjust to your PHP-FPM socket or 127.0.0.1:9000</span></span>
+<span class="line"><span style="color:#A0111F">        fastcgi_pass </span><span style="color:#010409">unix:/run/php/php-fpm.sock;</span></span>
+<span class="line"><span style="color:#A0111F">        fastcgi_split_path_info </span><span style="color:#032563">^(.+\.php)(/.*)$</span><span style="color:#010409">;</span></span>
+<span class="line"><span style="color:#A0111F">        include </span><span style="color:#010409">fastcgi_params;</span></span>
+<span class="line"><span style="color:#A0111F">        fastcgi_param </span><span style="color:#010409">SCRIPT_FILENAME $realpath_root$fastcgi_script_name;</span></span>
+<span class="line"><span style="color:#A0111F">        fastcgi_param </span><span style="color:#010409">DOCUMENT_ROOT $realpath_root;</span></span>
+<span class="line"><span style="color:#010409">    }</span></span>
 <span class="line"></span>
-<span class="line"><span style="color:#D73A49">    location</span><span style="color:#D73A49"> ~</span><span style="color:#032F62"> \.php$ </span><span style="color:#24292E">{ </span><span style="color:#D73A49">return</span><span style="color:#005CC5"> 404</span><span style="color:#24292E">; }</span></span>
-<span class="line"><span style="color:#24292E">}</span></span></code></pre>
+<span class="line"><span style="color:#A0111F">    location</span><span style="color:#A0111F"> ~</span><span style="color:#032563"> \.php$ </span><span style="color:#010409">{ </span><span style="color:#A0111F">return</span><span style="color:#023B95"> 404</span><span style="color:#010409">; }</span></span>
+<span class="line"><span style="color:#010409">}</span></span></code></pre>
 <p>This is the standard Symfony layout; the
 <a href="https://symfony.com/doc/current/setup/web_server_configuration.html">Symfony web-server docs</a>
 cover the TLS variant and the full Apache config.</p>
@@ -170,29 +198,5 @@ Errors land in your PHP-FPM/web-server error log — the app does not write
 log files of its own.</p>
 </li>
 </ol>
-<h2 id="common-pitfalls">Common pitfalls</h2>
-<ul>
-<li>Using SQLite? Check the folder owner/group — otherwise strichliste can’t
-write to it.</li>
-<li>JSON API requests need a <code>Content-Type: application/json</code> header — without
-it the request is rejected.</li>
-</ul>
-<h2 id="keeping-your-existing-data">Keeping your existing data</h2>
-<p><strong>Already running strichliste 2 or newer?</strong> There is <strong>no import step</strong> —
-strichliste 3 starts on your existing database and upgrades it on first boot.
-Step by step: <a href="/docs/migrate-from-strichliste2/">Migrate from strichliste 2</a>.</p>
-<p>Coming from the much older <strong>strichliste 1</strong>? Import it with version 1.8.2
-first: <a href="/docs/migrate-from-strichliste2/#coming-from-strichliste-1">Coming from strichliste 1</a>.
-(If your install already serves an <code>/api</code>, you are on 2 or newer and need no
-import.)</p>
-<h2 id="before-you-rely-on-it-for-real-money">Before you rely on it for real money</h2>
-<p>Set up a nightly backup <em>before</em> go-live. With the bundled Postgres it is a
-one-liner for cron:</p>
-<pre class="astro-code github-light" style="background-color:#fff;color:#24292e; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#6F42C1">docker</span><span style="color:#032F62"> compose</span><span style="color:#032F62"> exec</span><span style="color:#032F62"> database</span><span style="color:#032F62"> pg_dump</span><span style="color:#005CC5"> -U</span><span style="color:#032F62"> strichliste</span><span style="color:#032F62"> strichliste</span><span style="color:#D73A49"> &gt;</span><span style="color:#032F62"> strichliste-</span><span style="color:#24292E">$(</span><span style="color:#6F42C1">date</span><span style="color:#032F62"> +%F</span><span style="color:#24292E">)</span><span style="color:#032F62">.sql</span></span></code></pre>
-<p>For SQLite, snapshot it consistently even while running:</p>
-<pre class="astro-code github-light" style="background-color:#fff;color:#24292e; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#6F42C1">docker</span><span style="color:#032F62"> compose</span><span style="color:#032F62"> exec</span><span style="color:#032F62"> app</span><span style="color:#032F62"> php</span><span style="color:#032F62"> bin/console</span><span style="color:#032F62"> dbal:run-sql</span><span style="color:#032F62"> "VACUUM INTO '/app/var/backup.db'"</span></span>
-<span class="line"><span style="color:#6F42C1">docker</span><span style="color:#032F62"> compose</span><span style="color:#032F62"> cp</span><span style="color:#032F62"> app:/app/var/backup.db</span><span style="color:#032F62"> strichliste-</span><span style="color:#24292E">$(</span><span style="color:#6F42C1">date</span><span style="color:#032F62"> +%F</span><span style="color:#24292E">)</span><span style="color:#032F62">.db</span></span></code></pre>
-<p>The README’s
-<a href="https://github.com/strichliste/strichliste-backend#backup-upgrades-rollback">backup, upgrades &amp; rollback section</a>
-covers restore and rollback in full. Test your backup before you need it.</p>
-</div></div></main><footer class="footer"><div class="container"><p>strichliste is <a href="https://github.com/strichliste">open source on GitHub</a> (MIT license) · <a href="/news/">News</a> · <a href="/index.xml">RSS feed</a> · <a href="/impressum/">Impressum</a> · <a href="/datenschutz/">Datenschutz</a></p></div></footer><script type="module">var e=document.querySelector(`.nav-toggle`),t=e?.closest(`nav`);e&&t&&(e.addEventListener(`click`,()=>{let t=e.getAttribute(`aria-expanded`)===`true`;e.setAttribute(`aria-expanded`,String(!t))}),t.addEventListener(`keydown`,t=>{t.key===`Escape`&&e.getAttribute(`aria-expanded`)===`true`&&(e.setAttribute(`aria-expanded`,`false`),e.focus())}));</script></body></html>
+<p><strong>To update</strong>, back up, get the new code and repeat steps 2, 3 and 5.</p>
+</div></div></main><footer class="site-footer"><div class="wrap"><p>Free and open source under the MIT license.</p><ul role="list"><li><a href="https://github.com/strichliste">GitHub</a></li><li><a href="/index.xml">RSS feed</a></li><li><a href="/impressum/">Impressum</a></li><li><a href="/datenschutz/">Datenschutz</a></li></ul></div></footer><script type="module">var e=document.querySelector(`.nav-toggle`),t=e?.closest(`nav`);e&&t&&(e.addEventListener(`click`,()=>{let t=e.getAttribute(`aria-expanded`)===`true`;e.setAttribute(`aria-expanded`,String(!t))}),t.addEventListener(`keydown`,t=>{t.key===`Escape`&&e.getAttribute(`aria-expanded`)===`true`&&(e.setAttribute(`aria-expanded`,`false`),e.focus())})),document.querySelectorAll(`pre`).forEach(e=>{let t=document.createElement(`div`);t.className=`code`;let n=document.createElement(`button`);n.type=`button`,n.className=`copy`,n.textContent=`Copy`,n.addEventListener(`click`,async()=>{try{await navigator.clipboard.writeText(e.innerText.trim()),n.textContent=`Copied`}catch{n.textContent=`Copy failed`}setTimeout(()=>n.textContent=`Copy`,2e3)}),e.replaceWith(t),t.append(e,n)});</script></body></html><script type="module">var e=document.querySelector(`aside details`);e&&matchMedia(`(max-width: 899px)`).matches&&(e.open=!1);</script>
