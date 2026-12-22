@@ -1,5 +1,7 @@
 ---
 import { Image } from 'astro:assets';
+import phoneDark from '../assets/screenshots/phone-dark.png';
+import userBuy from '../assets/screenshots/user-buy.png';
 import { SITE_DESCRIPTION } from '../consts';
 import { features } from '../data/features';
 import { users } from '../data/users';
@@ -17,6 +19,7 @@ const jsonLd = {
   operatingSystem: 'Web',
   url: Astro.site?.toString(),
   description: SITE_DESCRIPTION,
+  screenshot: new URL(userBuy.src, Astro.site).toString(),
   offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR' },
   license: 'https://opensource.org/licenses/MIT',
   softwareHelp: new URL('/docs/', Astro.site).toString(),
@@ -55,6 +58,34 @@ const jsonLd = {
       <div class="col-md-4">
         <h2>Open Source</h2>
         <p>MIT licensed, hosted on GitHub. Issues and pull requests welcome.</p>
+      </div>
+    </section>
+
+    <section class="row margin-bottom-30" aria-labelledby="how-it-works">
+      <div class="headline col-12">
+        <h2 id="how-it-works">How it works</h2>
+      </div>
+      <p class="col-12">
+        Tap your name, pick your drink, done. strichliste keeps everyone's balance, and a wrong tap
+        is undone with one more.
+      </p>
+      <div class="col-md-9">
+        <Image
+          src={userBuy}
+          alt="Buying a drink in strichliste: article buttons, a receipt with Undo and recent transactions"
+          widths={[640, 960, 1280, 1920]}
+          sizes="(min-width: 768px) 75vw, 100vw"
+          class="img-fluid border rounded"
+        />
+      </div>
+      <div class="col-md-3 d-none d-md-block">
+        <Image
+          src={phoneDark}
+          alt="strichliste on a phone in dark mode, ready to scan a barcode"
+          widths={[320, 640]}
+          sizes="25vw"
+          class="img-fluid border rounded"
+        />
       </div>
     </section>
 

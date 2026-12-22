@@ -45,17 +45,21 @@ price 1.50.
 
 ## 4. Book something
 
-Back on the start page, tap your user. On the **Buy article** tab, tap
+Back on the start page, tap your user. Open the **Buy article** tab and tap
 Club-Mate — your balance drops to -€1.50.
 
-Now put money in: under **Deposit**, tap **+€5.00** (or use the custom
-amount field). Balance: €3.50. That's the everyday loop at the kiosk: tap
-your name, tap what you took, drop coins in the cash box now and then.
+![A user's page after buying a Club-Mate, with the receipt and Undo button at the top](../../assets/screenshots/user-buy.png)
+
+Now put money in: open the **Cash** tab and tap **+€5.00** under **Deposit**.
+For any other amount, type it into the custom field and tap **+** or **−**.
+Balance: €3.50. That's the everyday loop at the kiosk: tap your name, tap what
+you took, drop coins in the cash box now and then.
 
 ## 5. Undo a mistake
 
-Tap the undo arrow next to a recent transaction. Bookings stay undoable
-for 5 minutes (configurable) — after that they are final.
+Tap **Undo** on the receipt, or the arrow next to a recent transaction.
+Bookings stay undoable for 5 minutes (configurable) — after that they are
+final.
 
 ## Where next?
 

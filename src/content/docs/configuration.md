@@ -28,7 +28,7 @@ Two recurring datatypes:
 | key | type | default | what it does |
 | --- | --- | --- | --- |
 | `enabled` | bool | `true` | Master switch for the article system. Off: no *Buy* tab on user pages, no article routes in the UI. |
-| `autoOpen` | bool | `false` | When on, a user's page opens directly on the *Buy* tab — the intended mode for screens with a barcode scanner. |
+| `autoOpen` | bool | `false` | When on, a user's page opens on the *Buy* tab instead of *Cash*. |
 
 ## common
 
@@ -58,8 +58,8 @@ that the money arrived — reconcile your PayPal account against the books.
 
 | key | type | default | what it does |
 | --- | --- | --- | --- |
-| `dateFormat` | string | `'YYYY-MM-DD HH:mm:ss'` | Display format for timestamps. |
-| `timezone` | string | `'auto'` | Timezone for display; `auto` uses the server/browser default. |
+| `dateFormat` | string | `'YYYY-MM-DD HH:mm:ss'` | How dates look in the UI. Today and yesterday are shown as words. |
+| `timezone` | string | `'auto'` | Timezone for times in the UI, e.g. `'Europe/Berlin'`. `auto` uses the server's timezone, which is **UTC in Docker**. |
 | `language` | string | `'en'` | UI language. Shipped: `en`, `de`. |
 | `currency.name` | string | `'Euro'` | Currency name. |
 | `currency.symbol` | string | `'€'` | Symbol shown next to every amount. |
@@ -71,6 +71,12 @@ that the money arrived — reconcile your PayPal account against the books.
 | --- | --- | --- | --- |
 | `upper` | money or `false` | `20000` | Maximum balance (200 €). Transactions that would exceed it are rejected. `false` = no limit. |
 | `lower` | money or `false` | `-20000` | Minimum balance (−200 €) — i.e. **the credit line you extend to every member**. Decide this consciously before go-live. `false` = no limit. |
+
+## payment
+
+`transactions`, `splitInvoice`, `deposit` and `dispense` only change what the
+UI shows. The API ignores them. To limit amounts everywhere, use
+`payment.boundary` and `account.boundary`.
 
 ## payment.undo
 

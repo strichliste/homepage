@@ -1,6 +1,6 @@
 ---
 title: Console commands
-description: "Command-line tools: import, user cleanup, deleting old data, LDAP import."
+description: "Command-line tools: enable or disable users, clean up accounts, delete old data."
 order: 3
 ---
 
@@ -12,47 +12,21 @@ docker compose exec app php bin/console …
 
 | Command | Purpose |
 | --- | --- |
-| `app:import <file>` | Import a strichliste 1 `database.sqlite`. **Replaces all data** — refuses a non-empty database without `--force`. |
 | `app:user:status <user> <true\|false>` | Deactivate (`true`) or reactivate (`false`) an account, by name or id. |
 | `app:user:cleanup` | Bulk-disable accounts inactive for longer than an interval. |
 | `app:retire-data` | **Delete** transactions older than an interval — the data-privacy tool. |
-| `app:ldapimport` | Create/update users from an LDAP directory (cron-able). |
 | `cache:clear` | Apply `strichliste.yaml` changes (bare metal; the Docker entrypoint does this on boot). |
 | `doctrine:migrations:migrate` | Apply schema migrations (automatic in Docker). |
 
-## Import a strichliste 1 database
+## Importing users and data
 
-> **For migrating from strichliste 1 only.** If you are already on
-> strichliste 2 or newer, do **not** use this — point `DATABASE_URL` at
-> your existing database and start the app; the migrations run safely on it
-> (see [Install](/install/#keeping-your-existing-data)).
+The import commands for strichliste 1 and LDAP were removed in 3.0.0.
 
-```bash
-php bin/console app:import database.sqlite
-```
-
-**This replaces all data** — every existing user, transaction *and* article
-is deleted before the import. To guard against accidents it **refuses to run
-against a non-empty database unless you pass `--force`**, so only convert
-into a fresh install. It imports users and transactions; the product list is
-entered by hand afterwards. After a successful import the terminal outputs
-"Import done!".
-
-| argument / option | description |
-| --- | --- |
-| `<file>` | strichliste 1 SQLite database to import |
-| `--force` | Required when the target database already holds data (wipes it) |
-
-Importing into Docker — the file must be inside the container:
-
-```bash
-docker compose cp database.sqlite app:/tmp/old.sqlite
-docker compose exec app php bin/console app:import /tmp/old.sqlite
-```
-
-There is **no CSV / paper-list importer**. The practical route is a small
-shell loop over the [API](/docs/api/): `POST /api/user` per member, then
-`POST /api/user/{id}/transaction` with the opening balance.
+* **strichliste 1**: import with the old version 1.8.2 first, see
+  [Coming from strichliste 1](/docs/migrate-from-strichliste2/#coming-from-strichliste-1).
+* **LDAP, CSV or a paper list**: write a small script against the
+  [API](/docs/api/). `POST /api/user` creates a member,
+  `POST /api/user/{id}/transaction` books the opening balance.
 
 ## User status
 
@@ -98,43 +72,6 @@ php bin/console app:retire-data --days=3 --months=10 --confirm
 | --- | --- |
 | days / months / years | Age threshold |
 | confirm | Skip the confirmation question |
-
-## Import from LDAP
-
-**Attention:** this command needs the `symfony/ldap` package, which ships
-only as a dev dependency — production installs (including the stock Docker
-image) don't have it. On a bare-metal install run:
-
-```bash
-composer require symfony/ldap
-```
-
-It also needs PHP's `ldap` extension, which the stock Docker image lacks
-too — in practice LDAP import is bare-metal-only.
-
-Bare minimum example:
-
-```bash
-php bin/console app:ldapimport --host=ldap.company.tld \
-  --bindDn="cn=reader,ou=ldapuser,dc=company" \
-  --password="yourpass" --baseDn="ou=employee,dc=company"
-```
-
-| option | description |
-| --- | --- |
-| host | hostname or IP |
-| port | port of your LDAP server (default: 636) |
-| ssl | none, ssl or tls (default: ssl) |
-| bindDn | LDAP user |
-| password | Password |
-| baseDn | LDAP base DN |
-| query | LDAP filter query (default: `($userField=*)`) |
-| userField | Username field (default: `uid`) |
-| emailField | Mail address field (default: off) |
-| update | Update the mail address if the user exists (default: off) |
-
-You can run this command as a cronjob to pick up changes in your LDAP
-directory, e.g. new members or changed mail addresses.
 
 ## Getting data out
 

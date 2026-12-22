@@ -45,9 +45,10 @@ recognized by their fast keystroke burst (keys < 200 ms apart, ending with
 Enter, ≥ 3 characters), so no driver or configuration is needed:
 
 * Scanning works **on a user's detail page only** — the flow at the fridge is:
-  tap your name, scan the bottle. (Set
-  [`article.autoOpen: true`](/docs/configuration/#article) so the page opens
-  on the buy tab — the intended setup for scanning.)
+  tap your name, scan the bottle. It works from any tab, and you can scan
+  several items in a row.
+* The page shows **Ready to scan** when it is listening. While someone types in
+  a field, scanning pauses. Tap **Enable scanning** to continue.
 * An unknown barcode shows an "unknown barcode" message and changes nothing.
 * To teach an article its barcode: open the article's edit page, click the
   barcode field, scan into it.

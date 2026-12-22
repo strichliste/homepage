@@ -31,6 +31,12 @@ credited when the member returns from PayPal, but strichliste cannot confirm
 the payment completed. Reconcile your PayPal account against the books, the
 same way you compare the cash box against the metrics page.
 
+## Can I import users from LDAP?
+
+Not anymore. The LDAP import was removed in 3.0.0. Members can add themselves
+at the screen, or you create them with a small script against the
+[API](/docs/api/).
+
 ## What about my members' data (GDPR)?
 
 strichliste stores names, optional e-mail addresses, and a complete log of who
@@ -49,11 +55,9 @@ Step by step: [Migrate from strichliste 2](/docs/migrate-from-strichliste2/).
 
 ## How do I import my old strichliste 1 data?
 
-The much older strichliste 1 used a different schema, so it needs a one-time
-conversion with the
-[`app:import` command](/docs/commands/#import-a-strichliste-1-database). It
-replaces all data and refuses to run against a non-empty database without
-`--force`, so only run it on a fresh install.
+strichliste 3 can't read it directly. Import it with the old version 1.8.2
+first, then start strichliste 3 on the result. It takes three commands:
+[Coming from strichliste 1](/docs/migrate-from-strichliste2/#coming-from-strichliste-1).
 
 ## How to get in touch?
 

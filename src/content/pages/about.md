@@ -13,23 +13,24 @@ Anyone at the kiosk can book on any account, just like anyone could make a
 pencil mark on paper. Over paper you gain correct arithmetic, an undo button,
 statistics, and an API for barcode scanners and phone apps.
 
-![The user list — what the screen by the fridge shows by default](../../assets/screenshots/user-list.png)
+![strichliste user list: every member with their current balance](../../assets/screenshots/user-list.png)
 
 ## Feature tour
 
 * **User accounts** — anyone can add themselves with just a name (optionally
   an e-mail). Users inactive for a while move to an "inactive" tab and
-  reappear on their next booking.
+  reappear on their next booking. Type part of a name to find anyone.
 * **Deposit / dispense** — put money in or take it out, via configurable
   one-tap buttons or a free amount field. Balances may go negative down to a
   limit you set.
 * **Articles with barcodes** — keep a product list ("Club-Mate, 1.50 €") and
-  buy with one tap. A USB barcode scanner works on a user's page without
-  drivers or setup.
-* **Undo** — every transaction has an undo button for a configurable grace
-  period.
+  buy with one tap. The most bought articles come first. A USB barcode
+  scanner works on a user's page without drivers or setup.
+* **Receipt and undo** — after each booking you see what was booked, with an
+  Undo button next to it. How long undo works is configurable.
 * **Transfers and split invoice** — send money to another account with an
-  optional comment, or split one order across several members in one step.
+  optional comment, or split one order across several members. You see
+  everyone's exact share before you submit.
 * **Statistics** — a system metrics page (sum of all balances for cash-box
   reconciliation, transaction volume, top articles) and a personal metrics
   page per user.
@@ -45,14 +46,16 @@ statistics, and an API for barcode scanners and phone apps.
 * **REST API + OpenAPI docs** — everything above is scriptable; see the
   [API documentation](/docs/api/).
 
-![A user's page with the buy tab open](../../assets/screenshots/user-buy.png)
+![Buying a drink in strichliste: article buttons, a receipt with Undo and recent transactions](../../assets/screenshots/user-buy.png)
 
-![The metrics page: sum of all balances, transaction volume and top articles](../../assets/screenshots/metrics.png)
+![Splitting a pizza bill between three people, with each share shown](../../assets/screenshots/split-invoice.png)
+
+![strichliste metrics: sum of all balances, users, transactions and daily turnover](../../assets/screenshots/metrics.png)
 
 ## Architecture
 
 strichliste is **one application** — one thing to install, one thing to
-update (PHP 8.4+, Symfony 8.1). It serves two faces:
+update (PHP 8.4+, Symfony 8.2). It serves two faces:
 
 * **The web UI** — server-rendered pages for a wall-mounted touchscreen.
   It is **fully operable without JavaScript** — every action is a real HTML

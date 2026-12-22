@@ -96,5 +96,27 @@ bind-mount alternative.
 The old strichliste 2 app and its web frontend can be removed. The
 database stays where it is — strichliste 3 keeps using it.
 
-Coming from strichliste 1? That's a different schema and needs a one-time
-conversion: [`app:import`](/docs/commands/#import-a-strichliste-1-database).
+## Coming from strichliste 1
+
+strichliste 1 stored its data differently, and strichliste 3 no longer has an
+importer. Version 1.8.2 still does, so use it once as a converter. It copies
+users, balances and transactions. You add the articles by hand afterwards.
+
+1. Get version 1.8.2 in an empty folder:
+
+   ```bash
+   mkdir convert && cd convert
+   curl -L https://github.com/strichliste/strichliste-backend/releases/download/v1.8.2/strichliste-backend-v1.8.2.tar.gz | tar xz
+   ```
+
+2. Copy your old `database.sqlite` into that folder, then convert it:
+
+   ```bash
+   docker run --rm -v "$PWD":/app -w /app -e DATABASE_URL=sqlite:////app/data.db php:8.1-cli \
+     sh -c "php bin/console doctrine:schema:create && php bin/console app:import database.sqlite"
+   ```
+
+3. You now have a `data.db`. Use it as the SQLite file in
+   [step 2](#2-point-strichliste-3-at-your-database) above.
+
+Keep the original `database.sqlite` as your backup.

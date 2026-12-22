@@ -93,7 +93,7 @@ The container waits for the database and applies migrations on every boot —
 first install and upgrade are the same command (`git pull && make prod`).
 Health checks, restart policy and log rotation are preconfigured.
 
-There is **no prebuilt registry image** — NAS/Portainer users build with
+There is **no public prebuilt image** yet — NAS/Portainer users build with
 `docker build --target frankenphp_prod` and push to their own registry (mind
 the baked-`.env` warning above).
 
@@ -153,8 +153,7 @@ The classic setup still works, modernized:
 1. **Requirements**: PHP ≥ 8.4 with `intl`, `ctype`, `iconv`, `json` and the
    PDO driver for your database (`pdo_sqlite`, `pdo_mysql` or `pdo_pgsql`);
    a web server with PHP-FPM.
-2. **Get the code**: build from a git checkout (tagged releases with a
-   ready-built package will follow):
+2. **Get the code**: build from a git checkout:
 
 ```bash
 composer install --no-dev --optimize-autoloader
@@ -215,13 +214,10 @@ php bin/console asset-map:compile
 strichliste 3 starts on your existing database and upgrades it on first boot.
 Step by step: [Migrate from strichliste 2](/docs/migrate-from-strichliste2/).
 
-Coming from the much older **strichliste 1** (a different schema)? That needs
-a one-time conversion with the
-[`app:import` command](/docs/commands/#import-a-strichliste-1-database). It
-**replaces** all current data, so it refuses to run against a non-empty
-database unless you pass `--force` — only convert into a fresh install.
-(strichliste 1 predates the REST API; if your install already serves an
-`/api`, you are on 2 or newer and need no import.)
+Coming from the much older **strichliste 1**? Import it with version 1.8.2
+first: [Coming from strichliste 1](/docs/migrate-from-strichliste2/#coming-from-strichliste-1).
+(If your install already serves an `/api`, you are on 2 or newer and need no
+import.)
 
 ## Before you rely on it for real money
 

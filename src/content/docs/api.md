@@ -28,7 +28,7 @@ itself:
 
 ```json
 {"error": {"class": "App\\Exception\\TransactionBoundaryException",
-           "code": 400, "message": "Transaction boundary reached"}}
+           "code": 400, "message": "Transaction amount '20000' exceeds upper transaction boundary '15000'"}}
 ```
 
 * **Pagination is uneven (kept for compatibility):** `/api/transaction`,
@@ -38,6 +38,9 @@ itself:
   returns **every enabled (non-disabled) user** (optionally narrowed by
   `?active=true|false`, which filters by recent activity, not by pagination).
   The `/search` endpoints accept `limit` only.
+* **Article IDs can change on rename.** Renaming an article that was already
+  bought archives it and returns a new article with a new `id`. Since 3.0.0,
+  changing only the price keeps the `id`.
 * **No idempotency mechanism**: retrying a timed-out `POST …/transaction`
   books twice. Reconcile via `GET /api/user/{id}/transaction` after network
   errors.
