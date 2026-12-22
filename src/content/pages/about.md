@@ -24,7 +24,7 @@ statistics, and an API for barcode scanners and phone apps.
   one-tap buttons or a free amount field. Balances may go negative down to a
   limit you set.
 * **Articles with barcodes** — keep a product list ("Club-Mate, 1.50 €") and
-  buy with one tap. The most bought articles come first, and the search finds
+  buy with one tap. What you buy most comes first, and the search finds
   the rest. A USB barcode scanner works on a user's page without drivers or
   setup.
 * **Favorites** <span class="since">since 3.0.4</span> — your three most bought articles are buttons right on your
