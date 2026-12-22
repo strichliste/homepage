@@ -1,24 +1,79 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Configuration · strichliste</title><meta name="description" content="Every setting in config/strichliste.yaml, with defaults."><link rel="canonical" href="https://www.strichliste.org/docs/configuration/"><meta property="og:site_name" content="strichliste"><meta property="og:type" content="website"><meta property="og:title" content="Configuration"><meta property="og:description" content="Every setting in config/strichliste.yaml, with defaults."><meta property="og:url" content="https://www.strichliste.org/docs/configuration/"><meta property="og:image" content="https://www.strichliste.org/_astro/strichliste-blur.Gk1A4Lko.jpg"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Configuration"><meta name="twitter:description" content="Every setting in config/strichliste.yaml, with defaults."><meta name="twitter:image" content="https://www.strichliste.org/_astro/strichliste-blur.Gk1A4Lko.jpg"><link rel="alternate" type="application/rss+xml" href="https://www.strichliste.org/index.xml" title="strichliste — the digital tally sheet for hackerspaces &amp; clubs"><link rel="icon" sizes="128x128" href="/img/common/logo-touch-icon.png"><link rel="apple-touch-icon" href="/img/common/logo-touch-icon.png"><style>@font-face{font-family:"Atkinson Hyperlegible Next-c42db61c5c8048d3";src:url("/_astro/fonts/0e919ac60dbb60e0.woff2") format("woff2");font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;font-weight:400;font-style:normal;}@font-face{font-family:"Atkinson Hyperlegible Next-c42db61c5c8048d3";src:url("/_astro/fonts/1f2071eaea7276f5.woff2") format("woff2");font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;font-weight:700;font-style:normal;}@font-face{font-family:"Atkinson Hyperlegible Next-c42db61c5c8048d3";src:url("/_astro/fonts/cc6eb9e09dd30439.woff2") format("woff2");font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;font-weight:800;font-style:normal;}@font-face{font-family:"Atkinson Hyperlegible Next-c42db61c5c8048d3 fallback: Arial";src:local("Arial");font-display:swap;font-weight:400;font-style:normal;size-adjust:99.5961%;ascent-override:98.7991%;descent-override:31.7282%;line-gap-override:0%;}@font-face{font-family:"Atkinson Hyperlegible Next-c42db61c5c8048d3 fallback: Arial";src:local("Arial Bold");font-display:swap;font-weight:700;font-style:normal;size-adjust:92.5038%;ascent-override:106.374%;descent-override:34.1608%;line-gap-override:0%;}@font-face{font-family:"Atkinson Hyperlegible Next-c42db61c5c8048d3 fallback: Arial";src:local("Arial Bold");font-display:swap;font-weight:800;font-style:normal;size-adjust:92.5038%;ascent-override:106.374%;descent-override:34.1608%;line-gap-override:0%;}:root{--font-sans:"Atkinson Hyperlegible Next-c42db61c5c8048d3","Atkinson Hyperlegible Next-c42db61c5c8048d3 fallback: Arial",system-ui,sans-serif;}</style><link rel="preload" href="/_astro/fonts/0e919ac60dbb60e0.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/_astro/fonts/cc6eb9e09dd30439.woff2" as="font" type="font/woff2" crossorigin><style>@font-face{font-family:"Atkinson Hyperlegible Mono-16c24584d19f146f";src:url("/_astro/fonts/302a708b96456162.woff2") format("woff2");font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;font-weight:400;font-style:normal;}@font-face{font-family:"Atkinson Hyperlegible Mono-16c24584d19f146f fallback: Courier New";src:local("Courier New");font-display:swap;font-weight:400;font-style:normal;size-adjust:105.3162%;ascent-override:93.4329%;descent-override:30.0049%;}:root{--font-mono:"Atkinson Hyperlegible Mono-16c24584d19f146f","Atkinson Hyperlegible Mono-16c24584d19f146f fallback: Courier New",ui-monospace,monospace;}</style><style>@font-face{font-family:"Reenie Beanie-259ca48650969b64";src:url("/_astro/fonts/950b9880340c3ef8.woff2") format("woff2");font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;font-weight:400;font-style:normal;}:root{--font-pen:"Reenie Beanie-259ca48650969b64",cursive;}</style><script>
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Configuration · strichliste</title><meta name="description" content="Every strichliste setting with its default. Change them with environment variables in .env or in strichliste.yaml."><link rel="canonical" href="https://www.strichliste.org/docs/configuration/"><meta property="og:site_name" content="strichliste"><meta property="og:type" content="website"><meta property="og:title" content="Configuration"><meta property="og:description" content="Every strichliste setting with its default. Change them with environment variables in .env or in strichliste.yaml."><meta property="og:url" content="https://www.strichliste.org/docs/configuration/"><meta property="og:image" content="https://www.strichliste.org/_astro/strichliste-blur.Gk1A4Lko.jpg"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Configuration"><meta name="twitter:description" content="Every strichliste setting with its default. Change them with environment variables in .env or in strichliste.yaml."><meta name="twitter:image" content="https://www.strichliste.org/_astro/strichliste-blur.Gk1A4Lko.jpg"><link rel="alternate" type="application/rss+xml" href="https://www.strichliste.org/index.xml" title="strichliste — the digital tally sheet for hackerspaces &amp; clubs"><link rel="icon" sizes="128x128" href="/img/common/logo-touch-icon.png"><link rel="apple-touch-icon" href="/img/common/logo-touch-icon.png"><style>@font-face{font-family:"Atkinson Hyperlegible Next-c42db61c5c8048d3";src:url("/_astro/fonts/0e919ac60dbb60e0.woff2") format("woff2");font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;font-weight:400;font-style:normal;}@font-face{font-family:"Atkinson Hyperlegible Next-c42db61c5c8048d3";src:url("/_astro/fonts/1f2071eaea7276f5.woff2") format("woff2");font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;font-weight:700;font-style:normal;}@font-face{font-family:"Atkinson Hyperlegible Next-c42db61c5c8048d3";src:url("/_astro/fonts/cc6eb9e09dd30439.woff2") format("woff2");font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;font-weight:800;font-style:normal;}@font-face{font-family:"Atkinson Hyperlegible Next-c42db61c5c8048d3 fallback: Arial";src:local("Arial");font-display:swap;font-weight:400;font-style:normal;size-adjust:99.5961%;ascent-override:98.7991%;descent-override:31.7282%;line-gap-override:0%;}@font-face{font-family:"Atkinson Hyperlegible Next-c42db61c5c8048d3 fallback: Arial";src:local("Arial Bold");font-display:swap;font-weight:700;font-style:normal;size-adjust:92.5038%;ascent-override:106.374%;descent-override:34.1608%;line-gap-override:0%;}@font-face{font-family:"Atkinson Hyperlegible Next-c42db61c5c8048d3 fallback: Arial";src:local("Arial Bold");font-display:swap;font-weight:800;font-style:normal;size-adjust:92.5038%;ascent-override:106.374%;descent-override:34.1608%;line-gap-override:0%;}:root{--font-sans:"Atkinson Hyperlegible Next-c42db61c5c8048d3","Atkinson Hyperlegible Next-c42db61c5c8048d3 fallback: Arial",system-ui,sans-serif;}</style><link rel="preload" href="/_astro/fonts/0e919ac60dbb60e0.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/_astro/fonts/cc6eb9e09dd30439.woff2" as="font" type="font/woff2" crossorigin><style>@font-face{font-family:"Atkinson Hyperlegible Mono-16c24584d19f146f";src:url("/_astro/fonts/302a708b96456162.woff2") format("woff2");font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;font-weight:400;font-style:normal;}@font-face{font-family:"Atkinson Hyperlegible Mono-16c24584d19f146f fallback: Courier New";src:local("Courier New");font-display:swap;font-weight:400;font-style:normal;size-adjust:105.3162%;ascent-override:93.4329%;descent-override:30.0049%;}:root{--font-mono:"Atkinson Hyperlegible Mono-16c24584d19f146f","Atkinson Hyperlegible Mono-16c24584d19f146f fallback: Courier New",ui-monospace,monospace;}</style><style>@font-face{font-family:"Reenie Beanie-259ca48650969b64";src:url("/_astro/fonts/950b9880340c3ef8.woff2") format("woff2");font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;font-weight:400;font-style:normal;}:root{--font-pen:"Reenie Beanie-259ca48650969b64",cursive;}</style><script>
       // Marker for progressive enhancement: the burger menu only collapses
       // the nav when scripting is available; without JS the nav stays open.
       document.documentElement.classList.add('js');
-    </script><link rel="stylesheet" href="/_astro/Layout.BIVrE1ty.css"></head><body><a class="skip-link" href="#main">Skip to main content</a><header class="site-header"><div class="wrap"><a class="logo" href="/"><img src="/_astro/strichliste-logo.Dv_sgQBX_179dzA.webp" alt="strichliste — home" loading="eager" decoding="async" width="251" height="35"></a><nav aria-label="Main" class="site-nav"><button type="button" class="nav-toggle" aria-expanded="false" aria-controls="site-menu">Menu</button><ul id="site-menu" role="list"><li><a href="/about/">About</a></li><li><a href="/install/">Install</a></li><li><a href="/docs/" aria-current="true">Docs</a></li><li><a href="/faq/">FAQ</a></li><li><a href="/news/">News</a></li><li><a href="https://github.com/strichliste">GitHub</a></li><li><a class="nav-demo" href="https://demo.strichliste.org">Live demo</a></li></ul></nav></div></header><main id="main" tabindex="-1"><div class="wrap page has-aside"><aside><details open><summary>Documentation</summary><nav aria-label="Documentation"><ul role="list"><li><a href="/docs/getting-started/">Getting started</a></li><li><a href="/docs/configuration/" aria-current="page">Configuration</a><ul role="list"><li><a href="#article">article</a></li><li><a href="#common">common</a></li><li><a href="#paypal">paypal</a></li><li><a href="#user">user</a></li><li><a href="#i18n">i18n</a></li><li><a href="#accountboundary">account.boundary</a></li><li><a href="#payment">payment</a></li><li><a href="#paymentundo">payment.undo</a></li><li><a href="#paymentboundary">payment.boundary</a></li><li><a href="#paymenttransactions">payment.transactions</a></li><li><a href="#paymentsplitinvoice">payment.splitInvoice</a></li><li><a href="#paymentdeposit--paymentdispense">payment.deposit / payment.dispense</a></li></ul></li><li><a href="/docs/commands/">Console commands</a></li><li><a href="/docs/api/">REST API</a></li><li><a href="/docs/screen/">The screen by the fridge</a></li><li><a href="/docs/migrate-from-strichliste2/">Upgrade from strichliste 2</a></li></ul></nav></details></aside><div class="prose"><h1>Configuration</h1><p>All behavior is configured in <strong>one file</strong>, <code>config/strichliste.yaml</code>, under
-the <code>parameters.strichliste</code> key. The same values drive the web UI and are
-exposed to API clients via <code>GET /api/settings</code>.</p>
-<p>Applying changes:</p>
+    </script><link rel="stylesheet" href="/_astro/Layout.nF3AYe25.css"></head><body><a class="skip-link" href="#main">Skip to main content</a><header class="site-header"><div class="wrap"><a class="logo" href="/"><img src="/_astro/strichliste-logo.Dv_sgQBX_179dzA.webp" alt="strichliste — home" loading="eager" decoding="async" width="251" height="35"></a><nav aria-label="Main" class="site-nav"><button type="button" class="nav-toggle" aria-expanded="false" aria-controls="site-menu">Menu</button><ul id="site-menu" role="list"><li><a href="/about/">About</a></li><li><a href="/install/">Install</a></li><li><a href="/docs/" aria-current="true">Docs</a></li><li><a href="/faq/">FAQ</a></li><li><a href="/news/">News</a></li><li><a href="https://github.com/strichliste">GitHub</a></li><li><a class="nav-demo" href="https://demo.strichliste.org">Live demo</a></li></ul></nav></div></header><main id="main" tabindex="-1"><div class="wrap page has-aside"><aside><details open><summary>Documentation</summary><nav aria-label="Documentation"><ul role="list"><li><a href="/docs/getting-started/">Getting started</a></li><li><a href="/docs/configuration/" aria-current="page">Configuration</a><ul role="list"><li><a href="#with-variables">With variables</a></li><li><a href="#with-a-settings-file">With a settings file</a></li><li><a href="#types">Types</a></li><li><a href="#article">article</a></li><li><a href="#common">common</a></li><li><a href="#metrics">metrics</a></li><li><a href="#paypal">paypal</a></li><li><a href="#user">user</a></li><li><a href="#i18n">i18n</a></li><li><a href="#accountboundary">account.boundary</a></li><li><a href="#payment">payment</a></li><li><a href="#paymentundo">payment.undo</a></li><li><a href="#paymentboundary">payment.boundary</a></li><li><a href="#paymenttransactions">payment.transactions</a></li><li><a href="#paymentsplitinvoice">payment.splitInvoice</a></li><li><a href="#paymentdeposit--paymentdispense">payment.deposit / payment.dispense</a></li></ul></li><li><a href="/docs/commands/">Console commands</a></li><li><a href="/docs/api/">REST API</a></li><li><a href="/docs/screen/">The screen by the fridge</a></li><li><a href="/docs/prometheus/">Prometheus metrics</a></li><li><a href="/docs/migrate-from-strichliste2/">Upgrade from strichliste 2</a></li></ul></nav></details></aside><div class="prose"><h1>Configuration</h1><p>There are two ways to change a setting. With Docker, variables are the easiest.</p>
+<h2 id="with-variables">With variables</h2>
+<p><span class="since">since 3.1.0</span> Every setting has a variable: <code>STRICHLISTE_</code> plus its path in
+capitals.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>setting</th>
+<th>variable</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>i18n.language</code></td>
+<td><code>STRICHLISTE_I18N_LANGUAGE</code></td>
+</tr>
+<tr>
+<td><code>article.perPage</code></td>
+<td><code>STRICHLISTE_ARTICLE_PER_PAGE</code></td>
+</tr>
+<tr>
+<td><code>account.boundary.lower</code></td>
+<td><code>STRICHLISTE_ACCOUNT_BOUNDARY_LOWER</code></td>
+</tr>
+</tbody>
+</table></div>
+<ol>
+<li>
+<p>Add the ones you want to change to <code>.env</code>, next to your
+<code>docker-compose.yml</code>:</p>
+<pre class="astro-code github-light-high-contrast" style="background-color:#ffffff;color:#010409; overflow-x: auto;" tabindex="0" data-language="dotenv"><code><span class="line"><span style="color:#702C00">STRICHLISTE_I18N_LANGUAGE</span><span style="color:#A0111F">=</span><span style="color:#010409">de</span></span>
+<span class="line"><span style="color:#702C00">STRICHLISTE_I18N_TIMEZONE</span><span style="color:#A0111F">=</span><span style="color:#010409">Europe/Berlin</span></span>
+<span class="line"><span style="color:#702C00">STRICHLISTE_ACCOUNT_BOUNDARY_LOWER</span><span style="color:#A0111F">=</span><span style="color:#023B95">-5000</span></span>
+<span class="line"><span style="color:#702C00">STRICHLISTE_PAYMENT_DEPOSIT_STEPS</span><span style="color:#A0111F">=</span><span style="color:#010409">[100,500,1000]</span></span></code></pre>
+</li>
+<li>
+<p>Run <code>docker compose up -d</code>.</p>
+</li>
+</ol>
+<blockquote>
+<p><strong>Installed before 3.1.0?</strong> Your <code>docker-compose.yml</code> doesn’t pass these
+variables on yet. Keep a copy of it, download the
+<a href="https://github.com/strichliste/strichliste-backend/releases/latest/download/docker-compose.yml">new one</a>
+once and repeat your own changes in it. It needs Docker Compose 2.24 or newer.</p>
+</blockquote>
+<p>Good to know:</p>
 <ul>
-<li><strong>Bare metal</strong>: edit the file, then <code>php bin/console cache:clear</code>.</li>
+<li>Where the tables below say <code>false</code> = no limit, use a very high number like
+<code>2000000000</code>. To allow undo forever, leave
+<code>STRICHLISTE_PAYMENT_UNDO_TIMEOUT=</code> empty.</li>
+<li><strong>Bare metal</strong>: put the variables in <code>.env.local</code>.</li>
+<li>All names are at the top of
+<a href="https://github.com/strichliste/strichliste-backend/blob/master/config/strichliste.yaml"><code>strichliste.yaml</code></a>.</li>
+</ul>
+<h2 id="with-a-settings-file">With a settings file</h2>
+<p>This works in every version. Plain values in this file win over variables, so an
+older <code>strichliste.yaml</code> keeps working.</p>
+<ul>
 <li><strong>Docker</strong>:
 <ol>
 <li>Download
-<a href="https://github.com/strichliste/strichliste-backend/releases/download/v3.0.2/strichliste.yaml"><code>strichliste.yaml</code></a>
+<a href="https://github.com/strichliste/strichliste-backend/releases/latest/download/strichliste.yaml"><code>strichliste.yaml</code></a>
 into the folder with your <code>docker-compose.yml</code> and edit it.</li>
 <li>Uncomment the <code>strichliste.yaml</code> line in <code>docker-compose.yml</code>.</li>
 <li>Run <code>docker compose up -d --force-recreate</code>. Do this after every change.</li>
 </ol>
 </li>
+<li><strong>Bare metal</strong>: edit <code>config/strichliste.yaml</code>, then run
+<code>php bin/console cache:clear</code>.</li>
 </ul>
-<p>Two recurring datatypes:</p>
+<p><code>GET /api/settings</code> shows the values in use.</p>
+<h2 id="types">Types</h2>
 <ul>
 <li><strong>money</strong> — always integer <strong>cents</strong>: <code>1000</code> = 10.00 €. There is no
 floating-point money anywhere.</li>
@@ -50,13 +105,13 @@ floating-point money anywhere.</li>
 <td>When on, a user’s page opens on the <em>Buy</em> tab instead of <em>Cash</em>.</td>
 </tr>
 <tr>
-<td><code>perPage</code></td>
+<td><code>perPage</code> <span class="since">since 3.0.4</span></td>
 <td>int or <code>false</code></td>
 <td><code>20</code></td>
 <td>How many articles the <em>Buy</em> tab shows, most bought first. <em>Show more</em> reveals the next ones, the search always finds all. <code>0</code> or <code>false</code> shows everything.</td>
 </tr>
 <tr>
-<td><code>favorites</code></td>
+<td><code>favorites</code> <span class="since">since 3.0.4</span></td>
 <td>int or <code>false</code></td>
 <td><code>3</code></td>
 <td>How many of a user’s most bought articles are shown as buttons on the <em>Cash</em> tab. <code>0</code> or <code>false</code> hides them.</td>
@@ -82,6 +137,25 @@ floating-point money anywhere.</li>
 </tr>
 </tbody>
 </table></div>
+<h2 id="metrics">metrics</h2>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>key</th>
+<th>type</th>
+<th>default</th>
+<th>what it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>prometheus</code> <span class="since">since 3.1.0</span></td>
+<td>bool</td>
+<td><code>false</code></td>
+<td>Serves numbers for <a href="/docs/prometheus/">Prometheus</a> at <code>/metrics/prometheus</code>. There is no login: everyone in your network can read them.</td>
+</tr>
+</tbody>
+</table></div>
 <h2 id="paypal">paypal</h2>
 <div class="table-scroll"><table>
 <thead>
@@ -98,6 +172,12 @@ floating-point money anywhere.</li>
 <td>bool</td>
 <td><code>false</code></td>
 <td>Show a PayPal top-up option on user pages. <strong>Change <code>recipient</code> before enabling</strong> — the shipped placeholder is a stranger’s address.</td>
+</tr>
+<tr>
+<td><code>sandbox</code></td>
+<td>bool</td>
+<td><code>true</code></td>
+<td>Uses PayPal’s test system, so no real money moves. Set it to <code>false</code> for real payments.</td>
 </tr>
 <tr>
 <td><code>recipient</code></td>

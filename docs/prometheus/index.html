@@ -1,0 +1,85 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Prometheus metrics · strichliste</title><meta name="description" content="Watch strichliste with Prometheus and Grafana: users, balances, bookings and purchases per article."><link rel="canonical" href="https://www.strichliste.org/docs/prometheus/"><meta property="og:site_name" content="strichliste"><meta property="og:type" content="website"><meta property="og:title" content="Prometheus metrics"><meta property="og:description" content="Watch strichliste with Prometheus and Grafana: users, balances, bookings and purchases per article."><meta property="og:url" content="https://www.strichliste.org/docs/prometheus/"><meta property="og:image" content="https://www.strichliste.org/_astro/strichliste-blur.Gk1A4Lko.jpg"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Prometheus metrics"><meta name="twitter:description" content="Watch strichliste with Prometheus and Grafana: users, balances, bookings and purchases per article."><meta name="twitter:image" content="https://www.strichliste.org/_astro/strichliste-blur.Gk1A4Lko.jpg"><link rel="alternate" type="application/rss+xml" href="https://www.strichliste.org/index.xml" title="strichliste — the digital tally sheet for hackerspaces &amp; clubs"><link rel="icon" sizes="128x128" href="/img/common/logo-touch-icon.png"><link rel="apple-touch-icon" href="/img/common/logo-touch-icon.png"><style>@font-face{font-family:"Atkinson Hyperlegible Next-c42db61c5c8048d3";src:url("/_astro/fonts/0e919ac60dbb60e0.woff2") format("woff2");font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;font-weight:400;font-style:normal;}@font-face{font-family:"Atkinson Hyperlegible Next-c42db61c5c8048d3";src:url("/_astro/fonts/1f2071eaea7276f5.woff2") format("woff2");font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;font-weight:700;font-style:normal;}@font-face{font-family:"Atkinson Hyperlegible Next-c42db61c5c8048d3";src:url("/_astro/fonts/cc6eb9e09dd30439.woff2") format("woff2");font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;font-weight:800;font-style:normal;}@font-face{font-family:"Atkinson Hyperlegible Next-c42db61c5c8048d3 fallback: Arial";src:local("Arial");font-display:swap;font-weight:400;font-style:normal;size-adjust:99.5961%;ascent-override:98.7991%;descent-override:31.7282%;line-gap-override:0%;}@font-face{font-family:"Atkinson Hyperlegible Next-c42db61c5c8048d3 fallback: Arial";src:local("Arial Bold");font-display:swap;font-weight:700;font-style:normal;size-adjust:92.5038%;ascent-override:106.374%;descent-override:34.1608%;line-gap-override:0%;}@font-face{font-family:"Atkinson Hyperlegible Next-c42db61c5c8048d3 fallback: Arial";src:local("Arial Bold");font-display:swap;font-weight:800;font-style:normal;size-adjust:92.5038%;ascent-override:106.374%;descent-override:34.1608%;line-gap-override:0%;}:root{--font-sans:"Atkinson Hyperlegible Next-c42db61c5c8048d3","Atkinson Hyperlegible Next-c42db61c5c8048d3 fallback: Arial",system-ui,sans-serif;}</style><link rel="preload" href="/_astro/fonts/0e919ac60dbb60e0.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/_astro/fonts/cc6eb9e09dd30439.woff2" as="font" type="font/woff2" crossorigin><style>@font-face{font-family:"Atkinson Hyperlegible Mono-16c24584d19f146f";src:url("/_astro/fonts/302a708b96456162.woff2") format("woff2");font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;font-weight:400;font-style:normal;}@font-face{font-family:"Atkinson Hyperlegible Mono-16c24584d19f146f fallback: Courier New";src:local("Courier New");font-display:swap;font-weight:400;font-style:normal;size-adjust:105.3162%;ascent-override:93.4329%;descent-override:30.0049%;}:root{--font-mono:"Atkinson Hyperlegible Mono-16c24584d19f146f","Atkinson Hyperlegible Mono-16c24584d19f146f fallback: Courier New",ui-monospace,monospace;}</style><style>@font-face{font-family:"Reenie Beanie-259ca48650969b64";src:url("/_astro/fonts/950b9880340c3ef8.woff2") format("woff2");font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;font-weight:400;font-style:normal;}:root{--font-pen:"Reenie Beanie-259ca48650969b64",cursive;}</style><script>
+      // Marker for progressive enhancement: the burger menu only collapses
+      // the nav when scripting is available; without JS the nav stays open.
+      document.documentElement.classList.add('js');
+    </script><link rel="stylesheet" href="/_astro/Layout.nF3AYe25.css"></head><body><a class="skip-link" href="#main">Skip to main content</a><header class="site-header"><div class="wrap"><a class="logo" href="/"><img src="/_astro/strichliste-logo.Dv_sgQBX_179dzA.webp" alt="strichliste — home" loading="eager" decoding="async" width="251" height="35"></a><nav aria-label="Main" class="site-nav"><button type="button" class="nav-toggle" aria-expanded="false" aria-controls="site-menu">Menu</button><ul id="site-menu" role="list"><li><a href="/about/">About</a></li><li><a href="/install/">Install</a></li><li><a href="/docs/" aria-current="true">Docs</a></li><li><a href="/faq/">FAQ</a></li><li><a href="/news/">News</a></li><li><a href="https://github.com/strichliste">GitHub</a></li><li><a class="nav-demo" href="https://demo.strichliste.org">Live demo</a></li></ul></nav></div></header><main id="main" tabindex="-1"><div class="wrap page has-aside"><aside><details open><summary>Documentation</summary><nav aria-label="Documentation"><ul role="list"><li><a href="/docs/getting-started/">Getting started</a></li><li><a href="/docs/configuration/">Configuration</a></li><li><a href="/docs/commands/">Console commands</a></li><li><a href="/docs/api/">REST API</a></li><li><a href="/docs/screen/">The screen by the fridge</a></li><li><a href="/docs/prometheus/" aria-current="page">Prometheus metrics</a><ul role="list"><li><a href="#turn-it-on">Turn it on</a></li><li><a href="#what-you-get">What you get</a></li><li><a href="#queries-to-start-with">Queries to start with</a></li></ul></li><li><a href="/docs/migrate-from-strichliste2/">Upgrade from strichliste 2</a></li></ul></nav></details></aside><div class="prose"><h1>Prometheus metrics</h1><p><span class="since">since 3.1.0</span> strichliste can hand its numbers to
+<a href="https://prometheus.io/">Prometheus</a>, for example for a Grafana dashboard next to
+the fridge.</p>
+<h2 id="turn-it-on">Turn it on</h2>
+<ol>
+<li>
+<p>Add this to <code>.env</code>, next to your <code>docker-compose.yml</code>:</p>
+<pre class="astro-code github-light-high-contrast" style="background-color:#ffffff;color:#010409; overflow-x: auto;" tabindex="0" data-language="dotenv"><code><span class="line"><span style="color:#702C00">STRICHLISTE_METRICS_PROMETHEUS</span><span style="color:#A0111F">=</span><span style="color:#010409">true</span></span></code></pre>
+</li>
+<li>
+<p>Run <code>docker compose up -d</code> and open
+<code>http://&lt;server-ip&gt;:8080/metrics/prometheus</code>. You should see a list of
+numbers.</p>
+</li>
+<li>
+<p>Add strichliste to your <code>prometheus.yml</code>:</p>
+<pre class="astro-code github-light-high-contrast" style="background-color:#ffffff;color:#010409; overflow-x: auto;" tabindex="0" data-language="yaml"><code><span class="line"><span style="color:#023B95">scrape_configs</span><span style="color:#010409">:</span></span>
+<span class="line"><span style="color:#010409">  - </span><span style="color:#023B95">job_name</span><span style="color:#010409">: </span><span style="color:#032563">strichliste</span></span>
+<span class="line"><span style="color:#023B95">    metrics_path</span><span style="color:#010409">: </span><span style="color:#032563">/metrics/prometheus</span></span>
+<span class="line"><span style="color:#023B95">    static_configs</span><span style="color:#010409">:</span></span>
+<span class="line"><span style="color:#010409">      - </span><span style="color:#023B95">targets</span><span style="color:#010409">: [</span><span style="color:#032563">"your-server:8080"</span><span style="color:#010409">]</span></span></code></pre>
+</li>
+</ol>
+<p><strong>Page not found?</strong> An older <code>docker-compose.yml</code> doesn’t pass the variable on,
+see <a href="/docs/configuration/#with-variables">Configuration</a>. If you use your own
+<code>strichliste.yaml</code>, add this line below <code>strichliste:</code> instead, indented like
+<code>article:</code>:</p>
+<pre class="astro-code github-light-high-contrast" style="background-color:#ffffff;color:#010409; overflow-x: auto;" tabindex="0" data-language="yaml"><code><span class="line"><span style="color:#023B95">metrics</span><span style="color:#010409">: { </span><span style="color:#023B95">prometheus</span><span style="color:#010409">: </span><span style="color:#023B95">true</span><span style="color:#010409"> }</span></span></code></pre>
+<blockquote>
+<p>There is no login, so everyone in your network can read the numbers. User names
+never appear.</p>
+</blockquote>
+<h2 id="what-you-get">What you get</h2>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>metric</th>
+<th>what it shows</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>strichliste_users</code></td>
+<td>Users by <code>state</code>: <code>active</code>, <code>inactive</code> or <code>disabled</code>.</td>
+</tr>
+<tr>
+<td><code>strichliste_balance_cents</code></td>
+<td>Sum of all <code>positive</code> and all <code>negative</code> balances, by <code>sign</code>. Disabled users are left out.</td>
+</tr>
+<tr>
+<td><code>strichliste_transactions_total</code></td>
+<td>Bookings by <code>type</code>: <code>deposit</code>, <code>withdrawal</code>, <code>purchase</code> or <code>transfer</code>.</td>
+</tr>
+<tr>
+<td><code>strichliste_transaction_amount_cents_total</code></td>
+<td>Money moved, by the same <code>type</code>.</td>
+</tr>
+<tr>
+<td><code>strichliste_article_purchases_total</code></td>
+<td>Purchases by <code>article</code> name.</td>
+</tr>
+<tr>
+<td><code>strichliste_info</code></td>
+<td>The installed <code>version</code>. The value is always 1.</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>Amounts are in cents.</li>
+<li>Reverted bookings are still counted, because Prometheus counters must not go
+down. With <code>payment.undo.delete</code> turned on they are gone, and the numbers can
+drop.</li>
+</ul>
+<h2 id="queries-to-start-with">Queries to start with</h2>
+<p>What people bought in the last 7 days:</p>
+<pre class="astro-code github-light-high-contrast" style="background-color:#ffffff;color:#010409; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>sort_desc(increase(strichliste_article_purchases_total[7d]))</span></span></code></pre>
+<p>What should be in the cash box, in euros:</p>
+<pre class="astro-code github-light-high-contrast" style="background-color:#ffffff;color:#010409; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>sum(strichliste_balance_cents) / 100</span></span></code></pre>
+<p>What people owe, in euros:</p>
+<pre class="astro-code github-light-high-contrast" style="background-color:#ffffff;color:#010409; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>strichliste_balance_cents{sign="negative"} / -100</span></span></code></pre>
+</div></div></main><footer class="site-footer"><div class="wrap"><p>Free and open source under the MIT license.</p><ul role="list"><li><a href="https://github.com/strichliste">GitHub</a></li><li><a href="/index.xml">RSS feed</a></li><li><a href="/impressum/">Impressum</a></li><li><a href="/datenschutz/">Datenschutz</a></li></ul></div></footer><script type="module">var e=document.querySelector(`.nav-toggle`),t=e?.closest(`nav`);e&&t&&(e.addEventListener(`click`,()=>{let t=e.getAttribute(`aria-expanded`)===`true`;e.setAttribute(`aria-expanded`,String(!t))}),t.addEventListener(`keydown`,t=>{t.key===`Escape`&&e.getAttribute(`aria-expanded`)===`true`&&(e.setAttribute(`aria-expanded`,`false`),e.focus())})),document.querySelectorAll(`pre`).forEach(e=>{let t=document.createElement(`div`);t.className=`code`;let n=document.createElement(`button`);n.type=`button`,n.className=`copy`,n.textContent=`Copy`,n.addEventListener(`click`,async()=>{try{await navigator.clipboard.writeText(e.innerText.trim()),n.textContent=`Copied`}catch{n.textContent=`Copy failed`}setTimeout(()=>n.textContent=`Copy`,2e3)}),e.replaceWith(t),t.append(e,n)});</script></body></html><script type="module">var e=document.querySelector(`aside details`);e&&matchMedia(`(max-width: 899px)`).matches&&(e.open=!1);</script>

@@ -2,7 +2,7 @@
       // Marker for progressive enhancement: the burger menu only collapses
       // the nav when scripting is available; without JS the nav stays open.
       document.documentElement.classList.add('js');
-    </script><link rel="stylesheet" href="/_astro/Layout.BIVrE1ty.css"></head><body><a class="skip-link" href="#main">Skip to main content</a><header class="site-header"><div class="wrap"><a class="logo" href="/"><img src="/_astro/strichliste-logo.Dv_sgQBX_179dzA.webp" alt="strichliste — home" loading="eager" decoding="async" width="251" height="35"></a><nav aria-label="Main" class="site-nav"><button type="button" class="nav-toggle" aria-expanded="false" aria-controls="site-menu">Menu</button><ul id="site-menu" role="list"><li><a href="/about/" aria-current="page">About</a></li><li><a href="/install/">Install</a></li><li><a href="/docs/">Docs</a></li><li><a href="/faq/">FAQ</a></li><li><a href="/news/">News</a></li><li><a href="https://github.com/strichliste">GitHub</a></li><li><a class="nav-demo" href="https://demo.strichliste.org">Live demo</a></li></ul></nav></div></header><main id="main" tabindex="-1"><div class="wrap page has-aside"><aside><details open><summary>On this page</summary><nav aria-label="On this page"><ul role="list"><li><a href="#feature-tour">Feature tour</a></li><li><a href="#architecture">Architecture</a></li><li><a href="#demo">Demo</a></li><li><a href="#troubleshooting">Troubleshooting</a></li></ul></nav></details></aside><div class="prose"><h1>What is strichliste?</h1><p><em>strichliste</em> ([ʃtʀɪçˈlɪstə], German for <em>tally sheet</em>) replaces the paper
+    </script><link rel="stylesheet" href="/_astro/Layout.nF3AYe25.css"></head><body><a class="skip-link" href="#main">Skip to main content</a><header class="site-header"><div class="wrap"><a class="logo" href="/"><img src="/_astro/strichliste-logo.Dv_sgQBX_179dzA.webp" alt="strichliste — home" loading="eager" decoding="async" width="251" height="35"></a><nav aria-label="Main" class="site-nav"><button type="button" class="nav-toggle" aria-expanded="false" aria-controls="site-menu">Menu</button><ul id="site-menu" role="list"><li><a href="/about/" aria-current="page">About</a></li><li><a href="/install/">Install</a></li><li><a href="/docs/">Docs</a></li><li><a href="/faq/">FAQ</a></li><li><a href="/news/">News</a></li><li><a href="https://github.com/strichliste">GitHub</a></li><li><a class="nav-demo" href="https://demo.strichliste.org">Live demo</a></li></ul></nav></div></header><main id="main" tabindex="-1"><div class="wrap page has-aside"><aside><details open><summary>On this page</summary><nav aria-label="On this page"><ul role="list"><li><a href="#feature-tour">Feature tour</a></li><li><a href="#architecture">Architecture</a></li><li><a href="#demo">Demo</a></li><li><a href="#troubleshooting">Troubleshooting</a></li></ul></nav></details></aside><div class="prose"><h1>What is strichliste?</h1><p><em>strichliste</em> ([ʃtʀɪçˈlɪstə], German for <em>tally sheet</em>) replaces the paper
 list next to the fridge in a hackerspace, club room or small office. Members
 pick their name on a shared screen, tap what they took or how much money they
 put in the cash box, and strichliste tracks everyone’s balance.</p>
@@ -10,7 +10,7 @@ put in the cash box, and strichliste tracks everyone’s balance.</p>
 Anyone at the kiosk can book on any account, just like anyone could make a
 pencil mark on paper. Over paper you gain correct arithmetic, an undo button,
 statistics, and an API for barcode scanners and phone apps.</p>
-<p><img alt="strichliste user list: every member with their current balance" loading="lazy" decoding="async" width="2560" height="1600" src="/_astro/user-list.4723jt1j_1mPxU7.webp"></p>
+<p><img alt="strichliste user list: every member with their current balance" loading="lazy" decoding="async" width="2560" height="1600" src="/_astro/user-list.Cz9BBWXI_ZqV9TO.webp"></p>
 <h2 id="feature-tour">Feature tour</h2>
 <ul>
 <li><strong>User accounts</strong> — anyone can add themselves with just a name (optionally
@@ -23,7 +23,7 @@ limit you set.</li>
 buy with one tap. The most bought articles come first, and the search finds
 the rest. A USB barcode scanner works on a user’s page without drivers or
 setup.</li>
-<li><strong>Favorites</strong> — your three most bought articles are buttons right on your
+<li><strong>Favorites</strong> <span class="since">since 3.0.4</span> — your three most bought articles are buttons right on your
 page. The number is configurable.</li>
 <li><strong>Receipt and undo</strong> — after each booking you see what was booked, with an
 Undo button next to it. How long undo works is configurable.</li>
@@ -33,6 +33,8 @@ everyone’s exact share before you submit.</li>
 <li><strong>Statistics</strong> — a system metrics page (sum of all balances for cash-box
 reconciliation, transaction volume, top articles) and a personal metrics
 page per user.</li>
+<li><strong>Prometheus endpoint</strong> <span class="since">since 3.1.0</span> — <a href="/docs/prometheus/">graphs and alerts</a>
+for users, balances and purchases, for example in Grafana. Off by default.</li>
 <li><strong>Search</strong> — find users and articles from the header on every page.</li>
 <li><strong>PayPal top-up</strong> <em>(optional)</em> — users can settle their balance via
 paypal.me-style payment links, with a configurable percentage fee passed on
@@ -45,9 +47,9 @@ everywhere.</li>
 <li><strong>REST API + OpenAPI docs</strong> — everything above is scriptable; see the
 <a href="/docs/api/">API documentation</a>.</li>
 </ul>
-<p><img alt="A user page in strichliste: the three most bought articles as buttons, and a receipt with Undo" loading="lazy" decoding="async" width="2560" height="1600" src="/_astro/user-favorites.C19GBMal_14bBIj.webp"></p>
-<p><img alt="Splitting a pizza bill between three people, with each share shown" loading="lazy" decoding="async" width="2560" height="1600" src="/_astro/split-invoice.CbmAN3lN_2gWi1C.webp"></p>
-<p><img alt="strichliste metrics: sum of all balances, users, transactions and daily turnover" loading="lazy" decoding="async" width="2560" height="1600" src="/_astro/metrics.CA4BlG98_2v0q9S.webp"></p>
+<p><img alt="A user page in strichliste: the three most bought articles as buttons, and a receipt with Undo" loading="lazy" decoding="async" width="2560" height="1600" src="/_astro/user-favorites.2HYyhfN-_Z1a9vPr.webp"></p>
+<p><img alt="Splitting a pizza bill between three people, with each share shown" loading="lazy" decoding="async" width="2560" height="1600" src="/_astro/split-invoice.BmlY_6Oy_W21JI.webp"></p>
+<p><img alt="strichliste metrics: sum of all balances, users, transactions and daily turnover" loading="lazy" decoding="async" width="2560" height="1600" src="/_astro/metrics.m1awZs-X_ro4GJ.webp"></p>
 <h2 id="architecture">Architecture</h2>
 <p>strichliste is <strong>one application</strong> — one thing to install, one thing to
 update (PHP 8.4+, Symfony 8.2). It serves two faces:</p>

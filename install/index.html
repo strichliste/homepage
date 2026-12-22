@@ -2,7 +2,7 @@
       // Marker for progressive enhancement: the burger menu only collapses
       // the nav when scripting is available; without JS the nav stays open.
       document.documentElement.classList.add('js');
-    </script><link rel="stylesheet" href="/_astro/Layout.BIVrE1ty.css"></head><body><a class="skip-link" href="#main">Skip to main content</a><header class="site-header"><div class="wrap"><a class="logo" href="/"><img src="/_astro/strichliste-logo.Dv_sgQBX_179dzA.webp" alt="strichliste — home" loading="eager" decoding="async" width="251" height="35"></a><nav aria-label="Main" class="site-nav"><button type="button" class="nav-toggle" aria-expanded="false" aria-controls="site-menu">Menu</button><ul id="site-menu" role="list"><li><a href="/about/">About</a></li><li><a href="/install/" aria-current="page">Install</a></li><li><a href="/docs/">Docs</a></li><li><a href="/faq/">FAQ</a></li><li><a href="/news/">News</a></li><li><a href="https://github.com/strichliste">GitHub</a></li><li><a class="nav-demo" href="https://demo.strichliste.org">Live demo</a></li></ul></nav></div></header><main id="main" tabindex="-1"><div class="wrap page has-aside"><aside><details open><summary>On this page</summary><nav aria-label="On this page"><ul role="list"><li><a href="#install">Install</a></li><li><a href="#update">Update</a></li><li><a href="#upgrade-from-strichliste-2">Upgrade from strichliste 2</a></li><li><a href="#backup">Backup</a></li><li><a href="#change-settings">Change settings</a></li><li><a href="#https">HTTPS</a></li><li><a href="#choosing-a-database">Choosing a database</a></li><li><a href="#when-something-breaks">When something breaks</a></li><li><a href="#common-pitfalls">Common pitfalls</a></li><li><a href="#bare-metal-without-docker">Bare metal (without Docker)</a></li></ul></nav></details></aside><div class="prose"><h1>Install and update strichliste</h1><p>What do you want to do?</p>
+    </script><link rel="stylesheet" href="/_astro/Layout.nF3AYe25.css"></head><body><a class="skip-link" href="#main">Skip to main content</a><header class="site-header"><div class="wrap"><a class="logo" href="/"><img src="/_astro/strichliste-logo.Dv_sgQBX_179dzA.webp" alt="strichliste — home" loading="eager" decoding="async" width="251" height="35"></a><nav aria-label="Main" class="site-nav"><button type="button" class="nav-toggle" aria-expanded="false" aria-controls="site-menu">Menu</button><ul id="site-menu" role="list"><li><a href="/about/">About</a></li><li><a href="/install/" aria-current="page">Install</a></li><li><a href="/docs/">Docs</a></li><li><a href="/faq/">FAQ</a></li><li><a href="/news/">News</a></li><li><a href="https://github.com/strichliste">GitHub</a></li><li><a class="nav-demo" href="https://demo.strichliste.org">Live demo</a></li></ul></nav></div></header><main id="main" tabindex="-1"><div class="wrap page has-aside"><aside><details open><summary>On this page</summary><nav aria-label="On this page"><ul role="list"><li><a href="#install">Install</a></li><li><a href="#update">Update</a></li><li><a href="#upgrade-from-strichliste-2">Upgrade from strichliste 2</a></li><li><a href="#backup">Backup</a></li><li><a href="#change-settings">Change settings</a></li><li><a href="#https">HTTPS</a></li><li><a href="#choosing-a-database">Choosing a database</a></li><li><a href="#when-something-breaks">When something breaks</a></li><li><a href="#common-pitfalls">Common pitfalls</a></li><li><a href="#bare-metal-without-docker">Bare metal (without Docker)</a></li></ul></nav></details></aside><div class="prose"><h1>Install and update strichliste</h1><p>What do you want to do?</p>
 <div class="choices">
 <ul>
 <li><strong><a href="#install">Install strichliste</a></strong> You’re new here.</li>
@@ -19,9 +19,9 @@ too.</p>
 <ol>
 <li>
 <p>Create a folder and download
-<a href="https://github.com/strichliste/strichliste-backend/releases/download/v3.0.2/docker-compose.yml"><code>docker-compose.yml</code></a>:</p>
+<a href="https://github.com/strichliste/strichliste-backend/releases/latest/download/docker-compose.yml"><code>docker-compose.yml</code></a>:</p>
 <pre class="astro-code github-light-high-contrast" style="background-color:#ffffff;color:#010409; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#702C00">mkdir</span><span style="color:#032563"> strichliste</span><span style="color:#010409"> &amp;&amp; </span><span style="color:#512598">cd</span><span style="color:#032563"> strichliste</span></span>
-<span class="line"><span style="color:#702C00">curl</span><span style="color:#023B95"> -fLO</span><span style="color:#032563"> https://github.com/strichliste/strichliste-backend/releases/download/v3.0.2/docker-compose.yml</span></span></code></pre>
+<span class="line"><span style="color:#702C00">curl</span><span style="color:#023B95"> -fLO</span><span style="color:#032563"> https://github.com/strichliste/strichliste-backend/releases/latest/download/docker-compose.yml</span></span></code></pre>
 </li>
 <li>
 <p>Start it:</p>
@@ -94,13 +94,17 @@ while it is running:</p>
 <p><code>docker compose down</code> is safe. <code>docker compose down -v</code> <strong>deletes all data</strong>.</p>
 </blockquote>
 <h2 id="change-settings">Change settings</h2>
-<p><strong>Port, version, database or reverse proxy:</strong> these go into a file called
-<code>.env</code>. Download the example, edit it and start again:</p>
-<pre class="astro-code github-light-high-contrast" style="background-color:#ffffff;color:#010409; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#702C00">curl</span><span style="color:#023B95"> -fL</span><span style="color:#023B95"> -o</span><span style="color:#032563"> .env</span><span style="color:#032563"> https://github.com/strichliste/strichliste-backend/releases/download/v3.0.2/example.env</span></span>
+<p>Settings go into a file called <code>.env</code>, next to your <code>docker-compose.yml</code>. If you
+don’t have one yet, download the example, edit it and start again:</p>
+<pre class="astro-code github-light-high-contrast" style="background-color:#ffffff;color:#010409; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#702C00">curl</span><span style="color:#023B95"> -fL</span><span style="color:#023B95"> -o</span><span style="color:#032563"> .env</span><span style="color:#032563"> https://github.com/strichliste/strichliste-backend/releases/latest/download/example.env</span></span>
 <span class="line"><span style="color:#702C00">docker</span><span style="color:#032563"> compose</span><span style="color:#032563"> up</span><span style="color:#023B95"> -d</span></span></code></pre>
-<p><strong>Currency, language, timezone, limits and buttons:</strong> these are in
-<code>strichliste.yaml</code>. <a href="/docs/configuration/">Configuration</a> shows how to change
-them and lists every setting.</p>
+<ul>
+<li><strong>Port, version, database or reverse proxy:</strong> see the comments in the file.</li>
+<li><strong>Currency, language, timezone, limits and buttons:</strong> add them to the same file
+<span class="since">since 3.1.0</span>, for example <code>STRICHLISTE_I18N_LANGUAGE=de</code>.
+<a href="/docs/configuration/">Configuration</a> lists every setting and explains what to
+do if you installed an older version.</li>
+</ul>
 <h2 id="https">HTTPS</h2>
 <p>Most installs inside a LAN don’t need it. If you want it:</p>
 <ul>
@@ -136,7 +140,8 @@ the container itself.</p>
 <pre class="astro-code github-light-high-contrast" style="background-color:#ffffff;color:#010409; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#702C00">php</span><span style="color:#032563"> bin/console</span><span style="color:#032563"> doctrine:migrations:migrate</span></span></code></pre>
 <h2 id="when-something-breaks">When something breaks</h2>
 <p>Run <code>docker compose logs app</code>. It shows startup progress, requests and errors.
-For uptime monitoring, check <code>GET /api/settings</code>: it returns 200 and JSON.</p>
+For uptime monitoring, check <code>GET /api/settings</code>: it returns 200 and JSON.
+For numbers and graphs, use <a href="/docs/prometheus/">Prometheus</a> <span class="since">since 3.1.0</span>.</p>
 <h2 id="common-pitfalls">Common pitfalls</h2>
 <ul>
 <li>Using SQLite? Check the folder owner/group — otherwise strichliste can’t
