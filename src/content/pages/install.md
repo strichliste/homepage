@@ -22,11 +22,11 @@ Any recent Docker Desktop has it. A Raspberry Pi 4 or 5 with a 64-bit OS works
 too.
 
 1. Create a folder and download
-   [`docker-compose.yml`](https://github.com/strichliste/strichliste-backend/releases/latest/download/docker-compose.yml):
+   [`docker-compose.yml`](https://github.com/strichliste/strichliste-backend/releases/download/v3.0.2/docker-compose.yml):
 
    ```bash
    mkdir strichliste && cd strichliste
-   curl -fLO https://github.com/strichliste/strichliste-backend/releases/latest/download/docker-compose.yml
+   curl -fLO https://github.com/strichliste/strichliste-backend/releases/download/v3.0.2/docker-compose.yml
    ```
 
 2. Start it:
@@ -127,7 +127,7 @@ Try it once before you need it.
 `.env`. Download the example, edit it and start again:
 
 ```bash
-curl -fL -o .env https://github.com/strichliste/strichliste-backend/releases/latest/download/example.env
+curl -fL -o .env https://github.com/strichliste/strichliste-backend/releases/download/v3.0.2/example.env
 docker compose up -d
 ```
 

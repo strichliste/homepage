@@ -13,7 +13,7 @@ Applying changes:
 * **Bare metal**: edit the file, then `php bin/console cache:clear`.
 * **Docker**:
   1. Download
-     [`strichliste.yaml`](https://github.com/strichliste/strichliste-backend/releases/latest/download/strichliste.yaml)
+     [`strichliste.yaml`](https://github.com/strichliste/strichliste-backend/releases/download/v3.0.2/strichliste.yaml)
      into the folder with your `docker-compose.yml` and edit it.
   2. Uncomment the `strichliste.yaml` line in `docker-compose.yml`.
   3. Run `docker compose up -d --force-recreate`. Do this after every change.

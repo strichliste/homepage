@@ -12,7 +12,7 @@ start it.
 ## 1. Start strichliste
 
 1. Create a folder called `strichliste` and save
-   [`docker-compose.yml`](https://github.com/strichliste/strichliste-backend/releases/latest/download/docker-compose.yml)
+   [`docker-compose.yml`](https://github.com/strichliste/strichliste-backend/releases/download/v3.0.2/docker-compose.yml)
    in it.
 2. Open a terminal in that folder (Terminal on macOS, PowerShell on Windows)
    and run:
