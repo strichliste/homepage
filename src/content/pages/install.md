@@ -139,7 +139,8 @@ docker compose up -d
 
 ## HTTPS
 
-Most installs inside a LAN don't need it. If you want it:
+Most installs inside a LAN don't need it. You do need it to
+[scan barcodes with your phone](/docs/screen/#scan-with-your-phone). Two ways:
 
 * **You have a reverse proxy** (nginx, Traefik, Caddy): point it at port 8080
   and set `TRUSTED_PROXIES=private_ranges` in `.env`.

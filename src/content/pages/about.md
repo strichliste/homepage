@@ -27,6 +27,8 @@ statistics, and an API for barcode scanners and phone apps.
   buy with one tap. What you buy most comes first, and the search finds
   the rest. A USB barcode scanner works on a user's page without drivers or
   setup.
+* **Scan with your phone** <span class="since">since 3.2.0</span> — [the camera reads the barcode](/docs/screen/#scan-with-your-phone),
+  to buy something or to add a barcode to an article. Needs HTTPS.
 * **Favorites** <span class="since">since 3.0.4</span> — your three most bought articles are buttons right on your
   page. The number is configurable.
 * **Receipt and undo** — after each booking you see what was booked, with an
@@ -46,7 +48,7 @@ statistics, and an API for barcode scanners and phone apps.
 * **Touch-friendly UI** — touch targets sized for fingers, a dark theme that
   follows the device's dark-mode preference, a booking sound, and an idle
   timer that returns the screen to the user list.
-* **Localization** — English and German, with the configured currency used
+* **Localization** — English, German, French and Spanish <span class="since">since 3.2.0</span>, with the configured currency used
   everywhere.
 * **REST API + OpenAPI docs** — everything above is scriptable; see the
   [API documentation](/docs/api/).
