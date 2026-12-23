@@ -2,7 +2,7 @@
       // Marker for progressive enhancement: the burger menu only collapses
       // the nav when scripting is available; without JS the nav stays open.
       document.documentElement.classList.add('js');
-    </script><link rel="stylesheet" href="/_astro/Layout.CTzxZP2l.css"></head><body><a class="skip-link" href="#main">Skip to main content</a><header class="site-header"><div class="wrap"><a class="logo" href="/"><img src="/_astro/strichliste-logo.Dv_sgQBX_179dzA.webp" alt="strichliste — home" loading="eager" decoding="async" width="251" height="35"></a><nav aria-label="Main" class="site-nav"><button type="button" class="nav-toggle" aria-expanded="false" aria-controls="site-menu">Menu</button><ul id="site-menu" role="list"><li><a href="/about/">About</a></li><li><a href="/install/">Install</a></li><li><a href="/docs/" aria-current="true">Docs</a></li><li><a href="/faq/">FAQ</a></li><li><a href="/news/">News</a></li><li><a href="https://github.com/strichliste">GitHub</a></li><li><a class="nav-demo" href="https://demo.strichliste.org">Live demo</a></li></ul></nav></div></header><main id="main" tabindex="-1"><div class="wrap page has-aside"><aside><details open><summary>Documentation</summary><nav aria-label="Documentation"><ul role="list"><li><a href="/docs/getting-started/" aria-current="page">Getting started</a><ul role="list"><li><a href="#1-start-strichliste">1. Start strichliste</a></li><li><a href="#2-create-a-user">2. Create a user</a></li><li><a href="#3-add-an-article">3. Add an article</a></li><li><a href="#4-book-something">4. Book something</a></li><li><a href="#5-undo-a-mistake">5. Undo a mistake</a></li><li><a href="#where-next">Where next?</a></li></ul></li><li><a href="/docs/configuration/">Configuration</a></li><li><a href="/docs/commands/">Console commands</a></li><li><a href="/docs/api/">REST API</a></li><li><a href="/docs/screen/">The screen by the fridge</a></li><li><a href="/docs/barcode-scanner/">Barcode scanner</a></li><li><a href="/docs/prometheus/">Prometheus metrics</a></li><li><a href="/docs/migrate-from-strichliste2/">Upgrade from strichliste 2</a></li></ul></nav></details></aside><div class="prose"><h1>Getting started</h1><p>In about ten minutes you’ll have strichliste running on your own computer and
+    </script><link rel="stylesheet" href="/_astro/Layout.CTzxZP2l.css"></head><body><a class="skip-link" href="#main">Skip to main content</a><header class="site-header"><div class="wrap"><a class="logo" href="/"><img src="/_astro/strichliste-logo.Dv_sgQBX_179dzA.webp" alt="strichliste — home" loading="eager" decoding="async" width="251" height="35"></a><nav aria-label="Main" class="site-nav"><button type="button" class="nav-toggle" aria-expanded="false" aria-controls="site-menu">Menu</button><ul id="site-menu" role="list"><li><a href="/about/">About</a></li><li><a href="/install/">Install</a></li><li><a href="/docs/" aria-current="true">Docs</a></li><li><a href="/faq/">FAQ</a></li><li><a href="/news/">News</a></li><li><a href="https://github.com/strichliste">GitHub</a></li><li><a class="nav-demo" href="https://demo.strichliste.org">Live demo</a></li></ul></nav></div></header><main id="main" tabindex="-1"><div class="wrap page has-aside"><aside><details open><summary>Documentation</summary><nav aria-label="Documentation"><ul role="list"><li><a href="/docs/getting-started/" aria-current="page">Getting started</a><ul role="list"><li><a href="#1-start-strichliste">1. Start strichliste</a></li><li><a href="#2-create-a-user">2. Create a user</a></li><li><a href="#3-add-an-article">3. Add an article</a></li><li><a href="#4-book-something">4. Book something</a></li><li><a href="#5-undo-a-mistake">5. Undo a mistake</a></li><li><a href="#6-make-it-yours-on-your-phone">6. Make it yours on your phone</a></li><li><a href="#where-next">Where next?</a></li></ul></li><li><a href="/docs/configuration/">Configuration</a></li><li><a href="/docs/commands/">Console commands</a></li><li><a href="/docs/api/">REST API</a></li><li><a href="/docs/screen/">The screen by the fridge</a></li><li><a href="/docs/barcode-scanner/">Barcode scanner</a></li><li><a href="/docs/prometheus/">Prometheus metrics</a></li><li><a href="/docs/migrate-from-strichliste2/">Upgrade from strichliste 2</a></li></ul></nav></details></aside><div class="prose"><h1>Getting started</h1><p>In about ten minutes you’ll have strichliste running on your own computer and
 your first drink booked. You need
 <a href="https://www.docker.com/products/docker-desktop/">Docker Desktop</a>. Install and
 start it.</p>
@@ -47,6 +47,25 @@ most bought articles there, so next time one tap is enough.</p>
 <p>Tap <strong>Undo</strong> on the receipt, or the arrow next to a recent transaction.
 Bookings stay undoable for 5 minutes (configurable) — after that they are
 final.</p>
+<h2 id="6-make-it-yours-on-your-phone">6. Make it yours on your phone</h2>
+<p><span class="since">since 3.2.1</span> Do you use strichliste on your own phone? Tell it who you are,
+and you skip the user list:</p>
+<ol>
+<li>Open your page and tap the <strong>star</strong> below your name.</li>
+<li>From now on, strichliste opens your page first on this phone.</li>
+</ol>
+<p><img alt="Three steps on a phone: the empty star below the name, the filled star, and the user list with a star next to Ada" loading="lazy" decoding="async" width="2580" height="960" src="/_astro/this-is-me.Ce7TTNjF_232qeJ.webp"></p>
+<ul>
+<li><strong>Done</strong> and the logo still open the full list, for example to book for someone
+else.</li>
+<li>Your phone no longer jumps back to the list when idle.</li>
+<li>Tap the star again to turn it off.</li>
+<li>Have a bookmark or home screen icon? It must open the plain address, such as
+<code>https://your-server/</code>, without <code>/user/active</code>.</li>
+</ul>
+<p>The star is saved in this browser only. It is a shortcut, not a login. The empty
+star only shows up on phones held upright, so nobody claims the shared screen by
+accident.</p>
 <h2 id="where-next">Where next?</h2>
 <ul>
 <li><a href="/install/">Install</a> — run it for real: updates, HTTPS, choosing a
