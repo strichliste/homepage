@@ -31,8 +31,8 @@ scan. That's a quick way to fill your article list while you stock the fridge.
 * A phone. The icon doesn't show up on tablets and computers.
 * [HTTPS](/install/#https), because browsers block the camera without it.
 
-[Scan with your phone](/docs/screen/#scan-with-your-phone) has the details. USB
-barcode scanners keep working as before.
+[Scan with your phone](/docs/barcode-scanner/#scan-with-your-phone) has the details, with help for
+Android. USB and Bluetooth barcode scanners keep working as before.
 
 ## Also new
 

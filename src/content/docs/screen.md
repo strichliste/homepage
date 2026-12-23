@@ -1,6 +1,6 @@
 ---
 title: The screen by the fridge
-description: Hardware, fullscreen browser and barcode scanners for the screen at your kiosk, and how to scan with your phone.
+description: Hardware, fullscreen browser and barcode scanners for the screen at your kiosk.
 order: 5
 ---
 
@@ -40,54 +40,9 @@ native one).
 
 ## Barcode scanner
 
-Any scanner that presents as a **USB/Bluetooth HID keyboard** works. Scans are
-recognized by their fast keystroke burst (keys < 200 ms apart, ending with
-Enter, ≥ 3 characters), so no driver or configuration is needed:
-
-* Scanning works **on a user's detail page only** — the flow at the fridge is:
-  tap your name, scan the bottle. It works from any tab, and you can scan
-  several items in a row.
-* Scans are ignored while a text field or button is selected. Tap an empty spot
-  on the page to continue.
-* An unknown barcode shows an "unknown barcode" message and changes nothing.
-* To teach an article its barcode: open the article's edit page, click the
-  barcode field, scan into it. Or [use your phone](#scan-with-your-phone).
-* Serial (RS-232/USB-CDC) scanners and very slow Bluetooth scanners that type
-  with > 200 ms between keys are **not** recognized — wrap them with a small
-  script against the [API](/docs/api/) instead.
-
-## Scan with your phone
-
-<span class="since">since 3.2.0</span> No scanner at hand? Use the camera of your phone. There is no
-app to install.
-
-![Three steps on a phone: the barcode icon next to Done, the camera pointed at a bottle, and the receipt for a Club-Mate](../../assets/screenshots/scan-buy.png)
-
-**Buy something:**
-
-1. Open strichliste on your phone and tap your name.
-2. Tap the barcode icon next to **Done**. The first time, allow the camera.
-3. Point the camera at the barcode. The article is booked right away. Wrong one?
-   Tap **Undo**.
-
-**Teach an article its barcode:**
-
-1. Open **Article List** and tap the article.
-2. Tap the barcode icon next to **New barcode** and scan the bottle. The barcode
-   is saved right away.
-
-![The barcode icon next to the New barcode field, and the saved barcode after the scan](../../assets/screenshots/scan-article.png)
-
-**You don't see the icon?** It only shows up when all of this is true:
-
-* You are on a phone. Tablets and computers don't show it.
-* strichliste runs over [HTTPS](/install/#https). Browsers block the camera on
-  plain `http://` addresses.
-* Your browser can use the camera. A browser inside another app, such as a chat
-  app, sometimes can't.
-
-It reads the barcodes on bottles, cans and snacks (EAN and UPC), and Code 128 if
-you print your own.
+USB and Bluetooth handheld scanners work without a driver: tap your name, scan
+the bottle. [Barcode scanner](/docs/barcode-scanner/) shows how to set one up, and
+how to scan with your phone.
 
 ## Offline behavior
 

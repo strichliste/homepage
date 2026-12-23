@@ -1,7 +1,7 @@
 ---
 title: Prometheus metrics
 description: "Watch strichliste with Prometheus and Grafana: users, balances, bookings and purchases per article."
-order: 6
+order: 7
 ---
 
 <span class="since">since 3.1.0</span> strichliste can hand its numbers to

@@ -67,7 +67,9 @@ final.
 * [Configuration](/docs/configuration/) — currency, balance limits,
   one-tap amounts, PayPal top-up.
 * [The screen by the fridge](/docs/screen/) — turn a tablet or Raspberry
-  Pi into the kiosk, with a barcode scanner.
+  Pi into the kiosk.
+* [Barcode scanner](/docs/barcode-scanner/) — scan drinks with a handheld
+  scanner or your phone.
 
 Run these in your `strichliste` folder: `docker compose down` stops it,
 `docker compose up -d` brings it back. Done playing? `docker compose down -v`
