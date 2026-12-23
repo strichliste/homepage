@@ -27,6 +27,8 @@ statistics, and an API for barcode scanners and phone apps.
   buy with one tap. What you buy most comes first, and the search finds
   the rest. A USB or Bluetooth [barcode scanner](/docs/barcode-scanner/) works on a user's page without drivers or
   setup.
+* **"This is me"** <span class="since">since 3.2.1</span> — tap the star below your name, and
+  strichliste [opens your page first](/docs/getting-started/#6-make-it-yours-on-your-phone) on your phone.
 * **Scan with your phone** <span class="since">since 3.2.0</span> — [the camera reads the barcode](/docs/barcode-scanner/#scan-with-your-phone),
   to buy something or to add a barcode to an article. Needs HTTPS.
 * **Favorites** <span class="since">since 3.0.4</span> — your three most bought articles are buttons right on your

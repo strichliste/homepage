@@ -60,6 +60,27 @@ Tap **Undo** on the receipt, or the arrow next to a recent transaction.
 Bookings stay undoable for 5 minutes (configurable) — after that they are
 final.
 
+## 6. Make it yours on your phone
+
+<span class="since">since 3.2.1</span> Do you use strichliste on your own phone? Tell it who you are,
+and you skip the user list:
+
+1. Open your page and tap the **star** below your name.
+2. From now on, strichliste opens your page first on this phone.
+
+![Three steps on a phone: the empty star below the name, the filled star, and the user list with a star next to Ada](../../assets/screenshots/this-is-me.png)
+
+* **Done** and the logo still open the full list, for example to book for someone
+  else.
+* Your phone no longer jumps back to the list when idle.
+* Tap the star again to turn it off.
+* Have a bookmark or home screen icon? It must open the plain address, such as
+  `https://your-server/`, without `/user/active`.
+
+The star is saved in this browser only. It is a shortcut, not a login. The empty
+star only shows up on phones held upright, so nobody claims the shared screen by
+accident.
+
 ## Where next?
 
 * [Install](/install/) — run it for real: updates, HTTPS, choosing a

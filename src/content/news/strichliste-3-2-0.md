@@ -41,6 +41,12 @@ Android. USB and Bluetooth barcode scanners keep working as before.
 * **Every setting at a glance:** `example.env` now lists all variables with their
   defaults.
 
+## Small update since then
+
+* **3.2.1:** tap the star below your name, and strichliste
+  [opens your page first](/docs/getting-started/#6-make-it-yours-on-your-phone) on
+  your phone.
+
 ## How to update
 
 [Make a backup](/install/#backup), then run
