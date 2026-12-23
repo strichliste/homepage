@@ -47,9 +47,11 @@ file and restart:</p>
 <span class="line"><span style="color:#702C00">docker</span><span style="color:#032563"> compose</span><span style="color:#032563"> restart</span><span style="color:#032563"> app</span></span></code></pre>
 <p>Open <code>http://&lt;server-ip&gt;:8080</code>. Your users and balances are there.</p>
 <h2 id="4-carry-over-your-settings">4. Carry over your settings</h2>
-<p>strichliste 3 keeps the <code>strichliste.yaml</code> format. Use the file from the old
-install’s <code>config</code> folder and follow the Docker steps in
-<a href="/docs/configuration/">Configuration</a>.</p>
+<p>Look up what you changed in the old install’s <code>config/strichliste.yaml</code> and set the
+same values as <a href="/docs/configuration/#with-variables">variables</a> in <code>.env</code>.</p>
+<p>In a hurry? Your old <code>strichliste.yaml</code> still works, see
+<a href="/docs/configuration/#with-a-settings-file">With a settings file</a>. It will be removed
+in a future version.</p>
 <h2 id="afterwards">Afterwards</h2>
 <p>The old strichliste 2 app and its web frontend can be removed. The
 database stays where it is — strichliste 3 keeps using it.</p>
