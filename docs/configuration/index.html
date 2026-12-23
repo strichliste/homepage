@@ -10,7 +10,7 @@ installs, and move your settings over when you have time.</p>
 </blockquote>
 <h2 id="with-variables">With variables</h2>
 <p><span class="since">since 3.1.0</span> Every setting has a variable: <code>STRICHLISTE_</code> plus its path in
-capitals.</p>
+capitals. The tables below list them all.</p>
 <div class="table-scroll"><table>
 <thead>
 <tr>
@@ -94,7 +94,7 @@ floating-point money anywhere.</li>
 <th>key</th>
 <th>type</th>
 <th>default</th>
-<th>what it does</th>
+<th>variable and what it does</th>
 </tr>
 </thead>
 <tbody>
@@ -102,25 +102,25 @@ floating-point money anywhere.</li>
 <td><code>enabled</code></td>
 <td>bool</td>
 <td><code>true</code></td>
-<td>Master switch for the article system. Off: no <em>Buy</em> tab on user pages, no article routes in the UI.</td>
+<td><code>STRICHLISTE_ARTICLE_ENABLED</code><br>Master switch for the article system. Off: no <em>Buy</em> tab on user pages, no article routes in the UI.</td>
 </tr>
 <tr>
 <td><code>autoOpen</code></td>
 <td>bool</td>
 <td><code>false</code></td>
-<td>When on, a user’s page opens on the <em>Buy</em> tab instead of <em>Cash</em>.</td>
+<td><code>STRICHLISTE_ARTICLE_AUTO_OPEN</code><br>When on, a user’s page opens on the <em>Buy</em> tab instead of <em>Cash</em>.</td>
 </tr>
 <tr>
 <td><code>perPage</code> <span class="since">since 3.0.4</span></td>
 <td>int or <code>false</code></td>
 <td><code>20</code></td>
-<td>How many articles the <em>Buy</em> tab shows. <em>Show more</em> reveals the next ones, the search always finds all. <code>0</code> or <code>false</code> shows everything. The user’s own most bought articles come first <span class="since">since 3.1.2</span>, then everyone’s.</td>
+<td><code>STRICHLISTE_ARTICLE_PER_PAGE</code><br>How many articles the <em>Buy</em> tab shows. <em>Show more</em> reveals the next ones, the search always finds all. <code>0</code> or <code>false</code> shows everything. The user’s own most bought articles come first <span class="since">since 3.1.2</span>, then everyone’s.</td>
 </tr>
 <tr>
 <td><code>favorites</code> <span class="since">since 3.0.4</span></td>
 <td>int or <code>false</code></td>
 <td><code>3</code></td>
-<td>How many of a user’s most bought articles are shown as buttons on the <em>Cash</em> tab. <code>0</code> or <code>false</code> hides them.</td>
+<td><code>STRICHLISTE_ARTICLE_FAVORITES</code><br>How many of a user’s most bought articles are shown as buttons on the <em>Cash</em> tab. <code>0</code> or <code>false</code> hides them.</td>
 </tr>
 </tbody>
 </table></div>
@@ -131,7 +131,7 @@ floating-point money anywhere.</li>
 <th>key</th>
 <th>type</th>
 <th>default</th>
-<th>what it does</th>
+<th>variable and what it does</th>
 </tr>
 </thead>
 <tbody>
@@ -139,7 +139,7 @@ floating-point money anywhere.</li>
 <td><code>idleTimeout</code></td>
 <td>int (ms)</td>
 <td><code>30000</code></td>
-<td>After this many milliseconds without input, the screen returns to the user list — so it is never left on someone’s account page. <code>0</code> disables. (Needs JavaScript; without JS there is simply no auto-return.)</td>
+<td><code>STRICHLISTE_COMMON_IDLE_TIMEOUT</code><br>After this many milliseconds without input, the screen returns to the user list — so it is never left on someone’s account page. <code>0</code> disables. (Needs JavaScript; without JS there is simply no auto-return.)</td>
 </tr>
 </tbody>
 </table></div>
@@ -150,7 +150,7 @@ floating-point money anywhere.</li>
 <th>key</th>
 <th>type</th>
 <th>default</th>
-<th>what it does</th>
+<th>variable and what it does</th>
 </tr>
 </thead>
 <tbody>
@@ -158,7 +158,7 @@ floating-point money anywhere.</li>
 <td><code>prometheus</code> <span class="since">since 3.1.0</span></td>
 <td>bool</td>
 <td><code>false</code></td>
-<td>Serves numbers for <a href="/docs/prometheus/">Prometheus</a> at <code>/metrics</code>. There is no login: everyone in your network can read them.</td>
+<td><code>STRICHLISTE_METRICS_PROMETHEUS</code><br>Serves numbers for <a href="/docs/prometheus/">Prometheus</a> at <code>/metrics</code>. There is no login: everyone in your network can read them.</td>
 </tr>
 </tbody>
 </table></div>
@@ -169,7 +169,7 @@ floating-point money anywhere.</li>
 <th>key</th>
 <th>type</th>
 <th>default</th>
-<th>what it does</th>
+<th>variable and what it does</th>
 </tr>
 </thead>
 <tbody>
@@ -177,25 +177,25 @@ floating-point money anywhere.</li>
 <td><code>enabled</code></td>
 <td>bool</td>
 <td><code>false</code></td>
-<td>Show a PayPal top-up option on user pages. <strong>Change <code>recipient</code> before enabling</strong> — the shipped placeholder is a stranger’s address.</td>
+<td><code>STRICHLISTE_PAYPAL_ENABLED</code><br>Show a PayPal top-up option on user pages. <strong>Change <code>recipient</code> before enabling</strong> — the shipped placeholder is a stranger’s address.</td>
 </tr>
 <tr>
 <td><code>sandbox</code></td>
 <td>bool</td>
 <td><code>true</code></td>
-<td>Uses PayPal’s test system, so no real money moves. Set it to <code>false</code> for real payments.</td>
+<td><code>STRICHLISTE_PAYPAL_SANDBOX</code><br>Uses PayPal’s test system, so no real money moves. Set it to <code>false</code> for real payments.</td>
 </tr>
 <tr>
 <td><code>recipient</code></td>
 <td>string</td>
 <td><code>foo@bar.de</code> (placeholder!)</td>
-<td>The receiving PayPal account (e-mail address).</td>
+<td><code>STRICHLISTE_PAYPAL_RECIPIENT</code><br>The receiving PayPal account (e-mail address).</td>
 </tr>
 <tr>
 <td><code>fee</code></td>
 <td>int (percent)</td>
 <td><code>0</code></td>
-<td>Percentage added <strong>on top</strong> of the chosen amount and paid by the user, so PayPal’s cut doesn’t drain the cash box. Example: top-up 10 €, <code>fee: 3</code> → user pays 10.30 €, account is credited 10 €.</td>
+<td><code>STRICHLISTE_PAYPAL_FEE</code><br>Percentage added <strong>on top</strong> of the chosen amount and paid by the user, so PayPal’s cut doesn’t drain the cash box. Example: top-up 10 €, <code>fee: 3</code> → user pays 10.30 €, account is credited 10 €.</td>
 </tr>
 </tbody>
 </table></div>
@@ -209,7 +209,7 @@ that the money arrived — reconcile your PayPal account against the books.</p>
 <th>key</th>
 <th>type</th>
 <th>default</th>
-<th>what it does</th>
+<th>variable and what it does</th>
 </tr>
 </thead>
 <tbody>
@@ -217,7 +217,7 @@ that the money arrived — reconcile your PayPal account against the books.</p>
 <td><code>stalePeriod</code></td>
 <td>timeperiod</td>
 <td><code>'10 day'</code></td>
-<td>Users with no transaction within this period are moved to the <em>inactive</em> tab (they are hidden, not deleted, and return on their next booking).</td>
+<td><code>STRICHLISTE_USER_STALE_PERIOD</code><br>Users with no transaction within this period are moved to the <em>inactive</em> tab (they are hidden, not deleted, and return on their next booking).</td>
 </tr>
 </tbody>
 </table></div>
@@ -228,7 +228,7 @@ that the money arrived — reconcile your PayPal account against the books.</p>
 <th>key</th>
 <th>type</th>
 <th>default</th>
-<th>what it does</th>
+<th>variable and what it does</th>
 </tr>
 </thead>
 <tbody>
@@ -236,37 +236,37 @@ that the money arrived — reconcile your PayPal account against the books.</p>
 <td><code>dateFormat</code></td>
 <td>string</td>
 <td><code>'YYYY-MM-DD HH:mm:ss'</code></td>
-<td>How dates look in the UI. Today and yesterday are shown as words.</td>
+<td><code>STRICHLISTE_I18N_DATE_FORMAT</code><br>How dates look in the UI. Today and yesterday are shown as words.</td>
 </tr>
 <tr>
 <td><code>timezone</code></td>
 <td>string</td>
 <td><code>'auto'</code></td>
-<td>Timezone for times in the UI, e.g. <code>'Europe/Berlin'</code>. <code>auto</code> uses the server’s timezone, which is <strong>UTC in Docker</strong>.</td>
+<td><code>STRICHLISTE_I18N_TIMEZONE</code><br>Timezone for times in the UI, e.g. <code>'Europe/Berlin'</code>. <code>auto</code> uses the server’s timezone, which is <strong>UTC in Docker</strong>.</td>
 </tr>
 <tr>
 <td><code>language</code></td>
 <td>string</td>
 <td><code>'en'</code></td>
-<td>UI language. Shipped: <code>en</code>, <code>de</code>.</td>
+<td><code>STRICHLISTE_I18N_LANGUAGE</code><br>UI language. Shipped: <code>en</code>, <code>de</code>.</td>
 </tr>
 <tr>
 <td><code>currency.name</code></td>
 <td>string</td>
 <td><code>'Euro'</code></td>
-<td>Currency name.</td>
+<td><code>STRICHLISTE_I18N_CURRENCY_NAME</code><br>Currency name.</td>
 </tr>
 <tr>
 <td><code>currency.symbol</code></td>
 <td>string</td>
 <td><code>'€'</code></td>
-<td>Symbol shown next to every amount.</td>
+<td><code>STRICHLISTE_I18N_CURRENCY_SYMBOL</code><br>Symbol shown next to every amount.</td>
 </tr>
 <tr>
 <td><code>currency.alpha3</code></td>
 <td>string</td>
 <td><code>'EUR'</code></td>
-<td>ISO 4217 code (used e.g. for PayPal).</td>
+<td><code>STRICHLISTE_I18N_CURRENCY_ALPHA3</code><br>ISO 4217 code (used e.g. for PayPal).</td>
 </tr>
 </tbody>
 </table></div>
@@ -277,7 +277,7 @@ that the money arrived — reconcile your PayPal account against the books.</p>
 <th>key</th>
 <th>type</th>
 <th>default</th>
-<th>what it does</th>
+<th>variable and what it does</th>
 </tr>
 </thead>
 <tbody>
@@ -285,13 +285,13 @@ that the money arrived — reconcile your PayPal account against the books.</p>
 <td><code>upper</code></td>
 <td>money or <code>false</code></td>
 <td><code>20000</code></td>
-<td>Maximum balance (200 €). Transactions that would exceed it are rejected. <code>false</code> = no limit.</td>
+<td><code>STRICHLISTE_ACCOUNT_BOUNDARY_UPPER</code><br>Maximum balance (200 €). Transactions that would exceed it are rejected. <code>false</code> = no limit.</td>
 </tr>
 <tr>
 <td><code>lower</code></td>
 <td>money or <code>false</code></td>
 <td><code>-20000</code></td>
-<td>Minimum balance (−200 €) — i.e. <strong>the credit line you extend to every member</strong>. Decide this consciously before go-live. <code>false</code> = no limit.</td>
+<td><code>STRICHLISTE_ACCOUNT_BOUNDARY_LOWER</code><br>Minimum balance (−200 €) — i.e. <strong>the credit line you extend to every member</strong>. Decide this consciously before go-live. <code>false</code> = no limit.</td>
 </tr>
 </tbody>
 </table></div>
@@ -306,7 +306,7 @@ UI shows. The API ignores them. To limit amounts everywhere, use
 <th>key</th>
 <th>type</th>
 <th>default</th>
-<th>what it does</th>
+<th>variable and what it does</th>
 </tr>
 </thead>
 <tbody>
@@ -314,19 +314,19 @@ UI shows. The API ignores them. To limit amounts everywhere, use
 <td><code>enabled</code></td>
 <td>bool</td>
 <td><code>true</code></td>
-<td>Allow undoing recent transactions.</td>
+<td><code>STRICHLISTE_PAYMENT_UNDO_ENABLED</code><br>Allow undoing recent transactions.</td>
 </tr>
 <tr>
 <td><code>delete</code></td>
 <td>bool</td>
 <td><code>false</code></td>
-<td><code>false</code>: the undone transaction stays in the history, marked as reverted. <code>true</code>: undo removes it from the database entirely — <strong>bad for auditability; leave it off if a treasurer ever has to check the books.</strong></td>
+<td><code>STRICHLISTE_PAYMENT_UNDO_DELETE</code><br><code>false</code>: the undone transaction stays in the history, marked as reverted. <code>true</code>: undo removes it from the database entirely — <strong>bad for auditability; leave it off if a treasurer ever has to check the books.</strong></td>
 </tr>
 <tr>
 <td><code>timeout</code></td>
 <td>timeperiod or <code>false</code></td>
 <td><code>'5 minute'</code></td>
-<td>How long a transaction stays undoable. <code>false</code> = forever.</td>
+<td><code>STRICHLISTE_PAYMENT_UNDO_TIMEOUT</code><br>How long a transaction stays undoable. <code>false</code> = forever.</td>
 </tr>
 </tbody>
 </table></div>
@@ -340,7 +340,7 @@ falls outside it, <code>DELETE …/transaction/{id}</code> is refused with
 <th>key</th>
 <th>type</th>
 <th>default</th>
-<th>what it does</th>
+<th>variable and what it does</th>
 </tr>
 </thead>
 <tbody>
@@ -348,13 +348,13 @@ falls outside it, <code>DELETE …/transaction/{id}</code> is refused with
 <td><code>upper</code></td>
 <td>money or <code>false</code></td>
 <td><code>15000</code></td>
-<td>Largest single transaction (150 €) — guards against an accidental extra zero. <code>false</code> = no limit.</td>
+<td><code>STRICHLISTE_PAYMENT_BOUNDARY_UPPER</code><br>Largest single transaction (150 €) — guards against an accidental extra zero. <code>false</code> = no limit.</td>
 </tr>
 <tr>
 <td><code>lower</code></td>
 <td>money or <code>false</code></td>
 <td><code>-2000</code></td>
-<td>Largest single deduction (−20 €). <code>false</code> = no limit.</td>
+<td><code>STRICHLISTE_PAYMENT_BOUNDARY_LOWER</code><br>Largest single deduction (−20 €). <code>false</code> = no limit.</td>
 </tr>
 </tbody>
 </table></div>
@@ -365,7 +365,7 @@ falls outside it, <code>DELETE …/transaction/{id}</code> is refused with
 <th>key</th>
 <th>type</th>
 <th>default</th>
-<th>what it does</th>
+<th>variable and what it does</th>
 </tr>
 </thead>
 <tbody>
@@ -373,7 +373,7 @@ falls outside it, <code>DELETE …/transaction/{id}</code> is refused with
 <td><code>enabled</code></td>
 <td>bool</td>
 <td><code>true</code></td>
-<td>Allow user-to-user transfers (with optional comment).</td>
+<td><code>STRICHLISTE_PAYMENT_TRANSACTIONS_ENABLED</code><br>Allow user-to-user transfers (with optional comment).</td>
 </tr>
 </tbody>
 </table></div>
@@ -384,7 +384,7 @@ falls outside it, <code>DELETE …/transaction/{id}</code> is refused with
 <th>key</th>
 <th>type</th>
 <th>default</th>
-<th>what it does</th>
+<th>variable and what it does</th>
 </tr>
 </thead>
 <tbody>
@@ -392,7 +392,7 @@ falls outside it, <code>DELETE …/transaction/{id}</code> is refused with
 <td><code>enabled</code></td>
 <td>bool</td>
 <td><code>true</code></td>
-<td>Enable the <em>Split invoice</em> page (divide one amount across several users).</td>
+<td><code>STRICHLISTE_PAYMENT_SPLIT_INVOICE_ENABLED</code><br>Enable the <em>Split invoice</em> page (divide one amount across several users).</td>
 </tr>
 </tbody>
 </table></div>
@@ -405,7 +405,7 @@ shape:</p>
 <th>key</th>
 <th>type</th>
 <th>default</th>
-<th>what it does</th>
+<th>variable and what it does</th>
 </tr>
 </thead>
 <tbody>
@@ -413,19 +413,19 @@ shape:</p>
 <td><code>enabled</code></td>
 <td>bool</td>
 <td><code>true</code></td>
-<td>Show this action on user pages.</td>
+<td><code>STRICHLISTE_PAYMENT_DEPOSIT_ENABLED</code><br><code>STRICHLISTE_PAYMENT_DISPENSE_ENABLED</code><br>Show this action on user pages.</td>
 </tr>
 <tr>
 <td><code>custom</code></td>
 <td>bool</td>
 <td><code>true</code></td>
-<td>Allow free-form amounts (off: only the step buttons).</td>
+<td><code>STRICHLISTE_PAYMENT_DEPOSIT_CUSTOM</code><br><code>STRICHLISTE_PAYMENT_DISPENSE_CUSTOM</code><br>Allow free-form amounts (off: only the step buttons).</td>
 </tr>
 <tr>
 <td><code>steps</code></td>
 <td>money[]</td>
 <td><code>[50, 100, 200, 500, 1000]</code></td>
-<td>The one-tap amount buttons (in cents: 0.50 € … 10 €).</td>
+<td><code>STRICHLISTE_PAYMENT_DEPOSIT_STEPS</code><br><code>STRICHLISTE_PAYMENT_DISPENSE_STEPS</code><br>The one-tap amount buttons (in cents: 0.50 € … 10 €).</td>
 </tr>
 </tbody>
 </table></div>
