@@ -141,7 +141,7 @@ the container itself.</p>
 <pre class="astro-code github-light-high-contrast" style="background-color:#ffffff;color:#010409; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#702C00">php</span><span style="color:#032563"> bin/console</span><span style="color:#032563"> doctrine:migrations:migrate</span></span></code></pre>
 <h2 id="when-something-breaks">When something breaks</h2>
 <p>Run <code>docker compose logs app</code>. It shows startup progress, requests and errors.
-For uptime monitoring, check <code>GET /api/settings</code>: it returns 200 and JSON.
+For uptime monitoring, check <code>GET /api/tag</code>: it returns 200 and JSON.
 For numbers and graphs, use <a href="/docs/prometheus/">Prometheus</a> <span class="since">since 3.1.0</span>.</p>
 <h2 id="common-pitfalls">Common pitfalls</h2>
 <ul>

@@ -93,10 +93,6 @@ expose it publicly.</li>
 <td>Metrics</td>
 <td><code>GET /api/metrics</code> (system-wide: sum of balances, counts, top articles), <code>GET /api/user/{id}/metrics</code></td>
 </tr>
-<tr>
-<td>Settings</td>
-<td><code>GET /api/settings</code> — serves the <a href="/docs/configuration/">strichliste.yaml</a> values</td>
-</tr>
 </tbody>
 </table></div>
 </div></div></main><footer class="site-footer"><div class="wrap"><p>Free and open source under the MIT license.</p><ul role="list"><li><a href="https://github.com/strichliste">GitHub</a></li><li><a href="/index.xml">RSS feed</a></li><li><a href="/impressum/">Impressum</a></li><li><a href="/datenschutz/">Datenschutz</a></li></ul></div></footer><script type="module">var e=document.querySelector(`.nav-toggle`),t=e?.closest(`nav`);e&&t&&(e.addEventListener(`click`,()=>{let t=e.getAttribute(`aria-expanded`)===`true`;e.setAttribute(`aria-expanded`,String(!t))}),t.addEventListener(`keydown`,t=>{t.key===`Escape`&&e.getAttribute(`aria-expanded`)===`true`&&(e.setAttribute(`aria-expanded`,`false`),e.focus())})),document.querySelectorAll(`pre`).forEach(e=>{let t=document.createElement(`div`);t.className=`code`;let n=document.createElement(`button`);n.type=`button`,n.className=`copy`,n.textContent=`Copy`,n.addEventListener(`click`,async()=>{try{await navigator.clipboard.writeText(e.innerText.trim()),n.textContent=`Copied`}catch{n.textContent=`Copy failed`}setTimeout(()=>n.textContent=`Copy`,2e3)}),e.replaceWith(t),t.append(e,n)});</script></body></html><script type="module">var e=document.querySelector(`aside details`);e&&matchMedia(`(max-width: 899px)`).matches&&(e.open=!1);</script>
