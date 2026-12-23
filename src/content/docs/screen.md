@@ -60,5 +60,5 @@ Wi-Fi stops mattering.
   balances, transaction counts, top articles) as JSON.
 * **Prometheus and Grafana** <span class="since">since 3.1.0</span>: turn on the
   [Prometheus endpoint](/docs/prometheus/).
-* **Events/MQTT**: strichliste emits no webhooks or MQTT messages —
-  integrations poll the [API](/docs/api/).
+* **MQTT** <span class="since">since 3.4.0</span>: strichliste can send
+  [an event for every booking](/docs/mqtt/), for example to Home Assistant.

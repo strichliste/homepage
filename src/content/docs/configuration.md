@@ -44,6 +44,7 @@ Good to know:
   `2000000000`. To allow undo forever, leave
   `STRICHLISTE_PAYMENT_UNDO_TIMEOUT=` empty.
 * **Bare metal**: put the variables in `.env.local`.
+* The `MQTT_*` variables are explained in [MQTT events](/docs/mqtt/#settings).
 * All names and defaults are in the
   [README](https://github.com/strichliste/strichliste-backend#environment-variables).
 

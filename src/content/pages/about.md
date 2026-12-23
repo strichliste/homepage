@@ -43,6 +43,8 @@ statistics, and an API for barcode scanners and phone apps.
   per user.
 * **Prometheus endpoint** <span class="since">since 3.1.0</span> — [graphs and alerts](/docs/prometheus/)
   for users, balances and purchases, for example in Grafana. Off by default.
+* **MQTT events** <span class="since">since 3.4.0</span> — [tell your smart home](/docs/mqtt/) about every
+  booking, for example with Home Assistant. Off by default.
 * **Search** — find users and articles from the header on every page.
 * **PayPal top-up** *(optional)* — users can settle their balance via
   paypal.me-style payment links, with a configurable percentage fee passed on

@@ -44,8 +44,8 @@ itself:
 * **No idempotency mechanism**: retrying a timed-out `POST …/transaction`
   books twice. Reconcile via `GET /api/user/{id}/transaction` after network
   errors.
-* **No webhooks/push**: to watch for new bookings, poll
-  `GET /api/transaction`.
+* **No webhooks**: to watch for new bookings, use [MQTT](/docs/mqtt/)
+  <span class="since">since 3.4.0</span> or poll `GET /api/transaction`.
 * User routes accept a numeric id **or the exact name**
   (`GET /api/user/alice`); the transaction routes take numeric ids only.
 * There is **no authentication**. CORS is wide open and there are no rate
