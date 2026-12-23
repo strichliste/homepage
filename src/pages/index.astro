@@ -4,6 +4,7 @@ import phoneDark from '../assets/screenshots/phone-dark.png';
 import userFavorites from '../assets/screenshots/user-favorites.png';
 import splitInvoice from '../assets/screenshots/split-invoice.png';
 import metrics from '../assets/screenshots/metrics.png';
+import scanBuy from '../assets/screenshots/scan-buy.png';
 import TallySheet from '../components/TallySheet.astro';
 import { DEMO_URL, SITE_DESCRIPTION } from '../consts';
 import { users } from '../data/users';
@@ -61,7 +62,7 @@ const jsonLd = {
       <li>
         <span class="strokes" aria-hidden="true"><i></i><i></i></span>
         <h3>Pick your drink</h3>
-        <p>Your three favorites are one tap away. A barcode scanner works too.</p>
+        <p>Your three favorites are one tap away. Or scan the barcode.</p>
       </li>
       <li>
         <span class="strokes" aria-hidden="true"><i></i><i></i><i></i></span>
@@ -83,6 +84,23 @@ const jsonLd = {
         sizes="(min-width: 700px) 25vw, 300px"
       />
     </div>
+  </section>
+
+  <section class="wrap section scan" aria-labelledby="scan">
+    <div>
+      <h2 id="scan">Your phone is the scanner</h2>
+      <p>
+        Tap the barcode icon, point the camera at the bottle, done. No app to install, it works right
+        in the browser.
+      </p>
+      <p><a href="/docs/screen/#scan-with-your-phone">How to scan with your phone</a></p>
+    </div>
+    <Image
+      src={scanBuy}
+      alt="Three steps on a phone: the barcode icon next to Done, the camera pointed at a bottle, and the receipt for a Club-Mate"
+      widths={[640, 960, 1280, 1920]}
+      sizes="(min-width: 1000px) 700px, 100vw"
+    />
   </section>
 
   <section class="band" aria-labelledby="features">

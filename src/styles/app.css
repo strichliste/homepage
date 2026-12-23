@@ -501,7 +501,8 @@ html:not(.js) .sheet-row {
 }
 
 .screens img,
-.showcase img {
+.showcase img,
+.scan img {
   display: block;
   border: 1px solid var(--line);
   border-radius: var(--radius);
@@ -515,6 +516,16 @@ html:not(.js) .sheet-row {
 .screens img:last-child {
   width: min(100%, 300px);
   margin-inline: auto;
+}
+
+.scan {
+  display: grid;
+  gap: 32px clamp(32px, 5vw, 72px);
+  align-items: center;
+}
+
+.scan h2 {
+  margin-bottom: 12px;
 }
 
 .band {
@@ -634,6 +645,10 @@ html:not(.js) .sheet-row {
 }
 
 @media (min-width: 1000px) {
+  .scan {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  }
+
   .facts {
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }
