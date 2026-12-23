@@ -76,9 +76,12 @@ Open `http://<server-ip>:8080`. Your users and balances are there.
 
 ## 4. Carry over your settings
 
-strichliste 3 keeps the `strichliste.yaml` format. Use the file from the old
-install's `config` folder and follow the Docker steps in
-[Configuration](/docs/configuration/).
+Look up what you changed in the old install's `config/strichliste.yaml` and set the
+same values as [variables](/docs/configuration/#with-variables) in `.env`.
+
+In a hurry? Your old `strichliste.yaml` still works, see
+[With a settings file](/docs/configuration/#with-a-settings-file). It will be removed
+in a future version.
 
 ## Afterwards
 

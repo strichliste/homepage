@@ -1,10 +1,14 @@
 ---
 title: Configuration
-description: "Every strichliste setting with its default. Change them with environment variables in .env or in strichliste.yaml."
+description: "Every strichliste setting with its default. Change them with environment variables in .env."
 order: 2
 ---
 
-There are two ways to change a setting. With Docker, variables are the easiest.
+Use environment variables to change settings. This is the preferred way.
+
+> **Still using `strichliste.yaml`?** It keeps working for now, but it will be
+> removed in a future version. There is no date yet. Please use variables for new
+> installs, and move your settings over when you have time.
 
 ## With variables
 
@@ -40,13 +44,14 @@ Good to know:
   `2000000000`. To allow undo forever, leave
   `STRICHLISTE_PAYMENT_UNDO_TIMEOUT=` empty.
 * **Bare metal**: put the variables in `.env.local`.
-* All names are at the top of
-  [`strichliste.yaml`](https://github.com/strichliste/strichliste-backend/blob/master/config/strichliste.yaml).
+* All names and defaults are in the
+  [README](https://github.com/strichliste/strichliste-backend#environment-variables).
 
 ## With a settings file
 
-This works in every version. Plain values in this file win over variables, so an
-older `strichliste.yaml` keeps working.
+This is the old way and will be removed in a future version. Until then, plain
+values in this file win over variables, so an older `strichliste.yaml` keeps
+working.
 
 * **Docker**:
   1. Download
