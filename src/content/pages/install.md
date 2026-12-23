@@ -193,7 +193,7 @@ php bin/console doctrine:migrations:migrate
 ## When something breaks
 
 Run `docker compose logs app`. It shows startup progress, requests and errors.
-For uptime monitoring, check `GET /api/settings`: it returns 200 and JSON.
+For uptime monitoring, check `GET /api/tag`: it returns 200 and JSON.
 For numbers and graphs, use [Prometheus](/docs/prometheus/) <span class="since">since 3.1.0</span>.
 
 ## Common pitfalls

@@ -83,4 +83,3 @@ Full, browsable detail at `/api/doc` on your instance.
 | Articles | `GET/POST /api/article` (filters: `barcode`, `active`, …), `GET/POST /api/article/{id}`, `DELETE /api/article/{id}` (soft delete: deactivates), `GET /api/article/search` |
 | Barcodes / tags | `GET /api/barcode`, `GET /api/tag`, and per article `GET/POST …/barcode`, `GET/DELETE …/barcode/{bid}` (same shape for `…/tag`) |
 | Metrics | `GET /api/metrics` (system-wide: sum of balances, counts, top articles), `GET /api/user/{id}/metrics` |
-| Settings | `GET /api/settings` — serves the [strichliste.yaml](/docs/configuration/) values |

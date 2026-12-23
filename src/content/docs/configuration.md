@@ -62,8 +62,6 @@ working.
 * **Bare metal**: edit `config/strichliste.yaml`, then run
   `php bin/console cache:clear`.
 
-`GET /api/settings` shows the values in use.
-
 ## Types
 
 * **money** — always integer **cents**: `1000` = 10.00 €. There is no
@@ -119,7 +117,6 @@ that the money arrived — reconcile your PayPal account against the books.
 | `dateFormat` | string | `'YYYY-MM-DD HH:mm:ss'` | `STRICHLISTE_I18N_DATE_FORMAT`<br>How dates look in the UI. Today and yesterday are shown as words. |
 | `timezone` | string | `'auto'` | `STRICHLISTE_I18N_TIMEZONE`<br>Timezone for times in the UI, e.g. `'Europe/Berlin'`. `auto` uses the server's timezone, which is **UTC in Docker**. |
 | `language` | string | `'en'` | `STRICHLISTE_I18N_LANGUAGE`<br>UI language. Shipped: `en`, `de`, and `fr`, `es` <span class="since">since 3.2.0</span>. |
-| `currency.name` | string | `'Euro'` | `STRICHLISTE_I18N_CURRENCY_NAME`<br>Currency name. |
 | `currency.symbol` | string | `'€'` | `STRICHLISTE_I18N_CURRENCY_SYMBOL`<br>Symbol shown next to every amount. |
 | `currency.alpha3` | string | `'EUR'` | `STRICHLISTE_I18N_CURRENCY_ALPHA3`<br>ISO 4217 code (used e.g. for PayPal). |
 
