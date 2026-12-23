@@ -1,0 +1,150 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>MQTT events · strichliste</title><meta name="description" content="Send strichliste bookings and new users to an MQTT broker, for example Mosquitto or Home Assistant."><link rel="canonical" href="https://www.strichliste.org/docs/mqtt/"><meta property="og:site_name" content="strichliste"><meta property="og:type" content="website"><meta property="og:title" content="MQTT events"><meta property="og:description" content="Send strichliste bookings and new users to an MQTT broker, for example Mosquitto or Home Assistant."><meta property="og:url" content="https://www.strichliste.org/docs/mqtt/"><meta property="og:image" content="https://www.strichliste.org/_astro/strichliste-blur.Gk1A4Lko.jpg"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="MQTT events"><meta name="twitter:description" content="Send strichliste bookings and new users to an MQTT broker, for example Mosquitto or Home Assistant."><meta name="twitter:image" content="https://www.strichliste.org/_astro/strichliste-blur.Gk1A4Lko.jpg"><link rel="alternate" type="application/rss+xml" href="https://www.strichliste.org/index.xml" title="strichliste — the digital tally sheet for hackerspaces &amp; clubs"><link rel="icon" sizes="128x128" href="/img/common/logo-touch-icon.png"><link rel="apple-touch-icon" href="/img/common/logo-touch-icon.png"><style>@font-face{font-family:"Atkinson Hyperlegible Next-c42db61c5c8048d3";src:url("/_astro/fonts/0e919ac60dbb60e0.woff2") format("woff2");font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;font-weight:400;font-style:normal;}@font-face{font-family:"Atkinson Hyperlegible Next-c42db61c5c8048d3";src:url("/_astro/fonts/1f2071eaea7276f5.woff2") format("woff2");font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;font-weight:700;font-style:normal;}@font-face{font-family:"Atkinson Hyperlegible Next-c42db61c5c8048d3";src:url("/_astro/fonts/cc6eb9e09dd30439.woff2") format("woff2");font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;font-weight:800;font-style:normal;}@font-face{font-family:"Atkinson Hyperlegible Next-c42db61c5c8048d3 fallback: Arial";src:local("Arial");font-display:swap;font-weight:400;font-style:normal;size-adjust:99.5961%;ascent-override:98.7991%;descent-override:31.7282%;line-gap-override:0%;}@font-face{font-family:"Atkinson Hyperlegible Next-c42db61c5c8048d3 fallback: Arial";src:local("Arial Bold");font-display:swap;font-weight:700;font-style:normal;size-adjust:92.5038%;ascent-override:106.374%;descent-override:34.1608%;line-gap-override:0%;}@font-face{font-family:"Atkinson Hyperlegible Next-c42db61c5c8048d3 fallback: Arial";src:local("Arial Bold");font-display:swap;font-weight:800;font-style:normal;size-adjust:92.5038%;ascent-override:106.374%;descent-override:34.1608%;line-gap-override:0%;}:root{--font-sans:"Atkinson Hyperlegible Next-c42db61c5c8048d3","Atkinson Hyperlegible Next-c42db61c5c8048d3 fallback: Arial",system-ui,sans-serif;}</style><link rel="preload" href="/_astro/fonts/0e919ac60dbb60e0.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/_astro/fonts/cc6eb9e09dd30439.woff2" as="font" type="font/woff2" crossorigin><style>@font-face{font-family:"Atkinson Hyperlegible Mono-16c24584d19f146f";src:url("/_astro/fonts/302a708b96456162.woff2") format("woff2");font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;font-weight:400;font-style:normal;}@font-face{font-family:"Atkinson Hyperlegible Mono-16c24584d19f146f fallback: Courier New";src:local("Courier New");font-display:swap;font-weight:400;font-style:normal;size-adjust:105.3162%;ascent-override:93.4329%;descent-override:30.0049%;}:root{--font-mono:"Atkinson Hyperlegible Mono-16c24584d19f146f","Atkinson Hyperlegible Mono-16c24584d19f146f fallback: Courier New",ui-monospace,monospace;}</style><style>@font-face{font-family:"Reenie Beanie-259ca48650969b64";src:url("/_astro/fonts/950b9880340c3ef8.woff2") format("woff2");font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;font-weight:400;font-style:normal;}:root{--font-pen:"Reenie Beanie-259ca48650969b64",cursive;}</style><script>
+      // Marker for progressive enhancement: the burger menu only collapses
+      // the nav when scripting is available; without JS the nav stays open.
+      document.documentElement.classList.add('js');
+    </script><link rel="stylesheet" href="/_astro/Layout.CTzxZP2l.css"></head><body><a class="skip-link" href="#main">Skip to main content</a><header class="site-header"><div class="wrap"><a class="logo" href="/"><img src="/_astro/strichliste-logo.Dv_sgQBX_179dzA.webp" alt="strichliste — home" loading="eager" decoding="async" width="251" height="35"></a><nav aria-label="Main" class="site-nav"><button type="button" class="nav-toggle" aria-expanded="false" aria-controls="site-menu">Menu</button><ul id="site-menu" role="list"><li><a href="/about/">About</a></li><li><a href="/install/">Install</a></li><li><a href="/docs/" aria-current="true">Docs</a></li><li><a href="/faq/">FAQ</a></li><li><a href="/news/">News</a></li><li><a href="https://github.com/strichliste">GitHub</a></li><li><a class="nav-demo" href="https://demo.strichliste.org">Live demo</a></li></ul></nav></div></header><main id="main" tabindex="-1"><div class="wrap page has-aside"><aside><details open><summary>Documentation</summary><nav aria-label="Documentation"><ul role="list"><li><a href="/docs/getting-started/">Getting started</a></li><li><a href="/docs/configuration/">Configuration</a></li><li><a href="/docs/commands/">Console commands</a></li><li><a href="/docs/api/">REST API</a></li><li><a href="/docs/screen/">The screen by the fridge</a></li><li><a href="/docs/barcode-scanner/">Barcode scanner</a></li><li><a href="/docs/prometheus/">Prometheus metrics</a></li><li><a href="/docs/mqtt/" aria-current="page">MQTT events</a><ul role="list"><li><a href="#turn-it-on">Turn it on</a></li><li><a href="#settings">Settings</a></li><li><a href="#topics">Topics</a></li><li><a href="#what-an-event-looks-like">What an event looks like</a></li><li><a href="#example-home-assistant">Example: Home Assistant</a></li><li><a href="#if-the-broker-is-down">If the broker is down</a></li></ul></li><li><a href="/docs/migrate-from-strichliste2/">Upgrade from strichliste 2</a></li></ul></nav></details></aside><div class="prose"><h1>MQTT events</h1><p><span class="since">since 3.4.0</span> strichliste can tell other systems right
+away when someone books something. Light up the fridge, play a sound, or show the
+last drink on a display. All you need is an MQTT broker, for example
+<a href="https://mosquitto.org/">Mosquitto</a> or the one in Home Assistant.</p>
+<h2 id="turn-it-on">Turn it on</h2>
+<ol>
+<li>
+<p>Add your broker to <code>.env</code>, next to your <code>docker-compose.yml</code>:</p>
+<pre class="astro-code github-light-high-contrast" style="background-color:#ffffff;color:#010409; overflow-x: auto;" tabindex="0" data-language="dotenv"><code><span class="line"><span style="color:#702C00">MQTT_HOST</span><span style="color:#A0111F">=</span><span style="color:#010409">192.168.1.10</span></span>
+<span class="line"><span style="color:#702C00">MQTT_USERNAME</span><span style="color:#A0111F">=</span><span style="color:#010409">strichliste</span></span>
+<span class="line"><span style="color:#702C00">MQTT_PASSWORD</span><span style="color:#A0111F">=</span><span style="color:#010409">your-password</span></span></code></pre>
+<p>No login on your broker? Leave out the last two lines.</p>
+</li>
+<li>
+<p>Run <code>docker compose up -d</code>.</p>
+</li>
+<li>
+<p>Listen on any computer with the Mosquitto tools, then book something:</p>
+<pre class="astro-code github-light-high-contrast" style="background-color:#ffffff;color:#010409; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#702C00">mosquitto_sub</span><span style="color:#023B95"> -h</span><span style="color:#023B95"> 192.168.1.10</span><span style="color:#023B95"> -u</span><span style="color:#032563"> strichliste</span><span style="color:#023B95"> -P</span><span style="color:#032563"> your-password</span><span style="color:#023B95"> -t</span><span style="color:#032563"> 'strichliste/#'</span><span style="color:#023B95"> -v</span></span></code></pre>
+</li>
+</ol>
+<p><strong>Nothing arrives?</strong> Run <code>docker compose logs app | grep MQTT</code>. It shows why, for
+example a wrong password. An older <code>docker-compose.yml</code> doesn’t pass the
+variables on, see <a href="/docs/configuration/#with-variables">Configuration</a>.</p>
+<blockquote>
+<p>Events contain user names and balances, but no e-mail addresses. Use a broker
+you trust.</p>
+</blockquote>
+<h2 id="settings">Settings</h2>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>variable</th>
+<th>default</th>
+<th>what it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>MQTT_HOST</code></td>
+<td>empty</td>
+<td>Name or IP address of your broker. Empty turns MQTT off.</td>
+</tr>
+<tr>
+<td><code>MQTT_PORT</code></td>
+<td><code>1883</code></td>
+<td>Port of the broker, usually <code>8883</code> with TLS.</td>
+</tr>
+<tr>
+<td><code>MQTT_TLS</code></td>
+<td><code>false</code></td>
+<td>Encrypts the connection. The broker needs a certificate from a public authority like Let’s Encrypt, self-signed ones are refused.</td>
+</tr>
+<tr>
+<td><code>MQTT_USERNAME</code></td>
+<td>empty</td>
+<td>Leave empty if the broker needs no login.</td>
+</tr>
+<tr>
+<td><code>MQTT_PASSWORD</code></td>
+<td>empty</td>
+<td>Password for the broker.</td>
+</tr>
+<tr>
+<td><code>MQTT_BASE_TOPIC</code></td>
+<td><code>strichliste</code></td>
+<td>First part of every topic.</td>
+</tr>
+</tbody>
+</table></div>
+<p>These are variables only, they don’t work in <code>strichliste.yaml</code>. <strong>Bare metal</strong>:
+put them in <code>.env.local</code>.</p>
+<h2 id="topics">Topics</h2>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>topic</th>
+<th>sent when</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>strichliste/user/created</code></td>
+<td>A user is added.</td>
+</tr>
+<tr>
+<td><code>strichliste/transaction/created</code></td>
+<td>Someone deposits, withdraws, buys or sends money.</td>
+</tr>
+<tr>
+<td><code>strichliste/transaction/reverted</code></td>
+<td>A booking is undone.</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>A split invoice sends one event per person who pays.</li>
+<li>A transfer is one event, with the other user in <code>recipient</code>. If the receiver
+undoes it, the other user is in <code>sender</code>.</li>
+</ul>
+<h2 id="what-an-event-looks-like">What an event looks like</h2>
+<p>The same JSON as in the <a href="/docs/api/">REST API</a>, without <code>email</code>. Mia puts in 10 €:</p>
+<pre class="astro-code github-light-high-contrast" style="background-color:#ffffff;color:#010409; overflow-x: auto;" tabindex="0" data-language="json"><code><span class="line"><span style="color:#010409">{</span></span>
+<span class="line"><span style="color:#024C1A">  "id"</span><span style="color:#010409">: </span><span style="color:#023B95">1</span><span style="color:#010409">,</span></span>
+<span class="line"><span style="color:#024C1A">  "user"</span><span style="color:#010409">: {</span></span>
+<span class="line"><span style="color:#024C1A">    "id"</span><span style="color:#010409">: </span><span style="color:#023B95">1</span><span style="color:#010409">,</span></span>
+<span class="line"><span style="color:#024C1A">    "name"</span><span style="color:#010409">: </span><span style="color:#032563">"Mia"</span><span style="color:#010409">,</span></span>
+<span class="line"><span style="color:#024C1A">    "balance"</span><span style="color:#010409">: </span><span style="color:#023B95">1000</span><span style="color:#010409">,</span></span>
+<span class="line"><span style="color:#024C1A">    "isActive"</span><span style="color:#010409">: </span><span style="color:#023B95">true</span><span style="color:#010409">,</span></span>
+<span class="line"><span style="color:#024C1A">    "isDisabled"</span><span style="color:#010409">: </span><span style="color:#023B95">false</span><span style="color:#010409">,</span></span>
+<span class="line"><span style="color:#024C1A">    "created"</span><span style="color:#010409">: </span><span style="color:#032563">"2026-12-23 11:57:24"</span><span style="color:#010409">,</span></span>
+<span class="line"><span style="color:#024C1A">    "updated"</span><span style="color:#010409">: </span><span style="color:#032563">"2026-12-23 11:57:24"</span></span>
+<span class="line"><span style="color:#010409">  },</span></span>
+<span class="line"><span style="color:#024C1A">  "quantity"</span><span style="color:#010409">: </span><span style="color:#023B95">null</span><span style="color:#010409">,</span></span>
+<span class="line"><span style="color:#024C1A">  "article"</span><span style="color:#010409">: </span><span style="color:#023B95">null</span><span style="color:#010409">,</span></span>
+<span class="line"><span style="color:#024C1A">  "sender"</span><span style="color:#010409">: </span><span style="color:#023B95">null</span><span style="color:#010409">,</span></span>
+<span class="line"><span style="color:#024C1A">  "recipient"</span><span style="color:#010409">: </span><span style="color:#023B95">null</span><span style="color:#010409">,</span></span>
+<span class="line"><span style="color:#024C1A">  "comment"</span><span style="color:#010409">: </span><span style="color:#023B95">null</span><span style="color:#010409">,</span></span>
+<span class="line"><span style="color:#024C1A">  "amount"</span><span style="color:#010409">: </span><span style="color:#023B95">1000</span><span style="color:#010409">,</span></span>
+<span class="line"><span style="color:#024C1A">  "isDeleted"</span><span style="color:#010409">: </span><span style="color:#023B95">false</span><span style="color:#010409">,</span></span>
+<span class="line"><span style="color:#024C1A">  "isDeletable"</span><span style="color:#010409">: </span><span style="color:#023B95">true</span><span style="color:#010409">,</span></span>
+<span class="line"><span style="color:#024C1A">  "created"</span><span style="color:#010409">: </span><span style="color:#032563">"2026-12-23 11:57:24"</span></span>
+<span class="line"><span style="color:#010409">}</span></span></code></pre>
+<ul>
+<li>Amounts are in cents. Money that leaves the account is negative.</li>
+<li><code>balance</code> is the balance after the booking.</li>
+<li><code>article</code> is only set for purchases.</li>
+</ul>
+<h2 id="example-home-assistant">Example: Home Assistant</h2>
+<p>Sends a notification for every drink:</p>
+<pre class="astro-code github-light-high-contrast" style="background-color:#ffffff;color:#010409; overflow-x: auto;" tabindex="0" data-language="yaml"><code><span class="line"><span style="color:#023B95">automation</span><span style="color:#010409">:</span></span>
+<span class="line"><span style="color:#010409">  - </span><span style="color:#023B95">alias</span><span style="color:#010409">: </span><span style="color:#032563">Someone bought a drink</span></span>
+<span class="line"><span style="color:#023B95">    triggers</span><span style="color:#010409">:</span></span>
+<span class="line"><span style="color:#010409">      - </span><span style="color:#023B95">trigger</span><span style="color:#010409">: </span><span style="color:#032563">mqtt</span></span>
+<span class="line"><span style="color:#023B95">        topic</span><span style="color:#010409">: </span><span style="color:#032563">strichliste/transaction/created</span></span>
+<span class="line"><span style="color:#023B95">    conditions</span><span style="color:#010409">:</span></span>
+<span class="line"><span style="color:#010409">      - </span><span style="color:#032563">"{{ trigger.payload_json.article is not none }}"</span></span>
+<span class="line"><span style="color:#023B95">    actions</span><span style="color:#010409">:</span></span>
+<span class="line"><span style="color:#010409">      - </span><span style="color:#023B95">action</span><span style="color:#010409">: </span><span style="color:#032563">notify.notify</span></span>
+<span class="line"><span style="color:#023B95">        data</span><span style="color:#010409">:</span></span>
+<span class="line"><span style="color:#023B95">          message</span><span style="color:#010409">: </span><span style="color:#032563">"{{ trigger.payload_json.user.name }} bought {{ trigger.payload_json.article.name }}"</span></span></code></pre>
+<h2 id="if-the-broker-is-down">If the broker is down</h2>
+<p>Bookings keep working and are not slower. But each event is sent only once: what
+happens while the broker is down never arrives. For a complete list, ask the
+<a href="/docs/api/">REST API</a>.</p>
+</div></div></main><footer class="site-footer"><div class="wrap"><p>Free and open source under the MIT license.</p><ul role="list"><li><a href="https://github.com/strichliste">GitHub</a></li><li><a href="/index.xml">RSS feed</a></li><li><a href="/impressum/">Impressum</a></li><li><a href="/datenschutz/">Datenschutz</a></li></ul></div></footer><script type="module">var e=document.querySelector(`.nav-toggle`),t=e?.closest(`nav`);e&&t&&(e.addEventListener(`click`,()=>{let t=e.getAttribute(`aria-expanded`)===`true`;e.setAttribute(`aria-expanded`,String(!t))}),t.addEventListener(`keydown`,t=>{t.key===`Escape`&&e.getAttribute(`aria-expanded`)===`true`&&(e.setAttribute(`aria-expanded`,`false`),e.focus())})),document.querySelectorAll(`pre`).forEach(e=>{let t=document.createElement(`div`);t.className=`code`;let n=document.createElement(`button`);n.type=`button`,n.className=`copy`,n.textContent=`Copy`,n.addEventListener(`click`,async()=>{try{await navigator.clipboard.writeText(e.innerText.trim()),n.textContent=`Copied`}catch{n.textContent=`Copy failed`}setTimeout(()=>n.textContent=`Copy`,2e3)}),e.replaceWith(t),t.append(e,n)});</script></body></html><script type="module">var e=document.querySelector(`aside details`);e&&matchMedia(`(max-width: 899px)`).matches&&(e.open=!1);</script>
